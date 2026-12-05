@@ -733,26 +733,73 @@ p{margin:0;text-wrap:pretty}
 
 /* herramientas: constelación */
 .tools{background:#F3F3F1}
-.tools-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
-.flow{position:relative;padding-left:60px}
-.flow-line{position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
-.flow-line i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(var(--acid),var(--orange))}
-.flow-line b{position:absolute;left:50%;top:var(--p,0%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 7px rgba(255,107,0,.2)}
-.stages{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.stage{position:relative;background:#fff;border-radius:16px;padding:16px 20px 18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .35s,transform .35s var(--ease)}
-.stage::before{content:attr(data-n);position:absolute;left:-60px;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:14px;transition:background .35s,color .35s,border-color .35s}
-.stage.lit{box-shadow:0 0 0 2px var(--ink);transform:translateX(4px)}
-.stage.lit::before{background:var(--ink);color:var(--acid);border-color:var(--ink)}
-.view.is-on .stage{animation:fade .6s var(--ease) both;animation-delay:calc(var(--i) * 80ms)}
-.stage h4{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
-.stage > p{font-size:var(--t-s);color:var(--ink-2);margin-top:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tool{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);transition:background .2s,color .2s}
-.tool .lv{display:inline-flex;gap:3px}
-.tool .lv i{width:5px;height:14px;border-radius:2px;background:var(--line)}
-.tool .lv i.f{background:var(--orange)}
-.tool:hover,.tool.on{background:var(--ink);color:#fff}
-.tool.on .lv i.f,.tool:hover .lv i.f{background:var(--acid)}
+.tools{background:linear-gradient(180deg,#FFFFFF 0%,#F7F6F3 100%)}
+.salon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(36px,5vw,72px) clamp(20px,3vw,44px);align-items:end;padding-top:20px}
+.pieza{position:relative;margin:0;grid-column:span 3}
+.pieza.xl{grid-column:span 4}
+.pieza::before{content:"";position:absolute;left:50%;top:-60px;width:150%;height:calc(100% + 60px);translate:-50% 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 45% at 50% 0%,rgba(255,214,140,.5),transparent 70%);opacity:.45;transition:opacity .4s}
+.pieza:hover::before{opacity:1}
+.obra-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;text-align:left;color:inherit;font:inherit}
+.pieza.sm .obra-btn{width:82%}
+.marco{display:block;position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.pieza.xl .marco{aspect-ratio:4/5}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:7px solid var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.08),0 34px 60px -30px rgba(0,0,0,.45);transition:box-shadow .5s}
+.frente{background:#F4EFE6;padding:9%}
+.frente svg{width:100%;height:100%;overflow:visible}
+.giro{position:absolute;right:10px;bottom:10px;font-family:var(--f-display);font-size:12px;font-weight:700;background:var(--ink);color:var(--acid);border-radius:99px;padding:4px 10px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.obra-btn:hover .giro,.obra-btn:focus-visible .giro{opacity:1;transform:none}
+@media (hover:none){.giro{opacity:1;transform:none}}
+.reverso{background:var(--ink);color:#fff;transform:rotateY(180deg);padding:9%;display:flex;flex-direction:column;justify-content:center;gap:10px;font-family:var(--f-display)}
+.reverso small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acid)}
+.reverso b{font-size:clamp(16px,1.6vw,24px);line-height:1.2;font-weight:650;letter-spacing:-.01em}
+.nivel{display:flex;flex-direction:column;gap:6px;font-size:13px;color:rgba(255,255,255,.75);margin-top:auto}
+.dots{display:flex;gap:4px}
+.dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.dots i.f{background:var(--orange)}
+.pieza.flip .marco{transform:rotateY(180deg)}
+.obra-btn:hover .cara{box-shadow:0 2px 3px rgba(0,0,0,.08),0 50px 80px -30px rgba(0,0,0,.5)}
+.obra-btn:hover .marco{translate:0 -6px}
+.pieza{transition:opacity .4s,filter .4s}
+.pieza.dim{opacity:.18;filter:grayscale(1)}
+.salon-filtros{margin-bottom:12px}
+.view.is-on .pieza{animation:fade .8s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+.cedula-h{display:grid;gap:3px;margin-top:18px;font-family:var(--f-display);font-size:13px;line-height:1.35;color:var(--ink-2);max-width:34ch}
+.cedula-h .no{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--orange)}
+.cedula-h b{font-size:clamp(17px,1.4vw,21px);font-weight:650;font-style:italic;color:var(--ink);letter-spacing:-.01em}
+.cedula-h em{font-style:normal;margin-top:4px;padding-top:7px;border-top:1px solid var(--line)}
+/* movimiento sutil de las obras */
+@media (prefers-reduced-motion:no-preference){
+  .a-spin{animation:aSpin 24s linear infinite}
+  .a-scan{animation:aScan 5s ease-in-out infinite alternate}
+  .a-slide{animation:aSlide 6s ease-in-out infinite alternate}
+  .a-pulse{transform-box:fill-box;transform-origin:center;animation:aPulse 1.6s ease-in-out infinite alternate}
+  .a-pulse-c{transform-box:fill-box;transform-origin:center;animation:aPulse 2.4s ease-in-out infinite alternate}
+  .a-drift{animation:aDrift 4s ease-in-out infinite alternate}
+  .a-float{animation:aFloat 5s ease-in-out infinite alternate}
+  .a-grow{transform-box:fill-box;transform-origin:bottom;animation:aGrow 3.2s ease-in-out infinite alternate}
+  .a-draw{stroke-dasharray:420;animation:aDraw 4s ease-in-out infinite alternate}
+}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aScan{from{transform:translateX(-80px)}to{transform:translateX(50px)}}
+@keyframes aSlide{to{transform:translateX(-10px)}}
+@keyframes aPulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes aDrift{to{transform:translate(10px,8px)}}
+@keyframes aFloat{to{transform:translateY(-8px)}}
+@keyframes aGrow{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
+@keyframes aDraw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@media (max-width:900px){
+  .salon{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}
+  .pieza,.pieza.xl{grid-column:span 1}
+  .pieza.xl:first-child{grid-column:span 2}
+  .cara{border-width:5px}
+  .reverso b{font-size:13.5px;line-height:1.25}
+  .pieza.sm .obra-btn{width:100%}
+  .reverso{padding:7%;gap:6px}
+  .nivel{gap:4px}
+  .reverso small,.nivel{font-size:11px}
+  .dots i{width:16px}
+}
 .langs-title{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.035em;margin:clamp(40px,7vh,72px) 0 18px}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .lang{display:flex;align-items:center;gap:18px;background:#fff;border-radius:18px;padding:clamp(16px,2vw,24px);box-shadow:0 0 0 1px var(--line)}
@@ -1223,10 +1270,8 @@ p{margin:0;text-wrap:pretty}
     </article>
     <!-- C3 -->
     <article class="spread" data-line="C" data-title="GradeSplit">
-      <div class="pg pg-photos n3">
+      <div class="pg pg-photos n1">
         <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-1.jpg" alt="Interfaz de GradeSplit comparando una referencia y una toma final con corte vertical" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-1.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-2.jpg" alt="La misma toma corregida por dos motores de GradeSplit y por DaVinci Resolve en vivo" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-3.jpg" alt="Antes y después del motor de color de GradeSplit en dos tomas de bosque" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-3.jpg</code></div></div></figure>
       </div>
       <div class="pg pg-text">
         <div class="pg-meta"><span><b>C</b>Software propio</span><span class="num">v2.7.8</span></div>
@@ -1435,21 +1480,114 @@ p{margin:0;text-wrap:pretty}
 <section class="sheet xview tools view" data-view="herramientas" id="herramientas" aria-labelledby="toolsTitle">
   <div class="x-head">
     <h2 id="toolsTitle" class="split">Herramientas</h2>
-    <p>Del concepto a la pantalla: cada herramienta en su lugar del proceso.</p>
+    <p>Sala 02 · Cada cuadro es un programa que uso. Toca uno para darle la vuelta y ver qué es.</p>
   </div>
-  <div class="tools-grid">
-    <div class="flow" id="flow">
-      <div class="flow-line" aria-hidden="true"><i></i><b></b></div>
-      <ol class="stages">
-        <li class="stage" data-n="01" style="--i:0"><h4>Concepto y diseño</h4><p>Donde la idea toma forma visual.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Piezas gráficas para campañas, como las convocatorias de VoluntariadoMx.">Photoshop e Illustrator<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button></div></li>
-        <li class="stage" data-n="02" style="--i:1"><h4>Montaje</h4><p>La historia se arma en la línea de tiempo.</p><div class="chips"><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Montaje de documentales y campañas: El camino del caracol, Raíces y Los maestros.">Premiere Pro<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button></div></li>
-        <li class="stage" data-n="03" style="--i:2"><h4>Color y sonido</h4><p>El acabado que se ve y se escucha.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Corrección de color y montaje.">DaVinci Resolve<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Limpieza, mezcla y diseño sonoro de entrevistas y documentales.">Audition<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button></div></li>
-        <li class="stage" data-n="04" style="--i:3"><h4>Animación y 3D</h4><p>Movimiento, gráficos y modelos.</p><div class="chips"><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Animación y gráficos en movimiento para piezas institucionales y campañas.">After Effects<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Modelado y animación 3D, como la estatuilla de ChampiAwards.">Blender<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button></div></li>
-        <li class="stage" data-n="05" style="--i:4"><h4>Automatización e integración</h4><p>Herramientas que conectan un software con otro.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Automatización entre programas, como el puente de GradeSplit con DaVinci Resolve, y análisis de audiencias en ChampiLeaks.">Python<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button><button class="tool" type="button" data-tag="En proyectos" data-lv="1" data-note="IA local para automatizar tareas repetitivas.">Ollama<span class="lv" aria-label="En proyectos"><i class="f"></i><i></i><i></i></span></button></div></li>
-        <li class="stage" data-n="06" style="--i:5"><h4>Datos y web</h4><p>Medir lo que se publica y llevarlo a la web.</p><div class="chips"><button class="tool" type="button" data-tag="Aprendiendo" data-lv="1" data-note="En aprendizaje en el Diplomado en Data Analyst y Business Intelligence (UDEM).">Power BI<span class="lv" aria-label="Aprendiendo"><i class="f"></i><i></i><i></i></span></button><button class="tool" type="button" data-tag="En exploración" data-lv="1" data-note="Bases de datos para proyectos propios.">Supabase y PostgreSQL<span class="lv" aria-label="En exploración"><i class="f"></i><i></i><i></i></span></button><button class="tool" type="button" data-tag="En proyectos" data-lv="1" data-note="Interfaces con React y TypeScript, como la de GradeSplit.">Next.js y React<span class="lv" aria-label="En proyectos"><i class="f"></i><i></i><i></i></span></button></div></li>
-      </ol>
-    </div>
-    <aside class="sk-detail" id="toolDetail" aria-live="polite"></aside>
+  <div class="filters salon-filtros" id="salonFiltros" role="group" aria-label="Filtrar obras por tipo">
+    <button type="button" data-g="all" aria-pressed="true">Todo</button>
+    <button type="button" data-g="video" aria-pressed="false">Video y sonido</button>
+    <button type="button" data-g="diseno" aria-pressed="false">Diseño y 3D</button>
+    <button type="button" data-g="datos" aria-pressed="false">Datos y código</button>
+  </div>
+  <div class="salon">
+    <figure class="pieza xl" data-g="video" style="--i:0">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Premiere Pro: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="a-slide"><rect x="24" y="44" width="120" height="16" rx="8" fill="#1E1E1C"/><rect x="60" y="76" width="116" height="16" rx="8" fill="#FFC400"/><rect x="24" y="108" width="70" height="16" rx="8" fill="#1E1E1C"/><rect x="104" y="108" width="52" height="16" rx="8" fill="#FF6B00"/><rect x="40" y="140" width="136" height="16" rx="8" fill="#1E1E1C"/></g><rect class="a-scan" x="118" y="28" width="4" height="146" fill="#FF6B00"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programa para editar video.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>Lo domino</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">01</span><b>Premiere Pro</b><span>Montaje · Lo domino</span><em>Montaje de documentales y campañas: El camino del caracol, Raíces y Los maestros.</em></figcaption>
+    </figure>
+    <figure class="pieza xl" data-g="video" style="--i:1">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="After Effects: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="a-spin" style="transform-origin:100px 100px"><circle cx="100" cy="100" r="70" fill="none" stroke="#1E1E1C" stroke-width="3"/><circle cx="100" cy="100" r="48" fill="none" stroke="#1E1E1C" stroke-width="3"/><circle cx="148" cy="62" r="18" fill="#FFC400"/></g><path d="M30 172 H170" stroke="#1E1E1C" stroke-width="3"/><path d="M60 164 l8 8 -8 8 -8 -8z M100 164 l8 8 -8 8 -8 -8z M140 164 l8 8 -8 8 -8 -8z" fill="#FF6B00"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programa para animar textos, gráficos y efectos.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>Lo domino</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">02</span><b>After Effects</b><span>Animación y gráficos · Lo domino</span><em>Animación y gráficos en movimiento para piezas institucionales y campañas.</em></figcaption>
+    </figure>
+    <figure class="pieza xl" data-g="video" style="--i:2">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Audition: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><rect class="a-pulse" style="animation-delay:0ms" x="18" y="90" width="8" height="20" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:70ms" x="32" y="78" width="8" height="44" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:140ms" x="46" y="64" width="8" height="72" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:210ms" x="60" y="82" width="8" height="36" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:280ms" x="74" y="52" width="8" height="96" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:350ms" x="88" y="30" width="8" height="140" rx="4" fill="#FF6B00"/><rect class="a-pulse" style="animation-delay:420ms" x="102" y="44" width="8" height="112" rx="4" fill="#FF6B00"/><rect class="a-pulse" style="animation-delay:490ms" x="116" y="36" width="8" height="128" rx="4" fill="#FF6B00"/><rect class="a-pulse" style="animation-delay:560ms" x="130" y="70" width="8" height="60" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:630ms" x="144" y="56" width="8" height="88" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:700ms" x="158" y="80" width="8" height="40" rx="4" fill="#1E1E1C"/><rect class="a-pulse" style="animation-delay:770ms" x="172" y="88" width="8" height="24" rx="4" fill="#1E1E1C"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programa para limpiar y mezclar audio.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></span>Lo domino</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">03</span><b>Audition</b><span>Sonido · Lo domino</span><em>Limpieza, mezcla y diseño sonoro de entrevistas y documentales.</em></figcaption>
+    </figure>
+    <figure class="pieza md" data-g="video" style="--i:3">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="DaVinci Resolve: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="58" cy="74" r="34" fill="none" stroke="#1E1E1C" stroke-width="3"/><circle cx="142" cy="74" r="34" fill="none" stroke="#1E1E1C" stroke-width="3"/><circle cx="100" cy="146" r="34" fill="none" stroke="#1E1E1C" stroke-width="3"/><circle class="a-drift" cx="66" cy="64" r="8" fill="#FFC400"/><circle class="a-drift" style="animation-delay:-1.5s" cx="132" cy="84" r="8" fill="#FF6B00"/><circle cx="100" cy="146" r="8" fill="#1E1E1C"/><path d="M100 112 A34 34 0 0 1 134 146 L100 146 Z" fill="#FFC400"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programa para corregir el color de un video.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Lo uso con frecuencia</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">04</span><b>DaVinci Resolve</b><span>Color · Lo uso con frecuencia</span><em>Corrección de color y montaje.</em></figcaption>
+    </figure>
+    <figure class="pieza md" data-g="diseno" style="--i:4">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Photoshop e Illustrator: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="a-draw" d="M22 160 C 60 20, 120 200, 178 48" fill="none" stroke="#FF6B00" stroke-width="10" stroke-linecap="round"/><rect x="14" y="152" width="16" height="16" fill="#1E1E1C"/><rect x="170" y="40" width="16" height="16" fill="#1E1E1C"/><path d="M22 160 L60 60 M178 48 L130 150" stroke="#1E1E1C" stroke-width="2"/><circle cx="60" cy="60" r="7" fill="#FFC400" stroke="#1E1E1C" stroke-width="2"/><circle cx="130" cy="150" r="7" fill="#FFC400" stroke="#1E1E1C" stroke-width="2"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programas para editar fotos y diseñar gráficos.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Lo uso con frecuencia</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">05</span><b>Photoshop e Illustrator</b><span>Diseño · Lo uso con frecuencia</span><em>Piezas gráficas para campañas, como las convocatorias de VoluntariadoMx.</em></figcaption>
+    </figure>
+    <figure class="pieza md" data-g="diseno" style="--i:5">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Blender: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="a-float"><path d="M100 30 L160 64 L160 132 L100 166 L40 132 L40 64 Z" fill="none" stroke="#1E1E1C" stroke-width="3"/><path d="M100 98 L160 64 M100 98 L40 64 M100 98 L100 166" stroke="#1E1E1C" stroke-width="3"/><path d="M100 98 L160 64 L160 132 L100 166 Z" fill="#FFC400" opacity=".9"/><circle cx="100" cy="30" r="6" fill="#FF6B00"/><circle cx="40" cy="132" r="6" fill="#FF6B00"/><circle cx="160" cy="132" r="6" fill="#FF6B00"/></g></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Programa para crear y animar objetos en 3D.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Lo uso con frecuencia</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">06</span><b>Blender</b><span>Modelado 3D · Lo uso con frecuencia</span><em>Modelado y animación 3D, como la estatuilla de ChampiAwards.</em></figcaption>
+    </figure>
+    <figure class="pieza md" data-g="datos" style="--i:6">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Python: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="30" cy="30" r="4" fill="#1E1E1C"/><circle cx="58" cy="30" r="4" fill="#1E1E1C"/><circle cx="86" cy="30" r="4" fill="#1E1E1C"/><circle cx="114" cy="30" r="4" fill="#1E1E1C"/><circle cx="142" cy="30" r="4" fill="#1E1E1C"/><circle cx="170" cy="30" r="4" fill="#1E1E1C"/><circle cx="30" cy="58" r="4" fill="#1E1E1C"/><circle cx="58" cy="58" r="4" fill="#1E1E1C"/><circle cx="86" cy="58" r="4" fill="#1E1E1C"/><circle cx="114" cy="58" r="4" fill="#1E1E1C"/><circle cx="142" cy="58" r="4" fill="#1E1E1C"/><circle cx="170" cy="58" r="4" fill="#1E1E1C"/><circle cx="30" cy="86" r="4" fill="#1E1E1C"/><circle cx="58" cy="86" r="4" fill="#1E1E1C"/><circle cx="86" cy="86" r="4" fill="#1E1E1C"/><circle cx="114" cy="86" r="4" fill="#1E1E1C"/><circle cx="142" cy="86" r="4" fill="#1E1E1C"/><circle cx="170" cy="86" r="4" fill="#1E1E1C"/><circle cx="30" cy="114" r="4" fill="#1E1E1C"/><circle cx="58" cy="114" r="4" fill="#1E1E1C"/><circle cx="86" cy="114" r="4" fill="#1E1E1C"/><circle cx="114" cy="114" r="4" fill="#1E1E1C"/><circle cx="142" cy="114" r="4" fill="#1E1E1C"/><circle cx="170" cy="114" r="4" fill="#1E1E1C"/><circle cx="30" cy="142" r="4" fill="#1E1E1C"/><circle cx="58" cy="142" r="4" fill="#1E1E1C"/><circle cx="86" cy="142" r="4" fill="#1E1E1C"/><circle cx="114" cy="142" r="4" fill="#1E1E1C"/><circle cx="142" cy="142" r="4" fill="#1E1E1C"/><circle cx="170" cy="142" r="4" fill="#1E1E1C"/><circle cx="30" cy="170" r="4" fill="#1E1E1C"/><circle cx="58" cy="170" r="4" fill="#1E1E1C"/><circle cx="86" cy="170" r="4" fill="#1E1E1C"/><circle cx="114" cy="170" r="4" fill="#1E1E1C"/><circle cx="142" cy="170" r="4" fill="#1E1E1C"/><circle cx="170" cy="170" r="4" fill="#1E1E1C"/><polyline class="a-draw" points="30,170 30,114 86,114 86,58 142,58 142,30 170,30" fill="none" stroke="#FF6B00" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="170" cy="30" r="10" fill="#FFC400" stroke="#1E1E1C" stroke-width="2"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Lenguaje de programación para automatizar tareas y analizar datos.</b><span class="nivel"><span class="dots"><i class="f"></i><i class="f"></i><i></i></span>Lo uso con frecuencia</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">07</span><b>Python</b><span>Automatización y datos · Lo uso con frecuencia</span><em>Automatización entre programas, como el puente de GradeSplit con DaVinci Resolve, y análisis de audiencias en ChampiLeaks.</em></figcaption>
+    </figure>
+    <figure class="pieza sm" data-g="datos" style="--i:7">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Power BI: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><rect class="a-grow" style="animation-delay:0ms" x="30" y="130" width="20" height="40" fill="#1E1E1C"/><rect class="a-grow" style="animation-delay:120ms" x="60" y="100" width="20" height="70" fill="#1E1E1C"/><rect class="a-grow" style="animation-delay:240ms" x="90" y="114" width="20" height="56" fill="#1E1E1C"/><rect class="a-grow" style="animation-delay:360ms" x="120" y="50" width="20" height="120" fill="#FFC400"/><rect class="a-grow" style="animation-delay:480ms" x="150" y="74" width="20" height="96" fill="#FF6B00"/><path d="M20 172 H180" stroke="#1E1E1C" stroke-width="3"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Herramienta que convierte datos en tableros y gráficas.</b><span class="nivel"><span class="dots"><i class="f"></i><i></i><i></i></span>Estoy aprendiendo</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">08</span><b>Power BI</b><span>Inteligencia de negocios · Estoy aprendiendo</span><em>En aprendizaje en el Diplomado en Data Analyst y Business Intelligence (UDEM).</em></figcaption>
+    </figure>
+    <figure class="pieza sm" data-g="datos" style="--i:8">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Supabase y PostgreSQL: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M50 128 v26 a50 14 0 0 0 100 0 v-26" fill="#F4EFE6" stroke="#1E1E1C" stroke-width="3"/><ellipse cx="100" cy="128" rx="50" ry="14" fill="#1E1E1C" stroke="#1E1E1C" stroke-width="3"/><path d="M50 90 v26 a50 14 0 0 0 100 0 v-26" fill="#F4EFE6" stroke="#1E1E1C" stroke-width="3"/><ellipse cx="100" cy="90" rx="50" ry="14" fill="#FF6B00" stroke="#1E1E1C" stroke-width="3"/><path d="M50 52 v26 a50 14 0 0 0 100 0 v-26" fill="#F4EFE6" stroke="#1E1E1C" stroke-width="3"/><ellipse cx="100" cy="52" rx="50" ry="14" fill="#FFC400" stroke="#1E1E1C" stroke-width="3"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Herramientas para guardar y consultar datos.</b><span class="nivel"><span class="dots"><i class="f"></i><i></i><i></i></span>Estoy aprendiendo</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">09</span><b>Supabase y PostgreSQL</b><span>Bases de datos · Estoy aprendiendo</span><em>Bases de datos para proyectos propios.</em></figcaption>
+    </figure>
+    <figure class="pieza sm" data-g="datos" style="--i:9">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Next.js y React: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="a-spin" style="transform-origin:100px 100px"><ellipse cx="100" cy="100" rx="76" ry="28" fill="none" stroke="#1E1E1C" stroke-width="3"/><ellipse cx="100" cy="100" rx="76" ry="28" fill="none" stroke="#1E1E1C" stroke-width="3" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="76" ry="28" fill="none" stroke="#FFC400" stroke-width="5" transform="rotate(120 100 100)"/></g><circle cx="100" cy="100" r="14" fill="#FF6B00"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Herramientas para construir sitios y aplicaciones web.</b><span class="nivel"><span class="dots"><i class="f"></i><i></i><i></i></span>Estoy aprendiendo</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">10</span><b>Next.js y React</b><span>Desarrollo web · Estoy aprendiendo</span><em>Interfaces con React y TypeScript, como la de GradeSplit.</em></figcaption>
+    </figure>
+    <figure class="pieza sm" data-g="datos" style="--i:10">
+      <button class="obra-btn" type="button" aria-pressed="false" aria-label="Ollama: toca para ver qué es">
+        <span class="marco">
+          <span class="cara frente"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 50 L100 100 L160 50 M40 150 L100 100 L160 150 M40 50 L40 150 M160 50 L160 150 M100 30 L100 100" stroke="#1E1E1C" stroke-width="2.5"/><circle cx="40" cy="50" r="10" fill="#1E1E1C"/><circle cx="160" cy="50" r="10" fill="#1E1E1C"/><circle cx="40" cy="150" r="10" fill="#FFC400" stroke="#1E1E1C" stroke-width="2"/><circle cx="160" cy="150" r="10" fill="#1E1E1C"/><circle cx="100" cy="30" r="8" fill="#1E1E1C"/><circle class="a-pulse-c" cx="100" cy="100" r="20" fill="#FF6B00"/></svg><span class="giro" aria-hidden="true">↻ Toca</span></span>
+          <span class="cara reverso"><small>¿Qué es?</small><b>Inteligencia artificial que corre en mi propia computadora.</b><span class="nivel"><span class="dots"><i class="f"></i><i></i><i></i></span>Estoy aprendiendo</span></span>
+        </span>
+      </button>
+      <figcaption class="cedula-h"><span class="no">11</span><b>Ollama</b><span>IA local · Estoy aprendiendo</span><em>IA local para automatizar tareas repetitivas.</em></figcaption>
+    </figure>
   </div>
   <h3 class="langs-title">Idiomas</h3>
   <div class="langs" id="langs">
@@ -2012,37 +2150,21 @@ p{margin:0;text-wrap:pretty}
     go(0, false);
   })();
 
-  /* ---------------- herramientas: flujo del concepto a la pantalla ---------------- */
-  (function flow() {
-    const box = $('#flow'), det = $('#toolDetail'); if (!box) return;
-    const stages = $$('.stage', box), tools = $$('.tool', box), line = $('.flow-line', box);
-    let raf = 0, t0 = 0, held = false;
-    const D = 7000;
-    function show(b) {
-      tools.forEach(x => x.classList.toggle('on', x === b));
-      const lv = +b.dataset.lv;
-      det.innerHTML = `<span class="sk-lv swap">${b.dataset.tag}</span><h4 class="swap">${b.firstChild.textContent}</h4><p class="swap">${b.dataset.note}</p><span class="sk-big" aria-hidden="true">${'●'.repeat(lv)}${'○'.repeat(3 - lv)}</span>`;
-    }
-    function light(k) { stages.forEach((st, i) => st.classList.toggle('lit', i === k)); }
-    function setP(p) {
-      // la señal se detiene en el centro de cada etapa
-      const k = Math.min(stages.length - 1, Math.floor(p * stages.length)), st = stages[k];
-      const y = st.offsetTop + st.offsetHeight / 2, h = line.offsetHeight;
-      line.style.setProperty('--p', Math.max(0, Math.min(100, (y - line.offsetTop) / h * 100)) + '%');
-      if (!st.classList.contains('lit')) { light(k); if (!held) show($('.tool', st)); }
-    }
-    function loop(now) { if (!t0) t0 = now; setP(((now - t0) % D) / D); raf = requestAnimationFrame(loop); }
-    tools.forEach(b => b.addEventListener('click', () => { held = true; cancelAnimationFrame(raf); raf = 0; light(stages.indexOf(b.closest('.stage'))); setP(stages.indexOf(b.closest('.stage')) / stages.length + .001); show(b); }));
-    const langs = $$('.lang');
-    document.addEventListener('view', e => {
-      if (e.detail === 'herramientas') {
-        held = false; t0 = 0; show(tools[0]);
-        if (reduce) setP(0); else { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
-        langs.forEach(l => { const a = l.querySelector('.arc'); a.style.transition = 'none'; a.style.strokeDashoffset = 264; void a.getBoundingClientRect(); a.style.transition = ''; requestAnimationFrame(() => a.style.strokeDashoffset = 264 * (1 - +l.dataset.v)); });
-      } else { cancelAnimationFrame(raf); raf = 0; }
-    });
-    show(tools[0]);
-  })();
+  /* ---------------- herramientas: obras que se voltean y filtros ---------------- */
+  $$('.obra-btn').forEach(b => b.addEventListener('click', () => {
+    const p = b.closest('.pieza'), on = !p.classList.contains('flip');
+    p.classList.toggle('flip', on); b.setAttribute('aria-pressed', on);
+  }));
+  $$('#salonFiltros button').forEach(b => b.addEventListener('click', () => {
+    $$('#salonFiltros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.pieza').forEach(p => p.classList.toggle('dim', b.dataset.g !== 'all' && p.dataset.g !== b.dataset.g));
+  }));
+
+  /* ---------------- herramientas: anillos de idiomas ---------------- */
+  document.addEventListener('view', e => {
+    if (e.detail !== 'herramientas') return;
+    $$('.lang').forEach(l => { const a = l.querySelector('.arc'); a.style.transition = 'none'; a.style.strokeDashoffset = 264; void a.getBoundingClientRect(); a.style.transition = ''; requestAnimationFrame(() => a.style.strokeDashoffset = 264 * (1 - +l.dataset.v)); });
+  });
 
   /* ---------------- galería: sala de museo ---------------- */
   (function galeria() {
