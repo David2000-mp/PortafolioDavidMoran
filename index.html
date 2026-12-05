@@ -15,7 +15,8 @@
   --ink:#1E1E1C;       /* negro carbón */
   --ink-2:#5B5952;     /* texto secundario */
   --ink-3:#8C897F;     /* texto terciario, ejes */
-  --acid:#C6F136;      /* verde ácido, solo acentos */
+  --acid:#FFC400;      /* amarillo: acento principal (el nombre se conserva) */
+  --orange:#FF6B00;    /* naranja: acento secundario */
   --cover:#262622;     /* tapas del álbum */
   --on-cover:#ECE9E0;
   --line:rgba(30,30,28,.14);
@@ -102,7 +103,7 @@ p{margin:0;text-wrap:pretty}
   transition:transform .25s var(--ease),background-color .25s,color .25s}
 .btn:active{transform:scale(.97)}
 .btn-acid{background:var(--acid);color:var(--ink)}
-.btn-acid:hover{background:#D6FA5C}
+.btn-acid:hover{background:var(--orange);color:#fff}
 .btn-glass{background:rgba(236,233,224,.14);color:var(--on-cover);border-color:rgba(236,233,224,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .btn-glass:hover{background:var(--on-cover);color:var(--ink)}
 .hero-title{font-family:var(--f-display);font-weight:700;font-size:var(--t-l);line-height:1.15;letter-spacing:-.01em;margin:0 0 .25em;text-shadow:0 1px 18px rgba(0,0,0,.35)}
@@ -304,7 +305,7 @@ p{margin:0;text-wrap:pretty}
 .dash-row.lead .tr i{background:var(--acid);box-shadow:inset 0 0 0 1px #1E1E1C}
 .dash-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .dash-row .er{font-size:1.9cqh;text-align:center;border-radius:99px;padding:.4cqh 0;background:#F5F5F3}
-.dash-row.lead .er{background:#E9F9C4}
+.dash-row.lead .er{background:#FFF1C2}
 .dash-pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw;margin-top:auto}
 .dash-pulse div{border:1px solid #E7E6E2;border-radius:1.4cqh;padding:2cqh 1.4cqw;opacity:0;transform:translateY(2cqh);transition:opacity .6s,transform .6s var(--ease)}
 .dash-pulse small{display:block;font-size:1.7cqh;color:#5B5952}
@@ -364,9 +365,9 @@ p{margin:0;text-wrap:pretty}
 .dg .faint{fill:var(--ink-3)}
 .dg .stage{cursor:pointer;outline:none}
 .dg .stage .bg{fill:transparent;stroke:transparent;transition:fill .3s,stroke .3s}
-.dg .stage:hover .bg,.dg .stage:focus-visible .bg,.dg .stage.on .bg{fill:rgba(198,241,54,.22);stroke:var(--ink)}
+.dg .stage:hover .bg,.dg .stage:focus-visible .bg,.dg .stage.on .bg{fill:rgba(255,196,0,.22);stroke:var(--ink)}
 .dg .dot{fill:var(--ink);transition:fill .3s,opacity .3s}
-.dg .stage.on .dot,.dg .stage:hover .dot{fill:#5E7A10}
+.dg .stage.on .dot,.dg .stage:hover .dot{fill:#B36B00}
 .dg .wire{fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:3 4}
 .dg .packet{fill:var(--acid);stroke:var(--ink);stroke-width:1}
 .dg .node rect{fill:var(--page);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
@@ -644,7 +645,6 @@ p{margin:0;text-wrap:pretty}
   .sala-dash{width:auto;height:min(calc(100svh - 420px),calc((100vw - 2 * var(--gutter)) * 5 / 4));aspect-ratio:4/5;max-width:100%}
   .sala.is-data .sala-name{font-size:clamp(48px,14vw,80px)}
   .sala.is-data .sala-desc{font-size:var(--t-m)}
-  .tools .bub small{display:none}
   .cf .cf-words span small{font-size:max(10.5px,.62em)}
 }
 
@@ -689,8 +689,8 @@ p{margin:0;text-wrap:pretty}
 .editor .clip{cursor:pointer}
 .editor .clip rect{transition:stroke .2s}
 .editor .clip.work rect{fill:var(--acid)}
-.editor .clip.edu rect{fill:#9DB0FF}
-.editor .clip.doc path{fill:#FF7A59}
+.editor .clip.edu rect{fill:#FF6B00}
+.editor .clip.doc path{fill:#FFE08A}
 .editor .clip text{font-size:12px;font-weight:600;fill:#121211;pointer-events:none}
 .editor .clip.doc text,.editor .clip.out text{fill:#ECE9E0}
 .editor .clip.on rect,.editor .clip.on path{stroke:#fff;stroke-width:2.5}
@@ -733,22 +733,26 @@ p{margin:0;text-wrap:pretty}
 
 /* herramientas: constelación */
 .tools{background:#F3F3F1}
-.tools-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
-.cosmos{position:relative;height:clamp(460px,64vh,680px);border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.cosmos-legend{position:absolute;z-index:3;left:18px;top:16px;right:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-family:var(--f-display);font-size:var(--t-xs);font-weight:600;pointer-events:none}
-.cosmos-legend span{display:inline-flex;align-items:center;gap:6px}
-.cosmos-legend i{width:12px;height:12px;border-radius:50%}
-.cosmos-legend i.av{background:var(--ink)}.cosmos-legend i.dt{background:var(--acid);box-shadow:inset 0 0 0 1px var(--ink)}
-.cosmos-legend em{margin-left:auto;font-style:normal;font-weight:500;color:var(--ink-3)}
-.bub{position:absolute;left:0;top:0;border-radius:50%;border:0;display:grid;place-items:center;align-content:center;text-align:center;padding:0 .7em;font-family:var(--f-display);font-weight:650;line-height:1.02;letter-spacing:-.01em;
-  cursor:grab;touch-action:none;will-change:transform;transition:opacity .35s,box-shadow .3s}
-.bub:active{cursor:grabbing}
-.bub.av{background:var(--ink);color:#fff}
-.bub.dt{background:var(--acid);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.bub small{display:block;font-size:.6em;font-weight:500;opacity:.72;margin-top:.35em}
-.bub.on{box-shadow:0 0 0 5px #fff,0 0 0 7px var(--ink),0 20px 40px -14px rgba(0,0,0,.45)}
-.bub.dt.on{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 5px #fff,0 0 0 7px var(--ink),0 20px 40px -14px rgba(0,0,0,.45)}
-.bub.dim{opacity:.16}
+.tools-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.flow{position:relative;padding-left:60px}
+.flow-line{position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.flow-line i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(var(--acid),var(--orange))}
+.flow-line b{position:absolute;left:50%;top:var(--p,0%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 7px rgba(255,107,0,.2)}
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stage{position:relative;background:#fff;border-radius:16px;padding:16px 20px 18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .35s,transform .35s var(--ease)}
+.stage::before{content:attr(data-n);position:absolute;left:-60px;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:14px;transition:background .35s,color .35s,border-color .35s}
+.stage.lit{box-shadow:0 0 0 2px var(--ink);transform:translateX(4px)}
+.stage.lit::before{background:var(--ink);color:var(--acid);border-color:var(--ink)}
+.view.is-on .stage{animation:fade .6s var(--ease) both;animation-delay:calc(var(--i) * 80ms)}
+.stage h4{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
+.stage > p{font-size:var(--t-s);color:var(--ink-2);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tool{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:#fff;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);transition:background .2s,color .2s}
+.tool .lv{display:inline-flex;gap:3px}
+.tool .lv i{width:5px;height:14px;border-radius:2px;background:var(--line)}
+.tool .lv i.f{background:var(--orange)}
+.tool:hover,.tool.on{background:var(--ink);color:#fff}
+.tool.on .lv i.f,.tool:hover .lv i.f{background:var(--acid)}
 .langs-title{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.035em;margin:clamp(40px,7vh,72px) 0 18px}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .lang{display:flex;align-items:center;gap:18px;background:#fff;border-radius:18px;padding:clamp(16px,2vw,24px);box-shadow:0 0 0 1px var(--line)}
@@ -1207,13 +1211,31 @@ p{margin:0;text-wrap:pretty}
         <figure class="print"><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
       </div>
       <div class="pg pg-text">
-        <div class="pg-meta"><span><b>C</b>Reconocimientos</span><span>Concepto y prototipo</span></div>
+        <div class="pg-meta"><span><b>C</b>Reconocimientos</span><span>Concepto y organización</span></div>
         <h3>ChampiAwards</h3>
-        <p class="pg-role">Concepto, selección y prototipo</p>
-        <p>Codiseñé el concepto y la selección de los ChampiAwards y la organización en colaboración con el equipo de comunicación central. También modelé y animé la estatuilla en 3D y desarrollé un prototipo web para organizar evaluaciones y reconocimientos.</p>
+        <p class="pg-role">Concepto, selección y organización</p>
+        <p>Codiseñé el concepto y la selección de los ChampiAwards y la organización en colaboración con el equipo de comunicación central. También modelé y animé la estatuilla en 3D.</p>
         <dl class="facts words">
-          <div><dt>prototipo</dt><dd>Next.js, React, TypeScript</dd></div>
-          <div><dt>datos</dt><dd>Supabase y PostgreSQL</dd></div>
+          <div><dt>con el equipo de comunicación central</dt><dd>Concepto y selección</dd></div>
+          <div><dt>modelado y animación</dt><dd>Estatuilla 3D</dd></div>
+        </dl>
+      </div>
+    </article>
+    <!-- C3 -->
+    <article class="spread" data-line="C" data-title="GradeSplit">
+      <div class="pg pg-photos n3">
+        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-1.jpg" alt="Interfaz de GradeSplit comparando una referencia y una toma final con corte vertical" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-1.jpg</code></div></div></figure>
+        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-2.jpg" alt="La misma toma corregida por dos motores de GradeSplit y por DaVinci Resolve en vivo" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-2.jpg</code></div></div></figure>
+        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-3.jpg" alt="Antes y después del motor de color de GradeSplit en dos tomas de bosque" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-3.jpg</code></div></div></figure>
+      </div>
+      <div class="pg pg-text">
+        <div class="pg-meta"><span><b>C</b>Software propio</span><span class="num">v2.7.8</span></div>
+        <h3>GradeSplit</h3>
+        <p class="pg-role">Diseño y desarrollo · Electron, React y TypeScript</p>
+        <p>Aplicación de escritorio para corrección de color. Compara una referencia con la toma final, mide qué tanto se parecen y crea LUTs y PowerGrades que se conectan en vivo con DaVinci Resolve.</p>
+        <dl class="case">
+          <div><dt>Qué hace</dt><dd>Cinco modos de comparación, scopes en vivo, sugerencias de referencias por tipo de luz, emulación de película y exportación de comparativas con metadatos.</dd></div>
+          <div><dt>Integración</dt><dd>Un puente en Python lee la timeline de Resolve, aplica los grades y mide la diferencia de color con lo que muestra Resolve.</dd></div>
         </dl>
       </div>
     </article>
@@ -1413,16 +1435,19 @@ p{margin:0;text-wrap:pretty}
 <section class="sheet xview tools view" data-view="herramientas" id="herramientas" aria-labelledby="toolsTitle">
   <div class="x-head">
     <h2 id="toolsTitle" class="split">Herramientas</h2>
-    <div class="filters" id="skFilters" role="group" aria-label="Filtrar herramientas por nivel">
-      <button type="button" data-lv="all" aria-pressed="true">Todas</button>
-      <button type="button" data-lv="3" aria-pressed="false">Avanzado</button>
-      <button type="button" data-lv="2" aria-pressed="false">Intermedio</button>
-      <button type="button" data-lv="1" aria-pressed="false">Aprendiendo</button>
-    </div>
+    <p>Del concepto a la pantalla: cada herramienta en su lugar del proceso.</p>
   </div>
   <div class="tools-grid">
-    <div class="cosmos" id="cosmos">
-      <div class="cosmos-legend" aria-hidden="true"><span><i class="av"></i>Audiovisual</span><span><i class="dt"></i>Datos y desarrollo</span><em>Arrastra y lanza las burbujas</em></div>
+    <div class="flow" id="flow">
+      <div class="flow-line" aria-hidden="true"><i></i><b></b></div>
+      <ol class="stages">
+        <li class="stage" data-n="01" style="--i:0"><h4>Concepto y diseño</h4><p>Donde la idea toma forma visual.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Piezas gráficas para campañas, como las convocatorias de VoluntariadoMx.">Photoshop e Illustrator<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button></div></li>
+        <li class="stage" data-n="02" style="--i:1"><h4>Montaje</h4><p>La historia se arma en la línea de tiempo.</p><div class="chips"><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Montaje de documentales y campañas: El camino del caracol, Raíces y Los maestros.">Premiere Pro<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button></div></li>
+        <li class="stage" data-n="03" style="--i:2"><h4>Color y sonido</h4><p>El acabado que se ve y se escucha.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Corrección de color y montaje.">DaVinci Resolve<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Limpieza, mezcla y diseño sonoro de entrevistas y documentales.">Audition<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button></div></li>
+        <li class="stage" data-n="04" style="--i:3"><h4>Animación y 3D</h4><p>Movimiento, gráficos y modelos.</p><div class="chips"><button class="tool" type="button" data-tag="Avanzado" data-lv="3" data-note="Animación y gráficos en movimiento para piezas institucionales y campañas.">After Effects<span class="lv" aria-label="Avanzado"><i class="f"></i><i class="f"></i><i class="f"></i></span></button><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Modelado y animación 3D, como la estatuilla de ChampiAwards.">Blender<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button></div></li>
+        <li class="stage" data-n="05" style="--i:4"><h4>Automatización e integración</h4><p>Herramientas que conectan un software con otro.</p><div class="chips"><button class="tool" type="button" data-tag="Intermedio" data-lv="2" data-note="Automatización entre programas, como el puente de GradeSplit con DaVinci Resolve, y análisis de audiencias en ChampiLeaks.">Python<span class="lv" aria-label="Intermedio"><i class="f"></i><i class="f"></i><i></i></span></button><button class="tool" type="button" data-tag="En proyectos" data-lv="1" data-note="IA local para automatizar tareas repetitivas.">Ollama<span class="lv" aria-label="En proyectos"><i class="f"></i><i></i><i></i></span></button></div></li>
+        <li class="stage" data-n="06" style="--i:5"><h4>Datos y web</h4><p>Medir lo que se publica y llevarlo a la web.</p><div class="chips"><button class="tool" type="button" data-tag="Aprendiendo" data-lv="1" data-note="En aprendizaje en el Diplomado en Data Analyst y Business Intelligence (UDEM).">Power BI<span class="lv" aria-label="Aprendiendo"><i class="f"></i><i></i><i></i></span></button><button class="tool" type="button" data-tag="En exploración" data-lv="1" data-note="Bases de datos para proyectos propios.">Supabase y PostgreSQL<span class="lv" aria-label="En exploración"><i class="f"></i><i></i><i></i></span></button><button class="tool" type="button" data-tag="En proyectos" data-lv="1" data-note="Interfaces con React y TypeScript, como la de GradeSplit.">Next.js y React<span class="lv" aria-label="En proyectos"><i class="f"></i><i></i><i></i></span></button></div></li>
+      </ol>
     </div>
     <aside class="sk-detail" id="toolDetail" aria-live="polite"></aside>
   </div>
@@ -1798,7 +1823,7 @@ p{margin:0;text-wrap:pretty}
       { id: 'car', k: 'doc', row: 0, a: 2026.25, l: 'El camino del caracol', t: 'El camino del caracol', o: 'Documental. Dirección y edición', w: '2026', d: 'Proceso pedagógico y comunitario en una sola narrativa.' }
     ];
     const tracks = [{ k: 'work', name: 'V1 · TRABAJO', rows: 2 }, { k: 'edu', name: 'V2 · FORMACIÓN', rows: 3 }, { k: 'doc', name: 'A1 · DOCUMENTALES', rows: 1 }];
-    const KIND = { work: ['Trabajo', '#C6F136'], edu: ['Formación', '#9DB0FF'], doc: ['Documental', '#FF7A59'] };
+    const KIND = { work: ['Trabajo', '#FFC400'], edu: ['Formación', '#FF6B00'], doc: ['Documental', '#FFE08A'] };
     const RH = 30, RULER = 30, X0 = 136;
     let W = 0, H = 0, xs, t = NOW, cur = null, svg, dim, rbar, ph, raf = 0, clips = {};
     const x2t = x => T0 + (x - X0) / (W - X0 - 14) * (T1 - T0);
@@ -1940,7 +1965,7 @@ p{margin:0;text-wrap:pretty}
       if (reduce) return;
       const r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
       cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cx = r.width / 2, cy = r.height * .42, cols = ['#C6F136', '#1E1E1C', '#FF4D3D', '#9DB0FF', '#FFFFFF'];
+      const cx = r.width / 2, cy = r.height * .42, cols = ['#FFC400', '#1E1E1C', '#FF4D3D', '#FF6B00', '#FFFFFF'];
       for (let k = 0; k < 140; k++) { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9; parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, s: 5 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[k % 5], life: 1 }); }
       if (!craf) craf = requestAnimationFrame(tick);
       function tick() {
@@ -1987,89 +2012,36 @@ p{margin:0;text-wrap:pretty}
     go(0, false);
   })();
 
-  /* ---------------- herramientas: constelación con física ---------------- */
-  (function cosmos() {
-    const box = $('#cosmos'), det = $('#toolDetail'); if (!box) return;
-    const TOOLS = [
-      ['Premiere Pro', 'av', 3, 'Avanzado', 'Montaje de documentales y campañas: El camino del caracol, Raíces y Los maestros.'],
-      ['After Effects', 'av', 3, 'Avanzado', 'Animación y gráficos en movimiento para piezas institucionales y campañas.'],
-      ['Audition', 'av', 3, 'Avanzado', 'Limpieza, mezcla y diseño sonoro de entrevistas y documentales.'],
-      ['DaVinci Resolve', 'av', 2, 'Intermedio', 'Corrección de color y montaje.'],
-      ['Photoshop e Illustrator', 'av', 2, 'Intermedio', 'Piezas gráficas para campañas, como las convocatorias de VoluntariadoMx.'],
-      ['Blender', 'av', 2, 'Intermedio', 'Modelado y animación 3D, como la estatuilla de ChampiAwards.'],
-      ['Python', 'dt', 2, 'Intermedio', 'Segmentación de audiencias, análisis de comentarios y métricas en ChampiLeaks.'],
-      ['Power BI', 'dt', 1, 'Aprendiendo', 'En aprendizaje en el Diplomado en Data Analyst y Business Intelligence (UDEM).'],
-      ['Supabase y PostgreSQL', 'dt', 1, 'En exploración', 'Datos del prototipo de ChampiAwards y Conecta +.'],
-      ['Next.js y React', 'dt', 1, 'En proyectos', 'Prototipo web de ChampiAwards con TypeScript.'],
-      ['Ollama', 'dt', 1, 'En proyectos', 'Automatización con IA local: un modelo Qwen3 de 8 mil millones de parámetros organiza un mazo de estudio.']
-    ];
-    let W = 0, H = 0, raf = 0, sel = null, mouse = { x: -999, y: -999 }, drag = null;
-    const B = TOOLS.map(([name, g, lv, tag, note]) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = `bub ${g}`; b.innerHTML = `${name}<small>${tag}</small>`; b.setAttribute('aria-label', `${name}, ${tag}`);
-      box.appendChild(b);
-      return { el: b, name, g, lv, tag, note, x: 0, y: 0, vx: 0, vy: 0, r: 40 };
-    });
-    function size() {
-      W = box.clientWidth; H = box.clientHeight;
-      const base = Math.max(38, Math.min(Math.min(W, H) * (W < 600 ? .19 : .185), 112));
-      B.forEach(b => { b.r = base * (b.lv === 3 ? 1 : b.lv === 2 ? .82 : .7); b.el.style.width = b.el.style.height = b.r * 2 + 'px'; b.el.style.fontSize = Math.max(11, b.r * .2) + 'px'; });
-    }
-    function drop() { B.forEach((b, i) => { b.x = b.g === 'av' ? W * (.15 + Math.random() * .3) : W * (.55 + Math.random() * .3); b.y = -b.r - Math.random() * H * .9; b.vx = (Math.random() - .5) * 4; b.vy = 2 + Math.random() * 4; }); }
-    function step() {
-      const ty = H * .54;
-      B.forEach(b => {
-        if (drag && drag.b === b) return;
-        const tx = b.g === 'av' ? W * .3 : W * .7;
-        b.vx += (tx - b.x) * .0006; b.vy += (ty - b.y) * .0006 + (b.y < 0 ? .5 : 0);
-        const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy), R = b.r + 70;
-        if (d < R && d > 0) { const f = (R - d) / R * 1.4; b.vx += dx / d * f; b.vy += dy / d * f; }
-        b.vx *= .9; b.vy *= .9; b.x += b.vx; b.y += b.vy;
-      });
-      for (let pass = 0; pass < 5; pass++) for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
-        const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || .01, m = a.r + c.r + 5 - d;
-        if (m > 0) { const nx = dx / d, ny = dy / d, ka = drag && drag.b === a ? 0 : drag && drag.b === c ? 1 : .5;
-          a.x -= nx * m * ka; a.y -= ny * m * ka; c.x += nx * m * (1 - ka); c.y += ny * m * (1 - ka);
-          const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny; if (rv < 0 && !pass) { a.vx += nx * rv * .5; a.vy += ny * rv * .5; c.vx -= nx * rv * .5; c.vy -= ny * rv * .5; } }
-      }
-      B.forEach(b => {
-        if (b.x < b.r) { b.x = b.r; b.vx *= -.6; } if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -.6; }
-        if (b.y > H - b.r) { b.y = H - b.r; b.vy *= -.6; } if (b.y < b.r + 40 && b.vy <= 0 && b.y > 0) { b.y = b.r + 40; b.vy *= -.5; }
-      });
-    }
-    function render() { B.forEach(b => b.el.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`); }
-    function loop() { step(); render(); raf = requestAnimationFrame(loop); }
-    function start() { size(); drop(); if (reduce) { B.forEach(b => b.y = Math.random() * H); for (let k = 0; k < 600; k++) step(); render(); return; } cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  /* ---------------- herramientas: flujo del concepto a la pantalla ---------------- */
+  (function flow() {
+    const box = $('#flow'), det = $('#toolDetail'); if (!box) return;
+    const stages = $$('.stage', box), tools = $$('.tool', box), line = $('.flow-line', box);
+    let raf = 0, t0 = 0, held = false;
+    const D = 7000;
     function show(b) {
-      sel = b; B.forEach(x => x.el.classList.toggle('on', x === b));
-      const dots = '●'.repeat(b.lv) + '○'.repeat(3 - b.lv);
-      det.innerHTML = `<span class="sk-lv swap">${b.tag}</span><h4 class="swap">${b.name}</h4><p class="swap">${b.note}</p><span class="sk-big" aria-hidden="true">${dots}</span>`;
+      tools.forEach(x => x.classList.toggle('on', x === b));
+      const lv = +b.dataset.lv;
+      det.innerHTML = `<span class="sk-lv swap">${b.dataset.tag}</span><h4 class="swap">${b.firstChild.textContent}</h4><p class="swap">${b.dataset.note}</p><span class="sk-big" aria-hidden="true">${'●'.repeat(lv)}${'○'.repeat(3 - lv)}</span>`;
     }
-    box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      if (drag) { const b = drag.b; b.vx = (mouse.x - drag.ox - b.x); b.vy = (mouse.y - drag.oy - b.y); b.x = mouse.x - drag.ox; b.y = mouse.y - drag.oy; drag.moved += Math.abs(b.vx) + Math.abs(b.vy); } });
-    box.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
-    B.forEach(b => {
-      b.el.addEventListener('pointerdown', e => { const r = box.getBoundingClientRect(); drag = { b, ox: e.clientX - r.left - b.x, oy: e.clientY - r.top - b.y, moved: 0 }; b.el.setPointerCapture(e.pointerId); mouse.x = mouse.y = -999; });
-      b.el.addEventListener('pointerup', () => { if (drag && drag.b === b) { if (drag.moved < 8) show(b); drag = null; } });
-      b.el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(b); } });
-      b.el.addEventListener('focus', () => show(b));
-    });
-    $$('#skFilters button').forEach(btn => btn.addEventListener('click', () => {
-      $$('#skFilters button').forEach(x => x.setAttribute('aria-pressed', x === btn));
-      const f = btn.dataset.lv;
-      B.forEach(b => b.el.classList.toggle('dim', f !== 'all' && String(b.lv) !== f));
-      const first = B.find(b => f === 'all' || String(b.lv) === f); if (first) show(first);
-      if (!reduce) B.forEach(b => { if (f === 'all' || String(b.lv) === f) b.vy -= 9; });
-    }));
+    function light(k) { stages.forEach((st, i) => st.classList.toggle('lit', i === k)); }
+    function setP(p) {
+      // la señal se detiene en el centro de cada etapa
+      const k = Math.min(stages.length - 1, Math.floor(p * stages.length)), st = stages[k];
+      const y = st.offsetTop + st.offsetHeight / 2, h = line.offsetHeight;
+      line.style.setProperty('--p', Math.max(0, Math.min(100, (y - line.offsetTop) / h * 100)) + '%');
+      if (!st.classList.contains('lit')) { light(k); if (!held) show($('.tool', st)); }
+    }
+    function loop(now) { if (!t0) t0 = now; setP(((now - t0) % D) / D); raf = requestAnimationFrame(loop); }
+    tools.forEach(b => b.addEventListener('click', () => { held = true; cancelAnimationFrame(raf); raf = 0; light(stages.indexOf(b.closest('.stage'))); setP(stages.indexOf(b.closest('.stage')) / stages.length + .001); show(b); }));
     const langs = $$('.lang');
     document.addEventListener('view', e => {
       if (e.detail === 'herramientas') {
-        start();
+        held = false; t0 = 0; show(tools[0]);
+        if (reduce) setP(0); else { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
         langs.forEach(l => { const a = l.querySelector('.arc'); a.style.transition = 'none'; a.style.strokeDashoffset = 264; void a.getBoundingClientRect(); a.style.transition = ''; requestAnimationFrame(() => a.style.strokeDashoffset = 264 * (1 - +l.dataset.v)); });
       } else { cancelAnimationFrame(raf); raf = 0; }
     });
-    addEventListener('resize', () => { if (viewName === 'herramientas') size(); });
-    show(B[0]);
+    show(tools[0]);
   })();
 
   /* ---------------- galería: sala de museo ---------------- */
