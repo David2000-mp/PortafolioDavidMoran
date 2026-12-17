@@ -85,6 +85,65 @@ p{margin:0;text-wrap:pretty}
 @media (hover:hover){.print:not(.diagram):hover{transform:rotate(0deg) translateY(-5px) scale(1.02)!important;box-shadow:0 1px 1px var(--shadow),0 26px 36px -18px var(--shadow);z-index:5}}
 .tape{position:absolute;z-index:3;width:78px;height:22px;background:var(--acid);opacity:.75;mix-blend-mode:multiply;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg)}
 
+/* ---------- INTENZA: escaparate ---------- */
+.ix{--ix-bg:#0F0F10;--ix-cream:#E6E1D8;--ix-grad:linear-gradient(180deg,#F8A100,#FF3C00 55%,#7A0E00);
+  position:relative;margin:clamp(48px,7vw,110px) calc(var(--gutter) * -1) clamp(40px,6vw,90px);padding:clamp(48px,7vw,104px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate}
+.ix::before{content:"";position:absolute;z-index:-1;width:70vw;height:70vw;max-width:980px;max-height:980px;right:-20vw;top:-30vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,0,.22),transparent);pointer-events:none}
+.ix-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.ix-kicker{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0}
+.ix-dot{width:8px;height:8px;border-radius:50%;background:#FF6B00;box-shadow:0 0 0 0 rgba(255,107,0,.6);animation:ixPulse 2.4s infinite}
+@keyframes ixPulse{70%{box-shadow:0 0 0 10px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
+.ix-logo{width:100%;max-width:560px;height:auto;display:block}
+.ix-lead{font-size:var(--t-l);line-height:1.45;margin:0;max-width:44ch;color:rgba(230,225,216,.82)}
+.ix-lead b{color:var(--ix-cream);font-weight:600}
+.ix-ba{position:relative;margin:0;aspect-ratio:16 / 9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgba(255,80,0,.45),0 0 0 1px rgba(230,225,216,.08);touch-action:pan-y}
+.ix-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ix-after{clip-path:inset(0 0 0 var(--x))}
+.ix-handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ix-cream);pointer-events:none}
+.ix-handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ix-grad);color:#fff;font-style:normal;font-family:var(--f-display);font-weight:700;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.ix-tag{position:absolute;top:14px;padding:6px 11px;border-radius:999px;background:rgba(15,15,16,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:12px;font-weight:600;pointer-events:none}
+.ix-tag.l{left:14px}.ix-tag.r{right:14px;color:#FFB347}
+.ix-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ix-ba:has(input:focus-visible){outline:2px solid #FF6B00;outline-offset:4px}
+.ix-cap{font-size:var(--t-xs);opacity:.55;margin:12px 0 clamp(36px,5vw,72px)}
+.ix-feat{list-style:none;counter-reset:ix;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ix-feat li{counter-increment:ix;position:relative;padding-top:22px;border-top:1px solid rgba(230,225,216,.16)}
+.ix-feat li::before{content:"0" counter(ix);position:absolute;top:-1px;left:0;width:38px;height:2px;background:var(--ix-grad);font-size:0}
+.ix-feat li::after{content:"0" counter(ix);position:absolute;top:22px;right:0;font-family:var(--f-display);font-size:12px;opacity:.4}
+.ix-feat b{display:block;font-family:var(--f-display);font-size:var(--t-xl);line-height:1;letter-spacing:-.02em;margin-bottom:10px}
+.ix-feat span{font-size:var(--t-s);line-height:1.45;color:rgba(230,225,216,.72)}
+.ix-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:clamp(40px,6vw,84px) 0}
+.ix-stats div{margin:0}
+.ix-stats dt{font-family:var(--f-display);font-weight:800;font-size:clamp(48px,6.5vw,104px);line-height:.9;letter-spacing:-.04em;background:var(--ix-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ix-stats dd{margin:8px 0 0;font-size:var(--t-s);color:rgba(230,225,216,.72);max-width:22ch}
+.ix-window{border-radius:12px;overflow:hidden;background:#1a1a1b;box-shadow:0 0 0 1px rgba(230,225,216,.1),0 50px 100px -50px #000;transform:perspective(1600px) rotateX(var(--ix-tilt,10deg));transform-origin:50% 100%;transition:transform .9s var(--ease)}
+.ix-window.on{--ix-tilt:0deg}
+.ix-bar{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-bottom:1px solid rgba(230,225,216,.08)}
+.ix-bar i{width:10px;height:10px;border-radius:50%;background:rgba(230,225,216,.18)}
+.ix-bar i:first-child{background:#FF6B00}
+.ix-bar span{margin-left:10px;font-family:var(--f-display);font-size:12px;opacity:.5}
+.ix-window img{display:block;width:100%;height:auto}
+.ix-more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,3vw,40px);min-height:48px;padding:0 22px;border-radius:999px;background:var(--ix-cream);color:#0F0F10;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);text-decoration:none;transition:background-color .25s,color .25s}
+.ix-more:hover{background:#FF6B00;color:#fff}
+@media (max-width:900px){.ix-head{grid-template-columns:1fr}.ix-feat,.ix-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ix-tag{font-size:11px;top:10px}.ix-tag.l{left:10px}.ix-tag.r{right:10px}.ix-handle i{width:40px;height:40px}.ix-feat{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ix-window{transform:none}.ix-dot{animation:none}}
+/* ---------- túnel de imágenes ---------- */
+.tunel{position:relative;height:clamp(260px,27vw,420px);margin:clamp(20px,3vw,44px) calc(var(--gutter) * -1) 0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.tunel:active{cursor:grabbing}
+.tunel:focus-visible{box-shadow:inset 0 0 0 2px var(--orange)}
+.tunel-ring{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
+.tunel-ring li{position:absolute;backface-visibility:hidden;will-change:transform}
+.tunel-ring a{position:relative;display:block;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);-webkit-user-drag:none}
+.tunel-ring img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.tunel-ring span{position:absolute;left:10px;right:10px;bottom:10px;font-family:var(--f-display);font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.tunel-ring a:hover img,.tunel-ring a:focus-visible img{transform:scale(1.06)}
+.tunel-ring a:hover span,.tunel-ring a:focus-visible span{opacity:1;transform:none}
+.tunel::before,.tunel::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}
+.tunel::before{left:0;background:linear-gradient(90deg,var(--page),transparent)}
+.tunel::after{right:0;background:linear-gradient(270deg,var(--page),transparent)}
+@media (max-width:760px){.tunel{height:230px}}
+.tunel-tip{text-align:center;font-size:var(--t-xs);opacity:.6;margin:10px 0 clamp(28px,4vw,56px)}
 /* ---------- portada ---------- */
 .stack{position:relative}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--cover);color:var(--on-cover)}
@@ -259,6 +318,7 @@ p{margin:0;text-wrap:pretty}
 .pg-text{height:var(--h);overflow-y:auto;padding:clamp(26px,3.2vw,52px);display:flex;flex-direction:column;gap:clamp(12px,1.3vw,20px);scrollbar-width:thin}
 .pg-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-display);font-size:var(--t-s);color:var(--ink-2)}
 .pg-meta b{font-weight:700;color:var(--ink);background:var(--acid);border-radius:999px;padding:0 .55em;margin-right:.4em}
+.pg-logo{display:block;width:min(300px,80%);height:auto;margin:0 0 6px}
 .pg-text h3{font-size:clamp(36px,3.9vw,66px);line-height:.96;letter-spacing:-.035em;font-variation-settings:"wdth" 86}
 .pg-role{font-family:var(--f-display);font-weight:600;font-size:clamp(17px,1.35vw,21px)}
 .pg-text p{font-size:clamp(18px,1.42vw,23px);line-height:1.42;max-width:38ch}
@@ -1032,6 +1092,35 @@ p{margin:0;text-wrap:pretty}
   <!-- PÁGINA 2 -->
   <section class="sheet intro" id="quien" aria-labelledby="fullName">
     <h2 class="full-name" id="fullName"><span>David</span><span>Morán Pérez</span></h2>
+    <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
+      <ul class="tunel-ring" id="tunelRing">
+        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-mirate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Mírate en mis ojos</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/voluntariadomx-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/guajira-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-pescador.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/maristas-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Provincia Marista</span></a></li>
+        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-skate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/voluntariadomx-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/guajira-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-5.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-concierto.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-4.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-7.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+      </ul>
+    </div>
+    <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
     <div class="intro-lead">
       <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
       <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
@@ -1060,6 +1149,43 @@ p{margin:0;text-wrap:pretty}
       </article>
     </div>
     <p class="disc-tip">Elige una disciplina para verla en pantalla completa. Dentro puedes pasar a las demás.</p>
+    <section class="ix" id="intenza" aria-labelledby="ixTitle">
+      <div class="ix-head">
+        <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
+        <h2 class="sr" id="ixTitle">INTENZA Color</h2>
+        <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy">
+        <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia y encuentra el look de tu toma, que luego envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+      </div>
+
+      <figure class="ix-ba" id="ixBA" style="--x:50%">
+        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="896" height="504" loading="lazy" decoding="async">
+        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="896" height="504" loading="lazy" decoding="async">
+        <span class="ix-tag l">Antes · log de cámara</span><span class="ix-tag r">Después · INTENZA</span>
+        <span class="ix-handle" aria-hidden="true"><i>‹ ›</i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </figure>
+      <figcaption class="ix-cap">Arrastra para comparar. Toma de mi trabajo, corregida dentro de INTENZA.</figcaption>
+
+      <ol class="ix-feat">
+        <li><b>Auto-Match</b><span>Compara tu toma con una referencia, mide qué tanto se parecen y propone el ajuste.</span></li>
+        <li><b>Color perceptual</b><span>Curvas y 6 colores en OKLCh para mover tonos de piel sin romper los neutros.</span></li>
+        <li><b>Película</b><span>Emulación fotoquímica con grano, halación y óptica, en video y en foto RAW.</span></li>
+        <li><b>En vivo</b><span>Puente con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA.</span></li>
+      </ol>
+
+      <dl class="ix-stats">
+        <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
+        <div><dt>14</dt><dd>perfiles de película originales</dd></div>
+        <div><dt>3</dt><dd>motores en paridad: TypeScript, C++ y CUDA</dd></div>
+        <div><dt>7</dt><dd>looks de cine calibrados para log de cámara</dd></div>
+      </dl>
+
+      <div class="ix-window">
+        <div class="ix-bar" aria-hidden="true"><i></i><i></i><i></i><span>INTENZA Color · PowerGrade</span></div>
+        <img src="media/intenza-1.jpg" alt="Interfaz de INTENZA Color en modo PowerGrade con comparación antes y después, ruedas HDR y cadena de nodos" width="1920" height="822" loading="lazy" decoding="async">
+      </div>
+      <a class="ix-more" href="#proyectos" data-ix-album>Ver ficha en el álbum <i aria-hidden="true">→</i></a>
+    </section>
     <a class="next-view" href="#proyectos"><div><span>Siguiente</span><b>Álbum de proyectos</b></div><i aria-hidden="true">→</i></a>
   </section>
 </div>
@@ -1292,18 +1418,20 @@ p{margin:0;text-wrap:pretty}
       </div>
     </article>
     <!-- C3 -->
-    <article class="spread" data-line="C" data-title="GradeSplit">
-      <div class="pg pg-photos n1">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/gradesplit-1.jpg" alt="Interfaz de GradeSplit comparando una referencia y una toma final con corte vertical" loading="lazy" decoding="async"><div class="slot-hint"><code>media/gradesplit-1.jpg</code></div></div></figure>
+    <article class="spread" data-line="C" data-title="INTENZA Color">
+      <div class="pg pg-photos n2">
+        <figure class="print"><div class="slot is-empty"><img data-src="media/intenza-1.jpg" alt="INTENZA Color en modo PowerGrade: comparación antes y después de un retrato, con ruedas HDR y cadena de nodos conectada a DaVinci Resolve" loading="lazy" decoding="async"><div class="slot-hint"><code>media/intenza-1.jpg</code></div></div></figure>
+        <figure class="print"><div class="slot is-empty"><img data-src="media/intenza-despues.jpg" alt="Retrato de un señor con sombrero corregido en INTENZA Color" loading="lazy" decoding="async"><div class="slot-hint"><code>media/intenza-despues.jpg</code></div></div></figure>
       </div>
       <div class="pg pg-text">
-        <div class="pg-meta"><span><b>C</b>Software propio</span><span class="num">v2.7.8</span></div>
-        <h3>GradeSplit</h3>
-        <p class="pg-role">Diseño y desarrollo · Electron, React y TypeScript</p>
-        <p>Aplicación de escritorio para corrección de color. Compara una referencia con la toma final, mide qué tanto se parecen y crea LUTs y PowerGrades que se conectan en vivo con DaVinci Resolve.</p>
+        <div class="pg-meta"><span><b>C</b>Software propio</span><span class="num">v4.0.0</span></div>
+        <img class="pg-logo" src="media/intenza-logo.png" alt="" width="334" height="85" loading="lazy">
+        <h3><span class="sr">INTENZA </span>Color</h3>
+        <p class="pg-role">Diseño y desarrollo · Electron, React, TypeScript y C++/CUDA</p>
+        <p>Estudio de color de escritorio, antes llamado GradeSplit. Compara una referencia con tu toma, mide qué tanto se parecen y construye el look como LUT, PowerGrade o nodos que se envían en vivo a DaVinci Resolve y Premiere Pro.</p>
         <dl class="case">
-          <div><dt>Qué hace</dt><dd>Cinco modos de comparación, scopes en vivo, sugerencias de referencias por tipo de luz, emulación de película y exportación de comparativas con metadatos.</dd></div>
-          <div><dt>Integración</dt><dd>Un puente en Python lee la timeline de Resolve, aplica los grades y mide la diferencia de color con lo que muestra Resolve.</dd></div>
+          <div><dt>Qué hace</dt><dd>Auto-Match con la referencia, curvas y 6 colores en OKLCh, emulación de película, modo Foto con revelado RAW por lotes y video con proxy de 10 bits.</dd></div>
+          <div><dt>Integración</dt><dd>Puente en vivo con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA que lleva el mismo motor dentro de DaVinci Resolve.</dd></div>
         </dl>
       </div>
     </article>
@@ -2388,5 +2516,45 @@ p{margin:0;text-wrap:pretty}
     const sel = () => { const r = document.createRange(); r.selectNodeContents($('#mailAddr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Correo seleccionado, cópialo con Ctrl+C'); };
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => say('Correo copiado'), sel); else sel();
   });
+})();
+</script>
+
+<script>
+/* Túnel de imágenes: tarjetas sobre la cara interna de un cilindro (CSS 3D). */
+(function(){
+  var box=document.getElementById('tunel'),ring=document.getElementById('tunelRing');if(!box)return;
+  var li=[].slice.call(ring.children),N=li.length,STEP=12,off=0,vel=0,drag=null,moved=0,last=0,run=false,seen=false;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches,R,Zc,cw,P;
+  function size(){var d=Object.assign({},box.dataset),W=box.clientWidth;if(W<700&&d.m){var m=d.m.split(',');d.step=m[0];d.p=m[1];d.r=m[2];d.d=m[3]}STEP=+d.step;P=W*d.p;R=W*d.r;Zc=P-d.d*R;
+    cw=2*R*Math.tan(STEP/2*Math.PI/180)*.92;box.style.perspective=P+'px';var h=cw*d.a;
+    li.forEach(function(e){e.style.width=cw+'px';e.style.height=h+'px';e.style.left=-cw/2+'px';e.style.top=-h/2+'px'});draw()}
+  function draw(){var span=N*STEP;for(var i=0;i<N;i++){var a=((i*STEP+off)%span+span)%span;if(a>=span/2)a-=span;
+    var e=li[i];if(Math.abs(a)>+box.dataset.max){e.style.visibility='hidden';continue}
+    e.style.visibility='';e.style.transform='translateZ('+Zc+'px) rotateY('+a+'deg) translateZ('+(-R)+'px)'}}
+  function tick(t){var dt=Math.min(64,t-last);last=t;
+    if(!drag){if(Math.abs(vel)>.002){off+=vel*dt;vel*=Math.pow(.94,dt/16)}else{vel=0;if(!still)off-=dt*.004}}
+    draw();if(run)requestAnimationFrame(tick)}
+  function play(on){if(on&&!run){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!on)run=false}
+  box.addEventListener('pointerdown',function(e){if(e.button)return;drag={x:e.clientX,t:performance.now()};moved=0;vel=0});
+  addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,now=performance.now();moved+=Math.abs(dx);
+    var k=90/box.clientWidth;off+=dx*k;vel=dx*k/Math.max(8,now-drag.t);drag={x:e.clientX,t:now};if(!run)draw()});
+  addEventListener('pointerup',function(){drag=null});addEventListener('pointercancel',function(){drag=null});
+  box.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+  box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();off-=e.deltaX*.06;if(!run)draw()}},{passive:false});
+  box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')vel=.06;else if(e.key==='ArrowRight')vel=-.06;else return;e.preventDefault();play(true)});
+  new IntersectionObserver(function(en){seen=en[0].isIntersecting;play(seen)}).observe(box);
+  addEventListener('resize',size);size();
+})();
+</script>
+
+<script>
+/* INTENZA: comparador antes/después, inclinación de la ventana y salto a su ficha del álbum. */
+(function(){
+  var ba=document.getElementById('ixBA');if(!ba)return;var r=ba.querySelector('input');
+  r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%')});
+  var w=document.querySelector('.ix-window');
+  new IntersectionObserver(function(en,o){if(en[0].isIntersecting){w.classList.add('on');o.disconnect()}},{threshold:.35}).observe(w);
+  document.querySelector('[data-ix-album]').addEventListener('click',function(){
+    setTimeout(function(){var d=document.querySelector('#carDots button[aria-label="INTENZA Color"]');if(d)d.click()},400)});
 })();
 </script>
