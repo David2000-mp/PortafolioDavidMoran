@@ -53,7 +53,12 @@ p{margin:0;text-wrap:pretty}
 
 /* ---------- navegación ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:20px;
-  padding:calc(16px + env(safe-area-inset-top,0px)) var(--gutter) 16px;color:#fff;mix-blend-mode:difference;transition:transform .45s var(--ease)}
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutter) 12px;color:var(--ink);
+  background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);
+  transition:transform .45s var(--ease),background-color .35s,color .35s,border-color .35s}
+/* sobre el video de portada: texto claro con degradado oscuro detrás, siempre legible */
+.nav.on-dark{color:#ECE9E0;background:rgba(12,12,12,.72);border-color:rgba(236,233,224,.1)}
+.nav.on-hero{color:#fff;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,0));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .nav.is-hidden{transform:translateY(-110%)}
 .nav a{text-decoration:none;font-family:var(--f-display);font-size:var(--t-s);font-weight:500}
 .nav .brand{font-weight:650}
@@ -87,7 +92,7 @@ p{margin:0;text-wrap:pretty}
 
 /* ---------- INTENZA: escaparate (una pantalla) ---------- */
 .ix{--ix-bg:#0F0F10;--ix-cream:#E6E1D8;--ix-grad:linear-gradient(180deg,#F8A100,#FF3C00 55%,#7A0E00);
-  position:relative;margin:clamp(40px,6vw,88px) calc(var(--gutter) * -1) clamp(32px,4vw,56px);padding:clamp(40px,5vw,72px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate;
+  position:relative;margin:clamp(36px,5vw,64px) calc(var(--gutter) * -1) 0;padding:clamp(40px,5vw,72px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate;
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
 .ix::before{content:"";position:absolute;z-index:-1;width:60vw;height:60vw;max-width:880px;max-height:880px;left:-18vw;bottom:-34vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,0,.2),transparent);pointer-events:none}
 .ix-kicker{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
@@ -131,7 +136,7 @@ p{margin:0;text-wrap:pretty}
 .tunel::before{left:0;background:linear-gradient(90deg,var(--page),transparent)}
 .tunel::after{right:0;background:linear-gradient(270deg,var(--page),transparent)}
 @media (max-width:760px){.tunel{height:230px}}
-.tunel-tip{text-align:center;font-size:var(--t-xs);opacity:.6;margin:10px 0 clamp(28px,4vw,56px)}
+.tunel-tip{position:absolute;left:0;right:0;bottom:6px;z-index:2;text-align:center;font-size:var(--t-xs);opacity:.6;margin:0;pointer-events:none}
 /* ---------- portada ---------- */
 .stack{position:relative}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--cover);color:var(--on-cover)}
@@ -163,13 +168,16 @@ p{margin:0;text-wrap:pretty}
 .sheet + .sheet{margin-top:-24px}
 
 /* ---------- página 2 ---------- */
-.intro{padding:clamp(64px,11vh,130px) var(--gutter) clamp(64px,10vh,110px)}
-.full-name{font-family:var(--f-display);font-weight:700;font-size:clamp(52px,10.4vw,172px);line-height:.86;letter-spacing:-.042em;font-variation-settings:"wdth" var(--wdth,80);margin:0}
+.intro{padding:clamp(48px,8vh,96px) var(--gutter) clamp(48px,7vh,80px)}
+.intro-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+@media (max-width:900px){.intro-top{grid-template-columns:1fr}}
+.full-name{font-family:var(--f-display);font-weight:700;font-size:clamp(52px,8vw,136px);line-height:.86;letter-spacing:-.042em;font-variation-settings:"wdth" var(--wdth,80);margin:0}
 .full-name span{display:block}
-.intro-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,5vw,80px);margin-top:clamp(36px,6vh,72px);align-items:start}
+.intro-lead{display:flex;flex-direction:column-reverse;gap:16px;margin:0}
 .intro-lead .role{font-family:var(--f-display);font-size:var(--t-s);font-weight:500;line-height:1.4;color:var(--ink-2);max-width:32ch}
 .intro-lead .bio{font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.006em;max-width:30ch}
-.disciplines{margin-top:clamp(48px,8vh,100px);border-top:1px solid var(--line)}
+.disciplines{margin-top:clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--line)}
+@media (max-width:900px){.disciplines{grid-template-columns:1fr}}
 .disc{border-bottom:1px solid var(--line)}
 .disc-head{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.4vw,32px);background:none;border:0;padding:clamp(12px,1.8vh,20px) 0;text-align:left}
 .iso{width:clamp(34px,3.6vw,48px);height:auto;color:var(--ink);overflow:visible}
@@ -178,7 +186,7 @@ p{margin:0;text-wrap:pretty}
 .disc.open .iso{color:var(--ink)}
 .disc:not(.open) .iso{color:var(--ink-2)}
 @keyframes draw{from{stroke-dashoffset:var(--len,200)}to{stroke-dashoffset:0}}
-.disc-name{font-family:var(--f-display);font-weight:650;font-size:clamp(38px,6.6vw,108px);line-height:1;letter-spacing:-.035em;
+.disc-name{font-family:var(--f-display);font-weight:650;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.035em;
   font-variation-settings:"wdth" 80;transition:font-variation-settings .6s var(--ease),color .3s}
 .disc-kind{font-family:var(--f-display);font-size:var(--t-s);color:var(--ink-2);white-space:nowrap}
 .disc-head{grid-template-columns:auto minmax(0,1fr) auto auto;cursor:pointer}
@@ -496,7 +504,7 @@ p{margin:0;text-wrap:pretty}
 @keyframes swap{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 
 /* menú compacto */
-.menu-btn{display:none;margin-left:auto;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:#fff;font-family:var(--f-display);font-weight:600;font-size:var(--t-s)}
+.menu-btn{display:none;margin-left:auto;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-family:var(--f-display);font-weight:600;font-size:var(--t-s)}
 .menu-panel{position:fixed;inset:0;z-index:29;background:var(--ink);color:#fff;padding:calc(90px + env(safe-area-inset-top,0px)) var(--gutter) 32px;display:flex;flex-direction:column;justify-content:center;
   clip-path:circle(0 at calc(100% - 52px) 36px);visibility:hidden;transition:clip-path .75s var(--turn),visibility 0s .75s}
 .menu-panel.open{clip-path:circle(160% at calc(100% - 52px) 36px);visibility:visible;transition:clip-path .75s var(--turn)}
@@ -1079,7 +1087,13 @@ p{margin:0;text-wrap:pretty}
 
   <!-- PÁGINA 2 -->
   <section class="sheet intro" id="quien" aria-labelledby="fullName">
+    <div class="intro-top">
     <h2 class="full-name" id="fullName"><span>David</span><span>Morán Pérez</span></h2>
+    <div class="intro-lead">
+      <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
+      <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
+    </div>
+    </div>
     <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
       <ul class="tunel-ring" id="tunelRing">
         <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/raices-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
@@ -1107,11 +1121,7 @@ p{margin:0;text-wrap:pretty}
         <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-7.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
         <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
-    </div>
-    <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
-    <div class="intro-lead">
-      <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
-      <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
+      <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
     </div>
 
     <div class="disciplines">
@@ -1136,7 +1146,6 @@ p{margin:0;text-wrap:pretty}
           <span class="disc-name">Tecnología</span><span class="disc-kind">Automatización y 3D</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
       </article>
     </div>
-    <p class="disc-tip">Elige una disciplina para verla en pantalla completa. Dentro puedes pasar a las demás.</p>
     <section class="ix" id="intenza" aria-labelledby="ixTitle">
       <div class="ix-copy">
         <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
@@ -1771,11 +1780,14 @@ p{margin:0;text-wrap:pretty}
 
   /* navegación */
   const nav = $('.nav'); let lastY = scrollY, ticking = false;
+  const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto)$/.test(viewName)); };
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { const y = scrollY; nav.classList.toggle('is-hidden', y > lastY + 4 && y > 240); if (y < lastY - 4) nav.classList.remove('is-hidden'); lastY = y; ticking = false; });
+    requestAnimationFrame(() => { const y = scrollY; nav.classList.toggle('is-hidden', y > lastY + 4 && y > 240); if (y < lastY - 4) nav.classList.remove('is-hidden'); lastY = y; heroTone(); ticking = false; });
   }, { passive: true });
   let viewName = 'inicio';
+  document.addEventListener('view', () => requestAnimationFrame(heroTone));
+  addEventListener('resize', heroTone); heroTone();
 
   /* contadores y tablero animado (se usa en el álbum, la sala y la vista previa) */
   const countUp = (el, D = 1400) => {
