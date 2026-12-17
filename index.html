@@ -85,49 +85,37 @@ p{margin:0;text-wrap:pretty}
 @media (hover:hover){.print:not(.diagram):hover{transform:rotate(0deg) translateY(-5px) scale(1.02)!important;box-shadow:0 1px 1px var(--shadow),0 26px 36px -18px var(--shadow);z-index:5}}
 .tape{position:absolute;z-index:3;width:78px;height:22px;background:var(--acid);opacity:.75;mix-blend-mode:multiply;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg)}
 
-/* ---------- INTENZA: escaparate ---------- */
+/* ---------- INTENZA: escaparate (una pantalla) ---------- */
 .ix{--ix-bg:#0F0F10;--ix-cream:#E6E1D8;--ix-grad:linear-gradient(180deg,#F8A100,#FF3C00 55%,#7A0E00);
-  position:relative;margin:clamp(48px,7vw,110px) calc(var(--gutter) * -1) clamp(40px,6vw,90px);padding:clamp(48px,7vw,104px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate}
-.ix::before{content:"";position:absolute;z-index:-1;width:70vw;height:70vw;max-width:980px;max-height:980px;right:-20vw;top:-30vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,0,.22),transparent);pointer-events:none}
-.ix-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
-.ix-kicker{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0}
-.ix-dot{width:8px;height:8px;border-radius:50%;background:#FF6B00;box-shadow:0 0 0 0 rgba(255,107,0,.6);animation:ixPulse 2.4s infinite}
-@keyframes ixPulse{70%{box-shadow:0 0 0 10px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
-.ix-logo{width:100%;max-width:560px;height:auto;display:block}
-.ix-lead{font-size:var(--t-l);line-height:1.45;margin:0;max-width:44ch;color:rgba(230,225,216,.82)}
+  position:relative;margin:clamp(40px,6vw,88px) calc(var(--gutter) * -1) clamp(32px,4vw,56px);padding:clamp(40px,5vw,72px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ix::before{content:"";position:absolute;z-index:-1;width:60vw;height:60vw;max-width:880px;max-height:880px;left:-18vw;bottom:-34vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,0,.2),transparent);pointer-events:none}
+.ix-kicker{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
+.ix-dot{width:8px;height:8px;border-radius:50%;background:#FF6B00;animation:ixPulse 2.4s infinite}
+@keyframes ixPulse{0%{box-shadow:0 0 0 0 rgba(255,107,0,.6)}70%,100%{box-shadow:0 0 0 10px rgba(255,107,0,0)}}
+.ix-logo{width:100%;max-width:420px;height:auto;display:block;margin-bottom:clamp(16px,2vw,24px)}
+.ix-lead{font-size:var(--t-m);line-height:1.5;margin:0;max-width:40ch;color:rgba(230,225,216,.8)}
 .ix-lead b{color:var(--ix-cream);font-weight:600}
-.ix-ba{position:relative;margin:0;aspect-ratio:16 / 9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgba(255,80,0,.45),0 0 0 1px rgba(230,225,216,.08);touch-action:pan-y}
+.ix-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:clamp(24px,3vw,36px) 0}
+.ix-stats div{margin:0;padding-top:12px;border-top:1px solid rgba(230,225,216,.14)}
+.ix-stats dt{font-family:var(--f-display);font-weight:800;font-size:clamp(36px,3.6vw,56px);line-height:.95;letter-spacing:-.04em;background:var(--ix-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ix-stats dd{margin:6px 0 0;font-size:var(--t-xs);line-height:1.4;color:rgba(230,225,216,.7)}
+.ix-ba{position:relative;margin:0;aspect-ratio:840 / 472;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgba(255,80,0,.45),0 0 0 1px rgba(230,225,216,.08);touch-action:pan-y}
 .ix-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ix-after{clip-path:inset(0 0 0 var(--x))}
 .ix-handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ix-cream);pointer-events:none}
-.ix-handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ix-grad);color:#fff;font-style:normal;font-family:var(--f-display);font-weight:700;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
-.ix-tag{position:absolute;top:14px;padding:6px 11px;border-radius:999px;background:rgba(15,15,16,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:12px;font-weight:600;pointer-events:none}
-.ix-tag.l{left:14px}.ix-tag.r{right:14px;color:#FFB347}
+.ix-handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ix-grad);color:#fff;font-style:normal;font-family:var(--f-display);font-weight:700;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.ix-tag,.ix-cap{position:absolute;padding:6px 11px;border-radius:999px;background:rgba(15,15,16,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:12px;font-weight:600;pointer-events:none}
+.ix-tag{top:12px}.ix-tag.l{left:12px}.ix-tag.r{right:12px;color:#FFB347}
+.ix-cap{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:.85;transition:opacity .4s}
+.ix-ba.touched .ix-cap{opacity:0}
 .ix-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ix-ba:has(input:focus-visible){outline:2px solid #FF6B00;outline-offset:4px}
-.ix-cap{font-size:var(--t-xs);opacity:.55;margin:12px 0 clamp(36px,5vw,72px)}
-.ix-feat{list-style:none;counter-reset:ix;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.ix-feat li{counter-increment:ix;position:relative;padding-top:22px;border-top:1px solid rgba(230,225,216,.16)}
-.ix-feat li::before{content:"0" counter(ix);position:absolute;top:-1px;left:0;width:38px;height:2px;background:var(--ix-grad);font-size:0}
-.ix-feat li::after{content:"0" counter(ix);position:absolute;top:22px;right:0;font-family:var(--f-display);font-size:12px;opacity:.4}
-.ix-feat b{display:block;font-family:var(--f-display);font-size:var(--t-xl);line-height:1;letter-spacing:-.02em;margin-bottom:10px}
-.ix-feat span{font-size:var(--t-s);line-height:1.45;color:rgba(230,225,216,.72)}
-.ix-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:clamp(40px,6vw,84px) 0}
-.ix-stats div{margin:0}
-.ix-stats dt{font-family:var(--f-display);font-weight:800;font-size:clamp(48px,6.5vw,104px);line-height:.9;letter-spacing:-.04em;background:var(--ix-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ix-stats dd{margin:8px 0 0;font-size:var(--t-s);color:rgba(230,225,216,.72);max-width:22ch}
-.ix-window{border-radius:12px;overflow:hidden;background:#1a1a1b;box-shadow:0 0 0 1px rgba(230,225,216,.1),0 50px 100px -50px #000;transform:perspective(1600px) rotateX(var(--ix-tilt,10deg));transform-origin:50% 100%;transition:transform .9s var(--ease)}
-.ix-window.on{--ix-tilt:0deg}
-.ix-bar{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-bottom:1px solid rgba(230,225,216,.08)}
-.ix-bar i{width:10px;height:10px;border-radius:50%;background:rgba(230,225,216,.18)}
-.ix-bar i:first-child{background:#FF6B00}
-.ix-bar span{margin-left:10px;font-family:var(--f-display);font-size:12px;opacity:.5}
-.ix-window img{display:block;width:100%;height:auto}
-.ix-more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,3vw,40px);min-height:48px;padding:0 22px;border-radius:999px;background:var(--ix-cream);color:#0F0F10;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);text-decoration:none;transition:background-color .25s,color .25s}
+.ix-more{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ix-cream);color:#0F0F10;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);text-decoration:none;transition:background-color .25s,color .25s}
 .ix-more:hover{background:#FF6B00;color:#fff}
-@media (max-width:900px){.ix-head{grid-template-columns:1fr}.ix-feat,.ix-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.ix-tag{font-size:11px;top:10px}.ix-tag.l{left:10px}.ix-tag.r{right:10px}.ix-handle i{width:40px;height:40px}.ix-feat{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.ix-window{transform:none}.ix-dot{animation:none}}
+@media (max-width:900px){.ix{grid-template-columns:1fr}.ix-ba{order:-1}}
+@media (max-width:520px){.ix-tag{font-size:11px;top:10px}.ix-tag.l{left:10px}.ix-tag.r{right:10px}.ix-handle i{width:40px;height:40px}.ix-logo{max-width:300px}}
+@media (prefers-reduced-motion:reduce){.ix-dot{animation:none}}
 /* ---------- túnel de imágenes ---------- */
 .tunel{position:relative;height:clamp(260px,27vw,420px);margin:clamp(20px,3vw,44px) calc(var(--gutter) * -1) 0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
 .tunel:active{cursor:grabbing}
@@ -1094,30 +1082,30 @@ p{margin:0;text-wrap:pretty}
     <h2 class="full-name" id="fullName"><span>David</span><span>Morán Pérez</span></h2>
     <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
       <ul class="tunel-ring" id="tunelRing">
-        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
-        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-mirate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Mírate en mis ojos</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/voluntariadomx-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/guajira-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
-        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-pescador.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/maristas-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Provincia Marista</span></a></li>
-        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-skate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/voluntariadomx-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/raices-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/guajira-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-5.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
-        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-concierto.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/caracol-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
-        <li><a href="#cine" draggable="false"><img src="media/tunel/maestros-4.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#proyectos" draggable="false"><img src="media/tunel/conecta-7.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
-        <li><a href="#galeria" draggable="false"><img src="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/raices-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/caracol-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/maestros-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-mirate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Mírate en mis ojos</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/voluntariadomx-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/guajira-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/raices-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-pescador.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/maestros-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/caracol-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/maristas-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Provincia Marista</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-skate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/voluntariadomx-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/raices-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/guajira-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Corazón Sin Fronteras</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/maestros-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-5.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-concierto.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/caracol-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/maestros-4.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-7.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
     </div>
     <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
@@ -1150,41 +1138,27 @@ p{margin:0;text-wrap:pretty}
     </div>
     <p class="disc-tip">Elige una disciplina para verla en pantalla completa. Dentro puedes pasar a las demás.</p>
     <section class="ix" id="intenza" aria-labelledby="ixTitle">
-      <div class="ix-head">
+      <div class="ix-copy">
         <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
         <h2 class="sr" id="ixTitle">INTENZA Color</h2>
         <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy">
-        <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia y encuentra el look de tu toma, que luego envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+        <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+        <dl class="ix-stats">
+          <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
+          <div><dt>14</dt><dd>perfiles de película originales</dd></div>
+          <div><dt>7</dt><dd>looks de cine para log de cámara</dd></div>
+          <div><dt>3</dt><dd>motores: TypeScript, C++ y CUDA</dd></div>
+        </dl>
+        <a class="ix-more" href="#proyectos" data-ix-album>Ver el proyecto <i aria-hidden="true">→</i></a>
       </div>
-
       <figure class="ix-ba" id="ixBA" style="--x:50%">
-        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="896" height="504" loading="lazy" decoding="async">
-        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="896" height="504" loading="lazy" decoding="async">
-        <span class="ix-tag l">Antes · log de cámara</span><span class="ix-tag r">Después · INTENZA</span>
+        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" loading="lazy" decoding="async">
+        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" loading="lazy" decoding="async">
+        <span class="ix-tag l">Antes · log</span><span class="ix-tag r">Después · INTENZA</span>
         <span class="ix-handle" aria-hidden="true"><i>‹ ›</i></span>
         <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+        <figcaption class="ix-cap">Arrastra para comparar</figcaption>
       </figure>
-      <figcaption class="ix-cap">Arrastra para comparar. Toma de mi trabajo, corregida dentro de INTENZA.</figcaption>
-
-      <ol class="ix-feat">
-        <li><b>Auto-Match</b><span>Compara tu toma con una referencia, mide qué tanto se parecen y propone el ajuste.</span></li>
-        <li><b>Color perceptual</b><span>Curvas y 6 colores en OKLCh para mover tonos de piel sin romper los neutros.</span></li>
-        <li><b>Película</b><span>Emulación fotoquímica con grano, halación y óptica, en video y en foto RAW.</span></li>
-        <li><b>En vivo</b><span>Puente con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA.</span></li>
-      </ol>
-
-      <dl class="ix-stats">
-        <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
-        <div><dt>14</dt><dd>perfiles de película originales</dd></div>
-        <div><dt>3</dt><dd>motores en paridad: TypeScript, C++ y CUDA</dd></div>
-        <div><dt>7</dt><dd>looks de cine calibrados para log de cámara</dd></div>
-      </dl>
-
-      <div class="ix-window">
-        <div class="ix-bar" aria-hidden="true"><i></i><i></i><i></i><span>INTENZA Color · PowerGrade</span></div>
-        <img src="media/intenza-1.jpg" alt="Interfaz de INTENZA Color en modo PowerGrade con comparación antes y después, ruedas HDR y cadena de nodos" width="1920" height="822" loading="lazy" decoding="async">
-      </div>
-      <a class="ix-more" href="#proyectos" data-ix-album>Ver ficha en el álbum <i aria-hidden="true">→</i></a>
     </section>
     <a class="next-view" href="#proyectos"><div><span>Siguiente</span><b>Álbum de proyectos</b></div><i aria-hidden="true">→</i></a>
   </section>
@@ -2542,18 +2516,18 @@ p{margin:0;text-wrap:pretty}
   box.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation()}},true);
   box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();off-=e.deltaX*.06;if(!run)draw()}},{passive:false});
   box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')vel=.06;else if(e.key==='ArrowRight')vel=-.06;else return;e.preventDefault();play(true)});
+  /* las fotos se piden solo cuando el túnel está por entrar en pantalla */
+  new IntersectionObserver(function(en,o){if(!en[0].isIntersecting)return;o.disconnect();box.querySelectorAll("img[data-tunel]").forEach(function(i){i.src=i.dataset.tunel;i.removeAttribute("data-tunel")})},{rootMargin:'150px 0px'}).observe(box);
   new IntersectionObserver(function(en){seen=en[0].isIntersecting;play(seen)}).observe(box);
   addEventListener('resize',size);size();
 })();
 </script>
 
 <script>
-/* INTENZA: comparador antes/después, inclinación de la ventana y salto a su ficha del álbum. */
+/* INTENZA: comparador antes/después y salto a su ficha del álbum. */
 (function(){
   var ba=document.getElementById('ixBA');if(!ba)return;var r=ba.querySelector('input');
-  r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%')});
-  var w=document.querySelector('.ix-window');
-  new IntersectionObserver(function(en,o){if(en[0].isIntersecting){w.classList.add('on');o.disconnect()}},{threshold:.35}).observe(w);
+  r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%');ba.classList.add('touched')});
   document.querySelector('[data-ix-album]').addEventListener('click',function(){
     setTimeout(function(){var d=document.querySelector('#carDots button[aria-label="INTENZA Color"]');if(d)d.click()},400)});
 })();
