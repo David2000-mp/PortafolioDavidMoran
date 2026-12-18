@@ -7,7 +7,7 @@ const BG = 0x0f0f10;
 export function init(box) {
   const items = [...box.querySelectorAll('.tunel-ring li')].map(li => {
     const img = li.querySelector('img');
-    return { a: li.querySelector('a'), url: img.dataset.tunel || img.getAttribute('src'), title: li.querySelector('span').textContent };
+    return { a: li.querySelector('a'), url: img.dataset.tunel || img.getAttribute('src'), v: li.dataset.v, title: li.querySelector('span').textContent };
   });
   const N = items.length, STEP = Math.PI * 2 / N, R = 10, CAM_Z = R * .9;
   const W = 2 * R * Math.sin(STEP / 2) * .9, H = W * 4 / 3, GAP = .14;
@@ -44,7 +44,16 @@ export function init(box) {
 
   /* las fotos llegan poco a poco; el túnel CSS sigue visible hasta que la escena está lista */
   let ready = 0;
-  items.forEach((it, i) => loadTex(it.url, renderer).then(t => {
+  /* las tarjetas de video corren en silencio y en bucle; arrancan solo cuando la escena está a la vista */
+  const vids = [];
+  const vidTex = it => new Promise(res => {
+    const v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = it.v; v.setAttribute('playsinline', '');
+    v.addEventListener('loadeddata', () => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; res(t); }, { once: true });
+    v.addEventListener('error', () => loadTex(it.url, renderer).then(res), { once: true });
+    vids.push(v); if (!still) v.play().catch(() => {});
+  });
+  items.forEach((it, i) => (it.v ? vidTex(it) : loadTex(it.url, renderer)).then(t => {
     if (!t || disposed) return;
     const c = cards[i]; c.mat.map = t; c.rmat.map = t; c.mat.color.set(0xffffff); c.rmat.color.set(0xffffff);
     c.mat.needsUpdate = c.rmat.needsUpdate = true;
@@ -136,9 +145,10 @@ export function init(box) {
   resize();
   return {
     resize,
-    setVisible(v) { v ? L.start() : L.stop(); },
+    setVisible(v) { v ? L.start() : L.stop(); vids.forEach(x => v && !still ? x.play().catch(() => {}) : x.pause()); },
     destroy() {
       disposed = true; L.stop(); clearTimeout(failSafe);
+      vids.forEach(x => { x.pause(); x.removeAttribute('src'); x.load(); });
       box.removeEventListener('keydown', onKey);
       box.classList.remove('is-3d'); cap.remove();
       disposeScene(scene); geo.dispose(); killRenderer(renderer);

@@ -1,5 +1,5 @@
 /* Museo virtual: sala oscura con piso que refleja, luz puntual sobre cada fotografía y la estatuilla de ChampiAwards
-   en un pedestal al fondo. Abre con una vista de maqueta (isométrica, sin techo) y la cámara baja hasta la entrada.
+   en un pedestal al fondo. Abre en el umbral y la cámara avanza despacio hacia el pasillo.
    Se recorre de obra en obra (flechas, botones o tocando una foto) y se mira alrededor arrastrando. */
 import { THREE, makeRenderer, loadTex, canvasTex, disposeScene, killRenderer, loop, still, isMobile, loadChampi, studioEnv, goldify, makePost } from './base.js';
 
@@ -118,18 +118,22 @@ export function init(el, { works, onSelect }) {
     const m = meshes[i];
     return { pos: new THREE.Vector3(-m.side * .9, EYE, m.z), look: new THREE.Vector3(m.side * HALF, EYE, m.z) };
   };
-  /* vista de maqueta: desde arriba en diagonal; los muros que dan a la cámara desaparecen solos (tienen una sola cara) */
-  const iso = { pos: new THREE.Vector3(HALF * 3, LEN * .42, CZ + LEN * .36), look: new THREE.Vector3(0, .8, CZ - 2) };
+  /* entrada: la cámara arranca en el umbral y avanza despacio hacia el pasillo (el muro de entrada solo tiene cara interior) */
+  const iso = { pos: new THREE.Vector3(0, EYE + .3, Z0 + 2.4), look: new THREE.Vector3(0, EYE - .1, Z0 - 14) };
 
-  let cur = -1, from = iso, to = stopFor(-1), t = still ? 1 : -.5, look = 0, lookVel = 0, drag = null, moved = 0;
-  const lookAt = new THREE.Vector3(), tmp = new THREE.Vector3();
+  /* la cámara se orienta por ángulos (giro y cabeceo), no por un punto de mira: al cruzar de un muro al de enfrente
+     gira pasando por el fondo del pasillo, sin voltearse de golpe */
+  const aim = (pos, at) => { const dx = at.x - pos.x, dy = at.y - pos.y, dz = at.z - pos.z; return { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }; };
+  const withAim = st => Object.assign(st, aim(st.pos, st.look));
+  withAim(iso);
+  let cur = -1, from = iso, to = withAim(stopFor(-1)), t = still ? 1 : -.15, look = 0, lookVel = 0, drag = null, moved = 0;
+  let yaw = still ? to.yaw : iso.yaw, pitch = still ? to.pitch : iso.pitch;
   camera.position.copy(still ? to.pos : iso.pos);
 
   function go(i) {
     cur = Math.max(-1, Math.min(FINAL, i));
-    camera.getWorldDirection(tmp);
-    from = { pos: camera.position.clone(), look: camera.position.clone().add(tmp.multiplyScalar(6)) };
-    to = stopFor(cur); t = still ? 1 : 0; look = 0;
+    from = { pos: camera.position.clone(), yaw: yaw + look, pitch };
+    to = withAim(stopFor(cur)); t = still ? 1 : 0; look = 0; lookVel = 0;
     onSelect && onSelect(cur);
   }
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -138,17 +142,17 @@ export function init(el, { works, onSelect }) {
   const L = loop(dt => {
     clock += dt;
     if (t < 1) {
-      t = Math.min(1, t + dt / (from === iso ? 2600 : 1400));
+      t = Math.min(1, t + dt / (from === iso ? 2200 : 1400));
       const e = ease(Math.max(0, t));
       camera.position.lerpVectors(from.pos, to.pos, e);
       if (from !== iso) camera.position.y += Math.sin(e * Math.PI) * .04; // leve paso al caminar
-      lookAt.lerpVectors(from.look, to.look, e);
-    } else lookAt.copy(to.look);
+      yaw = from.yaw + (to.yaw - from.yaw) * e; pitch = from.pitch + (to.pitch - from.pitch) * e;
+    } else { yaw = to.yaw; pitch = to.pitch; }
     /* techo y tragaluz solo cuando la cámara ya está dentro de la sala */
     ceil.visible = sky.visible = camera.position.y < H - .2;
     if (!drag) { look += lookVel * dt; lookVel *= Math.pow(.9, dt / 16); look *= .985; }
     look = Math.max(-.7, Math.min(.7, look));
-    camera.lookAt(lookAt); camera.rotateY(-look);
+    camera.rotation.set(pitch, yaw - look, 0, 'YXZ');
     statue.rotation.y = still ? .3 : clock * .0004;
     post ? post.render() : renderer.render(scene, camera);
   });
