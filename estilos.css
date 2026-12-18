@@ -127,7 +127,7 @@ p{margin:0;text-wrap:pretty}
 .ixv .rv.in{opacity:1;transform:none}
 .ixv-hero{overflow:hidden}
 .ixv-glow{position:absolute;z-index:-1;left:var(--gx,30%);top:var(--gy,60%);width:46vw;height:46vw;max-width:720px;max-height:720px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,0,.28),transparent);pointer-events:none;transition:left .6s var(--ease),top .6s var(--ease)}
-.ixv-hero .ix-logo.in{animation:ixLogo 1.2s var(--ease) both}
+.ixv-hero .ix-mark.in:not(.is-v) .ix-logo{animation:ixLogo 1.2s var(--ease) both}
 @keyframes ixLogo{0%{clip-path:inset(0 100% 0 0);filter:blur(6px)}100%{clip-path:inset(0 0 0 0);filter:none}}
 .ix-ba.sweeping .ix-handle i{box-shadow:0 0 0 10px rgba(255,107,0,.25),0 6px 24px rgba(0,0,0,.45)}
 .ixv-numbers .ix-stats div{transition-delay:calc(var(--d,0) * 120ms)}
@@ -563,7 +563,7 @@ p{margin:0;text-wrap:pretty}
 
 /* menú compacto */
 .menu-btn{display:none;margin-left:auto;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-family:var(--f-display);font-weight:600;font-size:var(--t-s)}
-.menu-panel{position:fixed;inset:0;z-index:29;background:var(--ink);color:#fff;padding:calc(90px + env(safe-area-inset-top,0px)) var(--gutter) 32px;display:flex;flex-direction:column;justify-content:center;
+.menu-panel{position:fixed;inset:0;z-index:29;background:var(--ink);color:#fff;padding:calc(90px + env(safe-area-inset-top,0px)) var(--gutter) 32px;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;
   clip-path:circle(0 at calc(100% - 52px) 36px);visibility:hidden;transition:clip-path .75s var(--turn),visibility 0s .75s}
 .menu-panel.open{clip-path:circle(160% at calc(100% - 52px) 36px);visibility:visible;transition:clip-path .75s var(--turn)}
 .menu-panel ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,1.2vh,12px)}
@@ -572,7 +572,9 @@ p{margin:0;text-wrap:pretty}
 .menu-panel.open a{opacity:1;transform:none;transition-delay:calc(.18s + var(--i) * 55ms)}
 .menu-panel a span{font-size:14px;font-weight:600;color:var(--acid);letter-spacing:0;min-width:2ch}
 .menu-panel a:hover,.menu-panel a[aria-current="true"]{color:var(--acid)}
-@media (max-width:1380px){.nav ul{display:none}.menu-btn{display:inline-flex;align-items:center}}
+@media (max-width:1380px){.nav ul{gap:clamp(10px,1.4vw,24px)}.nav ul a{font-size:13.5px}}
+@media (max-width:1060px){.nav .brand{font-size:13px}.nav ul{gap:10px}.nav ul a{font-size:12.5px}}
+@media (max-width:900px){.nav ul{display:none}.menu-btn{display:inline-flex;align-items:center}}
 
 /* galería: sala de museo */
 .gallery{overflow:visible;padding:0;background:#fff;overflow-anchor:none}
@@ -1077,3 +1079,66 @@ p{margin:0;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
+
+/* ---------- escenas 3D (Three.js) ---------- */
+.gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tunel .gl-canvas{z-index:1;opacity:0;transition:opacity .8s var(--ease);touch-action:pan-y;cursor:grab}
+.tunel.is-3d .gl-canvas{opacity:1}
+.tunel.is-3d .tunel-ring{visibility:hidden}
+.tunel.is-3d::before,.tunel.is-3d::after{z-index:2}
+.tunel-cap{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:999px;background:rgba(15,15,16,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:13px;font-weight:600;color:#fff;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.tunel.is-3d .tunel-cap:not(:empty){opacity:1}
+.tunel-foot{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.pill-sm{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-family:var(--f-display);font-size:var(--t-xs);font-weight:600;opacity:.8;cursor:pointer;transition:opacity .2s,background .2s,color .2s}
+.pill-sm:hover{opacity:1;background:#E6E1D8;color:#0F0F10}
+.pill-sm[hidden]{display:none}
+.ix3d{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ixv-hero.is-3d .ixv-glow{display:none}
+
+/* museo virtual */
+.btn-3d{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn-3d:hover{background:var(--acid);color:var(--ink);border-color:var(--acid);transform:translateY(-2px)}
+.btn-3d[hidden]{display:none}
+.museo{position:fixed;inset:0;z-index:80;background:#161513;color:#F2EEE6}
+.museo[hidden]{display:none}
+html.museo-on{overflow:hidden}
+.museo-stage{position:absolute;inset:0}
+.museo-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(16px + env(safe-area-inset-top,0px)) var(--gutter) 16px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.museo-top p{margin:0;display:grid;font-family:var(--f-display)}
+.museo-top p b{font-size:var(--t-m)}.museo-top p span{font-size:var(--t-xs);opacity:.7}
+.museo-x,.museo-ctrl button{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,238,230,.5);background:rgba(22,21,19,.6);color:inherit;font-family:var(--f-display);font-weight:600;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.museo-x:hover,.museo-ctrl button:hover{background:#F2EEE6;color:#161513}
+.museo-ctrl{position:absolute;left:50%;bottom:calc(52px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-weight:600}
+.museo-ctrl button{width:48px;padding:0;font-size:18px}
+.museo-ctrl span{min-width:110px;text-align:center}
+.museo-help{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;padding:0 var(--gutter);text-align:center;font-size:var(--t-xs);opacity:.6;pointer-events:none}
+.museo-ficha{position:absolute;left:var(--gutter);top:50%;transform:translate(-12px,-50%);width:min(320px,calc(100% - 2 * var(--gutter)));display:grid;gap:6px;padding:18px 20px;border-radius:14px;background:rgba(22,21,19,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(242,238,230,.14);opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.museo-ficha.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.museo-ficha small{font-family:var(--f-display);font-weight:700;color:var(--acid)}
+.museo-ficha b{font-family:var(--f-display);font-size:var(--t-m);line-height:1.2}
+.museo-ficha span{font-size:var(--t-xs);opacity:.75;line-height:1.45}
+.museo-ficha em{font-size:var(--t-xs);font-style:normal;color:#FFB347;line-height:1.45}
+.museo-ficha button{justify-self:start;margin-top:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--acid);color:#161513;font-family:var(--f-display);font-weight:700;cursor:pointer}
+@media (max-width:760px){.museo-ficha{top:auto;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translate(0,12px)}.museo-ficha.on{transform:none}.museo-help{display:none}.museo-ctrl{bottom:calc(36px + env(safe-area-inset-bottom,0px))}}
+/* estatuilla 3D en la página de ChampiAwards */
+.award-print .award3d{position:absolute;inset:0;z-index:2;background:#0c0c0d;opacity:0;pointer-events:none;transition:opacity .8s var(--ease)}
+.award-print .award3d.is-3d{opacity:1;pointer-events:auto}
+.award3d .gl-canvas{cursor:grab;touch-action:pan-y}
+.award-hint{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#ECE9E0;font-family:var(--f-display);font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none}
+
+/* logotipo animado de INTENZA (video sobre fondo negro, se funde con la sección oscura) */
+.ix-mark{position:relative;display:block;width:100%;max-width:420px;margin-bottom:clamp(16px,2vw,24px)}
+.ix-mark .ix-logo{margin:0;max-width:none}
+.ix-logo-v{position:absolute;left:-2.4%;top:-17%;width:104.6%;height:auto;mix-blend-mode:screen;opacity:0;pointer-events:none}
+.ix-mark.is-v .ix-logo{opacity:0}
+.ix-mark.is-v .ix-logo-v{opacity:1}
+/* cortinilla de marca al entrar a INTENZA */
+.ix-stinger{position:fixed;inset:0;z-index:90;background:#000;pointer-events:none;transition:opacity .45s}
+.ix-stinger[hidden]{display:none}
+.ix-stinger.out{opacity:0}
+.ix-stinger video{width:100%;height:100%;object-fit:cover}
+.pg-out{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:18px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);text-decoration:none;transition:background .25s,color .25s}
+.pg-out small{font-weight:500;font-size:12px;opacity:.7}
+.pg-out:hover{background:var(--acid);color:var(--ink)}
+/* con el menú abierto la barra se oscurece igual que el panel */
+.nav.menu-on{color:#fff;background:var(--ink);border-color:rgba(255,255,255,.08);text-shadow:none}

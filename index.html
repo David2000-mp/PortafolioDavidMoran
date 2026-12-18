@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
 <link rel="stylesheet" href="estilos.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div>
@@ -130,7 +131,7 @@
         <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
       </div>
-      <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
+      <div class="tunel-foot"><p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p><button type="button" class="pill-sm" id="tunelPause" aria-pressed="false" aria-controls="tunel">Pausar giro</button></div>
     </section>
 
     <section class="blk" aria-labelledby="exploraTitle">
@@ -171,7 +172,7 @@
       <div class="ix-copy">
         <p class="blk-label"><b>04</b>Software propio</p>
         <h2 class="sr" id="ixTeaserTitle">INTENZA Color</h2>
-        <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy">
+        <span class="ix-mark"><img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy"><video class="ix-logo-v" data-v="media/intenza-revela.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>
         <p class="ix-lead">Un estudio de color para cine y foto que diseñé y programé. Encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
         <a class="ix-more" href="#intenza">Conocer INTENZA <i aria-hidden="true">→</i></a>
       </div>
@@ -392,14 +393,16 @@
         <dl class="case">
           <div><dt>Qué analiza</dt><dd>Segmentación de audiencias, zonas de presencia digital en un mapa de México, análisis de comentarios, tipos de contenido con mejor engagement y contenido más efectivo según el nivel educativo.</dd></div>
           <div><dt>Método</dt><dd>Registro, Python e IA para clasificar contenidos y medir engagement.</dd></div>
-          <div><dt>Herramientas</dt><dd>Google Sheets y Python; explorando Supabase y PostgreSQL.</dd></div>
+          <div><dt>Acceso</dt><dd>Aplicación web publicada: se entra con la cuenta institucional de Google y cada persona ve solo los colegios que tiene asignados. Quien no tiene acceso puede solicitarlo desde la misma página.</dd></div>
+          <div><dt>Herramientas</dt><dd>Streamlit, Google Sheets y Python; explorando Supabase y PostgreSQL.</dd></div>
         </dl>
+        <a class="pg-out" href="https://champileaks.streamlit.app/" target="_blank" rel="noopener">Abrir ChampiLeaks ↗<small>requiere cuenta institucional</small></a>
       </div>
     </article>
     <!-- C2 -->
     <article class="spread" data-line="C" data-title="ChampiAwards">
       <div class="pg pg-photos n1">
-        <figure class="print"><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
+        <figure class="print award-print"><div class="award3d" id="award3d"><p class="award-hint">Arrastra para girar la estatuilla</p></div><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
       </div>
       <div class="pg pg-text">
         <div class="pg-meta"><span><b>C</b>Reconocimientos</span><span>Concepto y organización</span></div>
@@ -423,7 +426,7 @@
     <div class="ix-copy">
       <p class="ix-kicker rv"><span class="ix-dot"></span>Software propio · v4.0.0</p>
       <h2 class="sr" id="ixTitle">INTENZA Color</h2>
-      <img class="ix-logo rv" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128">
+      <span class="ix-mark rv"><img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128"><video class="ix-logo-v" data-v="media/intenza-revela.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>
       <p class="ix-lead rv">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
     </div>
       <figure class="ix-ba rv" id="ixBA" style="--x:50%">
@@ -474,64 +477,81 @@
         <div class="hall-intro">
           <p class="hall-sala">Sala 01 · Fotografía</p>
           <h2 id="galTitle" class="split">Galería</h2>
-          <p class="hall-lede">Retrato, territorio y escena. Catorce obras sobre personas que casi nunca salen en la foto.</p>
+          <p class="hall-lede">Retrato, territorio y escena. Dieciocho obras sobre personas que casi nunca salen en la foto.</p>
           <p class="hall-hint"><span class="mouse" aria-hidden="true"></span>Desplázate para recorrer la sala</p>
+          <button type="button" class="btn-3d" id="museoBtn" hidden><span aria-hidden="true">◳</span> Explorar en 3D</button>
         </div>
       <figure class="obra" style="--h:76;--y:0;--ar:1.4010" data-i="0">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Mírate en mis ojos, obra 01"><img data-src="media/foto-mirate.jpg" alt="Mírate en mis ojos: retrato en blanco y negro de un hombre con tatuajes en el rostro" loading="lazy" width="863" height="616"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Mírate en mis ojos, obra 1"><img data-src="media/foto-mirate.jpg" alt="Mírate en mis ojos: retrato en blanco y negro de un hombre con tatuajes en el rostro" loading="lazy" width="863" height="616"></button>
         <figcaption class="cedula r"><span class="no">01</span><b>Mírate en mis ojos</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span><em>2019 · Primer lugar, Noveno Concurso Nacional de Fotografía de Derechos Humanos</em></figcaption>
       </figure>
       <figure class="obra" style="--h:60;--y:-9;--ar:0.7059" data-i="1">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 02"><img data-src="media/foto-invernadero.jpg" alt="Retrato de una joven frente a un invernadero" loading="lazy" width="552" height="782"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 2"><img data-src="media/foto-invernadero.jpg" alt="Retrato de una joven frente a un invernadero" loading="lazy" width="552" height="782"></button>
         <figcaption class="cedula l"><span class="no">02</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:82;--y:3;--ar:0.5627" data-i="2">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: ¡Mira! En la sombra está escrito mi nombre, obra 03"><img data-src="media/foto-sombra.jpg" alt="¡Mira! En la sombra está escrito mi nombre: siluetas a contraluz y sus sombras largas" loading="lazy" width="1400" height="2488"></button>
-        <figcaption class="cedula r"><span class="no">03</span><b>¡Mira! En la sombra está escrito mi nombre</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:70;--y:-5;--ar:0.9712" data-i="2">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 3"><img data-src="media/foto-pared-roja.jpg" alt="Mujer con blusa roja frente a un muro rojo" loading="lazy" width="775" height="798"></button>
+        <figcaption class="cedula r"><span class="no">03</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:62;--y:9;--ar:0.9835" data-i="3">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 04"><img data-src="media/foto-machete.jpg" alt="Mujer sosteniendo un machete frente a una pared de madera" loading="lazy" width="775" height="788"></button>
-        <figcaption class="cedula l"><span class="no">04</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
+      <figure class="obra" style="--h:82;--y:3;--ar:0.5627" data-i="3">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: ¡Mira! En la sombra está escrito mi nombre, obra 4"><img data-src="media/foto-sombra.jpg" alt="¡Mira! En la sombra está escrito mi nombre: siluetas a contraluz y sus sombras largas" loading="lazy" width="1400" height="2488"></button>
+        <figcaption class="cedula l"><span class="no">04</span><b>¡Mira! En la sombra está escrito mi nombre</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:72;--y:-6;--ar:0.7926" data-i="4">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 05"><img data-src="media/foto-tatuaje-2.jpg" alt="Retrato en blanco y negro de un hombre con un reloj tatuado en el cuello" loading="lazy" width="642" height="810"></button>
-        <figcaption class="cedula r"><span class="no">05</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:62;--y:9;--ar:0.9835" data-i="4">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 5"><img data-src="media/foto-machete.jpg" alt="Mujer sosteniendo un machete frente a una pared de madera" loading="lazy" width="775" height="788"></button>
+        <figcaption class="cedula r"><span class="no">05</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:64;--y:7;--ar:0.9833" data-i="5">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 06"><img data-src="media/foto-pescador.jpg" alt="Hombre sonriendo en una playa" loading="lazy" width="767" height="780"></button>
-        <figcaption class="cedula l"><span class="no">06</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
+      <figure class="obra" style="--h:72;--y:-6;--ar:0.7926" data-i="5">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 6"><img data-src="media/foto-tatuaje-2.jpg" alt="Retrato en blanco y negro de un hombre con un reloj tatuado en el cuello" loading="lazy" width="642" height="810"></button>
+        <figcaption class="cedula l"><span class="no">06</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:66;--y:-4;--ar:1.8000" data-i="6">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 07"><img data-src="media/foto-callejon.jpg" alt="Cuatro jóvenes corriendo por un callejón con grafiti" loading="lazy" width="1800" height="1000"></button>
-        <figcaption class="cedula r"><span class="no">07</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:64;--y:7;--ar:0.9833" data-i="6">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 7"><img data-src="media/foto-pescador.jpg" alt="Hombre sonriendo en una playa" loading="lazy" width="767" height="780"></button>
+        <figcaption class="cedula r"><span class="no">07</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:58;--y:11;--ar:1.2958" data-i="7">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 08"><img data-src="media/foto-skate.jpg" alt="Joven con un tatuaje en el hombro en un skatepark con grafiti" loading="lazy" width="806" height="622"></button>
-        <figcaption class="cedula l"><span class="no">08</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
+      <figure class="obra" style="--h:74;--y:5;--ar:0.7782" data-i="7">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 8"><img data-src="media/foto-laguna.jpg" alt="Mujer sentada sobre una roca junto a una laguna verde" loading="lazy" width="607" height="780"></button>
+        <figcaption class="cedula l"><span class="no">08</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:78;--y:-2;--ar:0.7214" data-i="8">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 09"><img data-src="media/foto-arbol.jpg" alt="Retrato en blanco y negro de una mujer junto a un árbol seco" loading="lazy" width="567" height="786"></button>
-        <figcaption class="cedula r"><span class="no">09</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:66;--y:-4;--ar:1.8000" data-i="8">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 9"><img data-src="media/foto-callejon.jpg" alt="Cuatro jóvenes corriendo por un callejón con grafiti" loading="lazy" width="1800" height="1000"></button>
+        <figcaption class="cedula r"><span class="no">09</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:60;--y:-10;--ar:1.3263" data-i="9">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 10"><img data-src="media/foto-tatuaje-1.jpg" alt="Retrato de un hombre con tatuajes en el rostro" loading="lazy" width="756" height="570"></button>
+      <figure class="obra" style="--h:58;--y:11;--ar:1.2958" data-i="9">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 10"><img data-src="media/foto-skate.jpg" alt="Joven con un tatuaje en el hombro en un skatepark con grafiti" loading="lazy" width="806" height="622"></button>
         <figcaption class="cedula l"><span class="no">10</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:64;--y:6;--ar:1.7787" data-i="10">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 11"><img data-src="media/foto-concierto.jpg" alt="Banda tocando en vivo en un foro pequeño" loading="lazy" width="1800" height="1012"></button>
-        <figcaption class="cedula r"><span class="no">11</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:78;--y:-2;--ar:0.7214" data-i="10">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 11"><img data-src="media/foto-arbol.jpg" alt="Retrato en blanco y negro de una mujer junto a un árbol seco" loading="lazy" width="567" height="786"></button>
+        <figcaption class="cedula r"><span class="no">11</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:62;--y:-7;--ar:1.0062" data-i="11">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 12"><img data-src="media/foto-rio.jpg" alt="Silueta de una persona frente a un río" loading="lazy" width="807" height="802"></button>
-        <figcaption class="cedula l"><span class="no">12</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:60;--y:-10;--ar:1.3263" data-i="11">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 12"><img data-src="media/foto-tatuaje-1.jpg" alt="Retrato de un hombre con tatuajes en el rostro" loading="lazy" width="756" height="570"></button>
+        <figcaption class="cedula l"><span class="no">12</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:72;--y:2;--ar:1.0000" data-i="12">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 13"><img data-src="media/foto-retrato-humo.jpg" alt="Retrato en blanco y negro de un joven fumando" loading="lazy" width="812" height="812"></button>
-        <figcaption class="cedula r"><span class="no">13</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      <figure class="obra" style="--h:76;--y:-3;--ar:0.7854" data-i="12">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 13"><img data-src="media/foto-biblioteca.jpg" alt="Mujer con paliacate rojo en el pasillo de una biblioteca" loading="lazy" width="622" height="792"></button>
+        <figcaption class="cedula r"><span class="no">13</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
-      <figure class="obra" style="--h:80;--y:0;--ar:0.6667" data-i="13">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 14"><img data-src="media/foto-patio.jpg" alt="Joven saltando en un patio" loading="lazy" width="1400" height="2100"></button>
-        <figcaption class="cedula l"><span class="no">14</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital a color</span></figcaption>
+      <figure class="obra" style="--h:64;--y:6;--ar:1.7787" data-i="13">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 14"><img data-src="media/foto-concierto.jpg" alt="Banda tocando en vivo en un foro pequeño" loading="lazy" width="1800" height="1012"></button>
+        <figcaption class="cedula l"><span class="no">14</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      </figure>
+      <figure class="obra" style="--h:62;--y:-7;--ar:1.0062" data-i="14">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 15"><img data-src="media/foto-rio.jpg" alt="Silueta de una persona frente a un río" loading="lazy" width="807" height="802"></button>
+        <figcaption class="cedula r"><span class="no">15</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      </figure>
+      <figure class="obra" style="--h:72;--y:2;--ar:1.0000" data-i="15">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 16"><img data-src="media/foto-retrato-humo.jpg" alt="Retrato en blanco y negro de un joven fumando" loading="lazy" width="812" height="812"></button>
+        <figcaption class="cedula l"><span class="no">16</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
+      </figure>
+      <figure class="obra" style="--h:72;--y:4;--ar:0.7655" data-i="16">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 17"><img data-src="media/foto-noche.jpg" alt="Persona fotografiando de noche con una cámara compacta frente a un edificio iluminado" loading="lazy" width="617" height="806"></button>
+        <figcaption class="cedula r"><span class="no">17</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital a color</span></figcaption>
+      </figure>
+      <figure class="obra" style="--h:80;--y:0;--ar:0.6667" data-i="17">
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 18"><img data-src="media/foto-patio.jpg" alt="Joven saltando en un patio" loading="lazy" width="1400" height="2100"></button>
+        <figcaption class="cedula l"><span class="no">18</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital a color</span></figcaption>
       </figure>
         <div class="hall-end">
           <p class="hall-sala">Fin de la sala</p>
@@ -794,6 +814,23 @@
 </section>
 </main>
 
+<!-- MUSEO VIRTUAL (opcional, Three.js) -->
+<div class="museo" id="museo" role="dialog" aria-modal="true" aria-labelledby="museoTitle" hidden>
+  <div class="museo-stage" id="museoStage"></div>
+  <div class="museo-top">
+    <p id="museoTitle"><b>Sala 01 · Fotografía</b><span>Recorrido en 3D</span></p>
+    <button type="button" class="museo-x" id="museoClose">Salir ✕</button>
+  </div>
+  <div class="museo-ficha" id="museoFicha" aria-live="polite"></div>
+  <div class="museo-ctrl">
+    <button type="button" id="museoPrev" aria-label="Obra anterior">←</button>
+    <span id="museoPos">Entrada</span>
+    <button type="button" id="museoNext" aria-label="Obra siguiente">→</button>
+  </div>
+  <p class="museo-help">Flechas o botones para avanzar · Toca una foto para acercarte · Arrastra para mirar alrededor · Esc para salir</p>
+</div>
+
+<div class="ix-stinger" id="ixStinger" aria-hidden="true" hidden><video muted playsinline preload="none" data-v="media/intenza-stinger.mp4"></video></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>

@@ -28,7 +28,7 @@
   const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto|intenza)$/.test(viewName)); };
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { const y = scrollY; nav.classList.toggle('is-hidden', y > lastY + 4 && y > 240); if (y < lastY - 4) nav.classList.remove('is-hidden'); lastY = y; heroTone(); ticking = false; });
+    requestAnimationFrame(() => { const y = scrollY; lastY = y; heroTone(); ticking = false; });
   }, { passive: true });
   let viewName = 'inicio';
   document.addEventListener('view', () => requestAnimationFrame(heroTone));
@@ -311,7 +311,7 @@
   /* menú compacto */
   const menuBtn = $('.menu-btn'), menuPanel = $('#menuPanel');
   function setMenu(on) {
-    menuPanel.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.textContent = on ? 'Cerrar' : 'Menú';
+    menuPanel.classList.toggle('open', on); nav.classList.toggle('menu-on', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.textContent = on ? 'Cerrar' : 'Menú';
     menuPanel.inert = !on; document.documentElement.style.overflow = on ? 'hidden' : (sOpen ? 'hidden' : '');
   }
   menuPanel.inert = true;
@@ -767,9 +767,9 @@
     var e=li[i];if(Math.abs(a)>+box.dataset.max){e.style.visibility='hidden';continue}
     e.style.visibility='';e.style.transform='translateZ('+Zc+'px) rotateY('+a+'deg) translateZ('+(-R)+'px)'}}
   function tick(t){var dt=Math.min(64,t-last);last=t;
-    if(!drag){if(Math.abs(vel)>.002){off+=vel*dt;vel*=Math.pow(.94,dt/16)}else{vel=0;if(!still)off-=dt*.004}}
+    if(!drag){if(Math.abs(vel)>.002){off+=vel*dt;vel*=Math.pow(.94,dt/16)}else{vel=0;if(!still&&box.dataset.paused!=='1')off-=dt*.004}}
     draw();if(run)requestAnimationFrame(tick)}
-  function play(on){if(on&&!run){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!on)run=false}
+  function play(on){if(box.classList.contains('is-3d'))on=false;if(on&&!run){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!on)run=false}
   box.addEventListener('pointerdown',function(e){if(e.button)return;drag={x:e.clientX,t:performance.now()};moved=0;vel=0});
   addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,now=performance.now();moved+=Math.abs(dx);
     var k=90/box.clientWidth;off+=dx*k;vel=dx*k/Math.max(8,now-drag.t);drag={x:e.clientX,t:now};if(!run)draw()});
@@ -818,4 +818,92 @@
   /* al entrar a la sección se reinicia la demostración */
   document.addEventListener('view',function(e){if(e.detail!=='intenza'){clearTimeout(timer);stopSweep();return}touched=false;held=false;setX(50);arm()});
   arm();
+})();
+
+/* 3D: Three.js solo se descarga cuando una sección lo necesita. Sin WebGL, con ahorro de datos o con
+   movimiento reducido se queda la versión CSS. Una sola escena activa a la vez. */
+(function(){
+  var gl=(function(){try{var c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+  var lite=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
+  var mgr=null;
+  function manager(){return mgr||(mgr=import('./js/three-scenes.js'))}
+  window.Portafolio3D={gl:gl,lite:lite,manager:manager};
+  function inView(el){return !!el.closest('.view.is-on')}
+  /* escenas automáticas: se montan al acercarse y se destruyen al cambiar de sección */
+  var auto=[['tunnel',document.getElementById('tunel')],['intenza',document.getElementById('ixHero')]].filter(function(p){return p[1]});
+  if(gl&&!lite)auto.forEach(function(p){
+    new IntersectionObserver(function(en){if(en[0].isIntersecting&&inView(p[1]))manager().then(function(m){if(inView(p[1]))return m.mount(p[0],p[1])}).catch(function(e){console.warn('3D no disponible:',e)})},{rootMargin:'200px 0px'}).observe(p[1]);
+  });
+  document.addEventListener('view',function(){if(!mgr)return;mgr.then(function(m){auto.forEach(function(p){if(!inView(p[1]))m.unmount(p[1])})})});
+  /* estatuilla de ChampiAwards: solo mientras su página del álbum está a la vista */
+  var aw=document.getElementById('award3d');
+  function award(){if(!aw||!gl||lite)return;var sp=aw.closest('.spread'),on=inView(aw)&&sp.classList.contains('is-current');
+    if(on)manager().then(function(m){if(inView(aw)&&sp.classList.contains('is-current'))return m.mount('award',aw)}).catch(function(e){console.warn('3D no disponible:',e)});
+    else if(mgr)mgr.then(function(m){m.unmount(aw)})}
+  document.addEventListener('spread',award);document.addEventListener('view',award);award();
+  /* botón para pausar el giro del túnel (CSS y 3D) */
+  var tb=document.getElementById('tunelPause'),tn=document.getElementById('tunel');
+  if(tb&&tn)tb.addEventListener('click',function(){var p=tn.dataset.paused==='1';tn.dataset.paused=p?'0':'1';tb.setAttribute('aria-pressed',String(!p));tb.textContent=p?'Pausar giro':'Reanudar giro'});
+})();
+
+/* Museo virtual: opcional. La galería horizontal sigue siendo la experiencia principal. */
+(function(){
+  var btn=document.getElementById('museoBtn'),box=document.getElementById('museo');if(!btn||!box||!window.Portafolio3D)return;
+  if(!Portafolio3D.gl)return;btn.hidden=false;
+  var stage=document.getElementById('museoStage'),ficha=document.getElementById('museoFicha'),pos=document.getElementById('museoPos'),main=document.getElementById('contenido'),scene=null,back=null;
+  var obras=[].slice.call(document.querySelectorAll('#galeria .obra'));
+  var works=obras.map(function(o){var im=o.querySelector('img'),w=+im.getAttribute('width'),h=+im.getAttribute('height');
+    return {src:im.dataset.src||im.getAttribute('src'),ar:w&&h?w/h:1,cap:o.querySelector('figcaption'),btn:o.querySelector('.obra-img')}});
+  function show(i){
+    pos.textContent=i<0?'Entrada':i>=works.length?'Fin de la sala':'Obra '+(i+1)+' de '+works.length;
+    if(i<0){ficha.innerHTML='';ficha.classList.remove('on');return}
+    if(i>=works.length){ficha.innerHTML='<small>Al fondo</small><b>Estatuilla ChampiAwards</b><span>Codiseñé el concepto de los premios y animé la estatuilla a partir de su modelo 3D.</span><button type="button">Ver el proyecto</button>';
+      ficha.querySelector('button').addEventListener('click',function(){close();location.hash='#proyectos/champiawards'});ficha.classList.add('on');return}
+    var c=works[i].cap,b=c.querySelector('b'),sp=[].slice.call(c.querySelectorAll('span:not(.no)')).map(function(x){return x.textContent}),em=c.querySelector('em');
+    ficha.innerHTML='<small>'+c.querySelector('.no').textContent+'</small><b></b><span></span>'+(em?'<em></em>':'')+'<button type="button">Ver en sala oscura</button>';
+    ficha.querySelector('b').textContent=b.textContent;ficha.querySelector('span').textContent=sp.join(' · ');if(em)ficha.querySelector('em').textContent=em.textContent;
+    ficha.querySelector('button').addEventListener('click',function(){var t=works[i].btn;close();setTimeout(function(){t.click()},60)});
+    ficha.classList.add('on');
+  }
+  function open(){
+    back=document.activeElement;box.hidden=false;main.inert=true;document.documentElement.classList.add('museo-on');
+    Portafolio3D.manager().then(function(m){return m.mount('museum',stage,{works:works,onSelect:show})}).then(function(s){scene=s;show(-1)}).catch(function(e){console.warn('3D no disponible:',e);close()});
+    document.getElementById('museoClose').focus();
+  }
+  function close(){
+    if(box.hidden)return;box.hidden=true;main.inert=false;document.documentElement.classList.remove('museo-on');scene=null;
+    Portafolio3D.manager().then(function(m){m.unmount(stage)});ficha.innerHTML='';
+    if(back&&back.focus)back.focus();
+  }
+  function step(d){if(scene)scene.go(scene.index+d)}
+  btn.addEventListener('click',open);
+  document.getElementById('museoClose').addEventListener('click',close);
+  document.getElementById('museoPrev').addEventListener('click',function(){step(-1)});
+  document.getElementById('museoNext').addEventListener('click',function(){step(1)});
+  box.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();close()}
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();step(-1)}
+    else if(e.key==='Tab'){var f=[].slice.call(box.querySelectorAll('button')).filter(function(b){return b.offsetParent});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+  });
+  document.addEventListener('view',close);
+})();
+
+/* INTENZA en movimiento: el logotipo se revela al aparecer y, la primera vez que se entra a la sección, pasa la cortinilla de marca. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [].slice.call(document.querySelectorAll('.ix-mark')).forEach(function(mk){
+    var v=mk.querySelector('video');if(!v)return;
+    function play(){if(!v.src)v.src=v.dataset.v;v.currentTime=0;var p=v.play();if(p)p.then(function(){mk.classList.add('is-v')}).catch(function(){})}
+    new IntersectionObserver(function(en){if(en[0].isIntersecting&&!mk.classList.contains('is-v'))play()},{threshold:.6}).observe(mk);
+    document.addEventListener('view',function(e){if(e.detail==='intenza'&&mk.closest('#intenza')){mk.classList.remove('is-v');setTimeout(play,st.hidden?60:1100)}});
+  });
+  var st=document.getElementById('ixStinger'),sv=st&&st.querySelector('video'),done=false;
+  if(!st)return;
+  document.addEventListener('view',function(e){
+    if(e.detail!=='intenza'||done)return;done=true;
+    sv.src=sv.dataset.v;st.hidden=false;st.classList.remove('out');
+    var end=function(){st.classList.add('out');setTimeout(function(){st.hidden=true;sv.removeAttribute('src');sv.load()},460)};
+    sv.play().then(function(){setTimeout(end,1350)}).catch(end);
+  });
 })();
