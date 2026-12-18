@@ -92,7 +92,7 @@ p{margin:0;text-wrap:pretty}
 
 /* ---------- INTENZA: escaparate (una pantalla) ---------- */
 .ix{--ix-bg:#0F0F10;--ix-cream:#E6E1D8;--ix-grad:linear-gradient(180deg,#F8A100,#FF3C00 55%,#7A0E00);
-  position:relative;margin:clamp(36px,5vw,64px) calc(var(--gutter) * -1) 0;padding:clamp(40px,5vw,72px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate;
+  position:relative;margin:0;padding:clamp(40px,5vw,72px) var(--gutter);background:var(--ix-bg);color:var(--ix-cream);overflow:hidden;isolation:isolate;
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
 .ix::before{content:"";position:absolute;z-index:-1;width:60vw;height:60vw;max-width:880px;max-height:880px;left:-18vw;bottom:-34vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,80,0,.2),transparent);pointer-events:none}
 .ix-kicker{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 18px}
@@ -118,11 +118,33 @@ p{margin:0;text-wrap:pretty}
 .ix-ba:has(input:focus-visible){outline:2px solid #FF6B00;outline-offset:4px}
 .ix-more{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ix-cream);color:#0F0F10;font-family:var(--f-display);font-weight:600;font-size:var(--t-s);text-decoration:none;transition:background-color .25s,color .25s}
 .ix-more:hover{background:#FF6B00;color:#fff}
-@media (max-width:900px){.ix{grid-template-columns:1fr}.ix-ba{order:-1}}
+.blk.ix-teaser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;justify-content:normal}
+.ix-teaser .blk-label{margin-bottom:18px}
+.ix-teaser .ix-lead{margin-bottom:28px}
+.ix-shot{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(255,80,0,.45),0 0 0 1px rgba(230,225,216,.08)}
+.ix-shot img{display:block;width:100%;height:auto}
+/* sección INTENZA: tres pantallas, cada una con una sola idea */
+.ixv{background:#0F0F10;color:#E6E1D8}
+.ixv > .ix{min-height:100vh;min-height:100svh;padding-top:clamp(96px,13vh,130px);padding-bottom:clamp(56px,9vh,96px)}
+.ixv > .ix + .ix{border-top:1px solid rgba(230,225,216,.1)}
+.ixv-numbers{display:flex !important;flex-direction:column;justify-content:center}
+.ixv-numbers .ix-stats{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.ixv-numbers .ix-stats dt{font-size:clamp(64px,9vw,150px)}
+.ixv-numbers .ix-stats dd{font-size:var(--t-s)}
+.ixv-h{margin:0 0 24px;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,4.2vw,64px);letter-spacing:-.035em;line-height:.95}
+.ixv-case{display:grid;gap:22px;margin:0}
+.ixv-case div{padding-top:14px;border-top:1px solid rgba(230,225,216,.14)}
+.ixv-case dt{font-family:var(--f-display);font-weight:700;color:#FFB347;margin-bottom:6px}
+.ixv-case dd{margin:0;line-height:1.5;color:rgba(230,225,216,.8)}
+.ixv-next{padding:0 var(--gutter) clamp(40px,6vh,64px)}
+.ixv-next .next-view{border-color:#E6E1D8;color:#E6E1D8}
+.ixv-next .next-view span{color:rgba(230,225,216,.6)}
+.ixv-next .next-view i{border-color:#E6E1D8}
+@media (max-width:900px){.ix,.blk.ix-teaser{grid-template-columns:1fr}.ix-ba,.ix-teaser .ix-shot{order:-1}.ixv-numbers .ix-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ix-tag{font-size:11px;top:10px}.ix-tag.l{left:10px}.ix-tag.r{right:10px}.ix-handle i{width:40px;height:40px}.ix-logo{max-width:300px}}
 @media (prefers-reduced-motion:reduce){.ix-dot{animation:none}}
 /* ---------- túnel de imágenes ---------- */
-.tunel{position:relative;height:clamp(260px,27vw,420px);margin:clamp(20px,3vw,44px) calc(var(--gutter) * -1) 0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.tunel{position:relative;height:clamp(300px,34vw,520px);margin:0 calc(var(--gutter) * -1);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
 .tunel:active{cursor:grabbing}
 .tunel:focus-visible{box-shadow:inset 0 0 0 2px var(--orange)}
 .tunel-ring{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
@@ -135,8 +157,8 @@ p{margin:0;text-wrap:pretty}
 .tunel::before,.tunel::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}
 .tunel::before{left:0;background:linear-gradient(90deg,var(--page),transparent)}
 .tunel::after{right:0;background:linear-gradient(270deg,var(--page),transparent)}
-@media (max-width:760px){.tunel{height:230px}}
-.tunel-tip{position:absolute;left:0;right:0;bottom:6px;z-index:2;text-align:center;font-size:var(--t-xs);opacity:.6;margin:0;pointer-events:none}
+@media (max-width:760px){.tunel{height:340px}}
+.tunel-tip{text-align:center;font-size:var(--t-xs);opacity:.6;margin:0}
 /* ---------- portada ---------- */
 .stack{position:relative}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--cover);color:var(--on-cover)}
@@ -168,15 +190,29 @@ p{margin:0;text-wrap:pretty}
 .sheet + .sheet{margin-top:-24px}
 
 /* ---------- página 2 ---------- */
-.intro{padding:clamp(48px,8vh,96px) var(--gutter) clamp(48px,7vh,80px)}
-.intro-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
-@media (max-width:900px){.intro-top{grid-template-columns:1fr}}
-.full-name{font-family:var(--f-display);font-weight:700;font-size:clamp(52px,8vw,136px);line-height:.86;letter-spacing:-.042em;font-variation-settings:"wdth" var(--wdth,80);margin:0}
+.intro{padding:0 var(--gutter)}
+/* Inicio en bloques: cada apartado ocupa su propia pantalla y se separa del siguiente */
+.blk{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,44px);padding:clamp(88px,12vh,120px) 0 clamp(56px,9vh,96px)}
+.blk + .blk{border-top:1px solid var(--line)}
+.blk-full,.blk-dark{margin:0 calc(var(--gutter) * -1);padding-left:var(--gutter);padding-right:var(--gutter)}
+.blk-dark{--page:#0F0F10;--line:rgba(236,233,224,.14);background:#0F0F10;color:#E6E1D8;border-top:0 !important}
+.blk-dark + .blk{border-top:0}
+.blk-label{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--f-display);font-size:var(--t-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.blk-label b{font-weight:700;color:var(--orange);letter-spacing:0}
+.blk-head{display:grid;gap:10px}
+.blk-title{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.035em}
+.blk-actions{padding-top:8px}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.blk-end{min-height:60vh;min-height:60svh}
+.blk-end .next-view{margin-top:0}
+.full-name{font-family:var(--f-display);font-weight:700;font-size:clamp(56px,11vw,184px);line-height:.86;letter-spacing:-.042em;font-variation-settings:"wdth" var(--wdth,80);margin:0}
 .full-name span{display:block}
-.intro-lead{display:flex;flex-direction:column-reverse;gap:16px;margin:0}
+.intro-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:start;margin:0}
+@media (max-width:900px){.intro-lead{grid-template-columns:1fr}}
 .intro-lead .role{font-family:var(--f-display);font-size:var(--t-s);font-weight:500;line-height:1.4;color:var(--ink-2);max-width:32ch}
 .intro-lead .bio{font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.006em;max-width:30ch}
-.disciplines{margin-top:clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--line)}
+.disciplines{margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--line)}
 @media (max-width:900px){.disciplines{grid-template-columns:1fr}}
 .disc{border-bottom:1px solid var(--line)}
 .disc-head{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.4vw,32px);background:none;border:0;padding:clamp(12px,1.8vh,20px) 0;text-align:left}
@@ -1029,6 +1065,7 @@ p{margin:0;text-wrap:pretty}
   <ul>
     <li><a href="#inicio">Inicio</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#intenza">INTENZA</a></li>
     <li><a href="#galeria">Galería</a></li>
     <li><a href="#cine">Cine</a></li>
     <li><a href="#perfil">Perfil</a></li>
@@ -1043,13 +1080,14 @@ p{margin:0;text-wrap:pretty}
   <ol>
     <li><a href="#inicio" style="--i:0"><span>01</span>Inicio</a></li>
     <li><a href="#proyectos" style="--i:1"><span>02</span>Proyectos</a></li>
-    <li><a href="#galeria" style="--i:2"><span>03</span>Galería</a></li>
-    <li><a href="#cine" style="--i:3"><span>04</span>Cine</a></li>
-    <li><a href="#perfil" style="--i:4"><span>05</span>Perfil</a></li>
-    <li><a href="#trayectoria" style="--i:5"><span>06</span>Trayectoria</a></li>
-    <li><a href="#reconocimientos" style="--i:6"><span>07</span>Reconocimientos</a></li>
-    <li><a href="#herramientas" style="--i:7"><span>08</span>Herramientas</a></li>
-    <li><a href="#contacto" style="--i:8"><span>09</span>Contacto</a></li>
+    <li><a href="#intenza" style="--i:2"><span>03</span>INTENZA</a></li>
+    <li><a href="#galeria" style="--i:3"><span>04</span>Galería</a></li>
+    <li><a href="#cine" style="--i:4"><span>05</span>Cine</a></li>
+    <li><a href="#perfil" style="--i:5"><span>06</span>Perfil</a></li>
+    <li><a href="#trayectoria" style="--i:6"><span>07</span>Trayectoria</a></li>
+    <li><a href="#reconocimientos" style="--i:7"><span>08</span>Reconocimientos</a></li>
+    <li><a href="#herramientas" style="--i:8"><span>09</span>Herramientas</a></li>
+    <li><a href="#contacto" style="--i:9"><span>10</span>Contacto</a></li>
   </ol>
 </div>
 
@@ -1077,24 +1115,27 @@ p{margin:0;text-wrap:pretty}
           <h1 class="hero-title">David Morán Pérez</h1>
           <p>Comunicación, producción audiovisual y análisis de datos.</p>
         </div>
-        <div class="actions">
-          <a class="btn btn-acid" href="#proyectos">Ver proyectos</a>
-          <a class="btn btn-glass" href="media/cv-david-moran-perez.pdf" download>Descargar CV</a>
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- PÁGINA 2 -->
-  <section class="sheet intro" id="quien" aria-labelledby="fullName">
-    <div class="intro-top">
-    <h2 class="full-name" id="fullName"><span>David</span><span>Morán Pérez</span></h2>
-    <div class="intro-lead">
-      <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
-      <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
-    </div>
-    </div>
-    <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
+  <!-- INICIO EN BLOQUES: un apartado por pantalla -->
+  <div class="sheet intro" id="quien">
+    <section class="blk" aria-labelledby="fullName">
+      <p class="blk-label"><b>01</b>Quién soy</p>
+      <h2 class="full-name" id="fullName"><span>David</span><span>Morán Pérez</span></h2>
+      <div class="intro-lead">
+        <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
+        <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
+      </div>
+    </section>
+
+    <section class="blk blk-dark blk-full" aria-labelledby="tunelTitle">
+      <div class="blk-head">
+        <p class="blk-label"><b>02</b>Proyectos en imagen</p>
+        <h2 class="blk-title" id="tunelTitle">Recorre mi trabajo</h2>
+      </div>
+      <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
       <ul class="tunel-ring" id="tunelRing">
         <li><a href="#cine" draggable="false"><img data-tunel="media/tunel/raices-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
         <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/caracol-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
@@ -1121,56 +1162,60 @@ p{margin:0;text-wrap:pretty}
         <li><a href="#proyectos" draggable="false"><img data-tunel="media/tunel/conecta-7.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Conecta +</span></a></li>
         <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
-      <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
-    </div>
-
-    <div class="disciplines">
-      <article class="disc" data-src="media/documental.mp4" data-desc="Dirección, montaje y sonido de historias educativas y comunitarias.">
-        <button class="disc-head" type="button" aria-haspopup="dialog">
-          <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M6 6 L30 18 L30 36 L6 24 Z"/><path class="draw" d="M30 18 L34 16 L34 34 L30 36"/><path d="M15 16 L22 23 L15 25 Z"/></svg>
-          <span class="disc-name">Documental</span><span class="disc-kind">Dirección y montaje</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-      </article>
-      <article class="disc" data-src="media/comunicacion.mp4" data-desc="Estrategia y posicionamiento de la marca Marista a nivel nacional: producción y diseño de materiales institucionales, codiseño de estrategias de comunicación y acompañamiento a una red de 20 colegios en el centro y sur de México.">
-        <button class="disc-head" type="button" aria-haspopup="dialog">
-          <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 4 L36 13 L20 22 L4 13 Z"/><path class="draw" d="M4 13 L4 25 L20 34 L36 25 L36 13"/><path d="M4 17 L20 26 L36 17 M4 21 L20 30 L36 21"/></svg>
-          <span class="disc-name">Comunicación</span><span class="disc-kind">Campañas e instituciones</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-      </article>
-      <article class="disc" data-anim="datos" data-desc="ChampiLeaks: cerca de 60,000 puntos de datos de redes para segmentar audiencias, mapear la presencia digital y saber qué contenido funciona.">
-        <button class="disc-head" type="button" aria-haspopup="dialog">
-          <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 24 L36 31 L20 38 L4 31 Z"/><path class="draw" d="M10 31 L10 22 M20 35 L20 8 M30 31 L30 16"/><path d="M10 22 L20 8 L30 16"/></svg>
-          <span class="disc-name">Datos</span><span class="disc-kind">Inteligencia de audiencias</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-      </article>
-      <article class="disc" data-src="media/tecnologia.mp4" data-desc="Desarrollo de herramientas de automatización e integración entre softwares de posproducción y modelado 3D, para llevar una idea del concepto a la pantalla.">
-        <button class="disc-head" type="button" aria-haspopup="dialog">
-          <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z"/><path class="draw" d="M4 11 L20 20 L36 11 M20 20 L20 38"/><path d="M20 7 L28 11.5 L20 16 L12 11.5 Z"/></svg>
-          <span class="disc-name">Tecnología</span><span class="disc-kind">Automatización y 3D</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-      </article>
-    </div>
-    <section class="ix" id="intenza" aria-labelledby="ixTitle">
-      <div class="ix-copy">
-        <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
-        <h2 class="sr" id="ixTitle">INTENZA Color</h2>
-        <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy">
-        <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
-        <dl class="ix-stats">
-          <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
-          <div><dt>14</dt><dd>perfiles de película originales</dd></div>
-          <div><dt>7</dt><dd>looks de cine para log de cámara</dd></div>
-          <div><dt>3</dt><dd>motores: TypeScript, C++ y CUDA</dd></div>
-        </dl>
-        <a class="ix-more" href="#proyectos" data-ix-album>Ver el proyecto <i aria-hidden="true">→</i></a>
       </div>
-      <figure class="ix-ba" id="ixBA" style="--x:50%">
-        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" loading="lazy" decoding="async">
-        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" loading="lazy" decoding="async">
-        <span class="ix-tag l">Antes · log</span><span class="ix-tag r">Después · INTENZA</span>
-        <span class="ix-handle" aria-hidden="true"><i>‹ ›</i></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
-        <figcaption class="ix-cap">Arrastra para comparar</figcaption>
-      </figure>
+      <p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p>
     </section>
-    <a class="next-view" href="#proyectos"><div><span>Siguiente</span><b>Álbum de proyectos</b></div><i aria-hidden="true">→</i></a>
-  </section>
+
+    <section class="blk" aria-labelledby="exploraTitle">
+      <div class="blk-head">
+        <p class="blk-label"><b>03</b>Explora</p>
+        <h2 class="blk-title" id="exploraTitle">¿Qué quieres ver?</h2>
+      </div>
+      <div class="disciplines">
+        <article class="disc" data-src="media/documental.mp4" data-desc="Dirección, montaje y sonido de historias educativas y comunitarias.">
+          <button class="disc-head" type="button" aria-haspopup="dialog">
+            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M6 6 L30 18 L30 36 L6 24 Z"/><path class="draw" d="M30 18 L34 16 L34 34 L30 36"/><path d="M15 16 L22 23 L15 25 Z"/></svg>
+            <span class="disc-name">Documental</span><span class="disc-kind">Dirección y montaje</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
+        </article>
+        <article class="disc" data-src="media/comunicacion.mp4" data-desc="Estrategia y posicionamiento de la marca Marista a nivel nacional: producción y diseño de materiales institucionales, codiseño de estrategias de comunicación y acompañamiento a una red de 20 colegios en el centro y sur de México.">
+          <button class="disc-head" type="button" aria-haspopup="dialog">
+            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 4 L36 13 L20 22 L4 13 Z"/><path class="draw" d="M4 13 L4 25 L20 34 L36 25 L36 13"/><path d="M4 17 L20 26 L36 17 M4 21 L20 30 L36 21"/></svg>
+            <span class="disc-name">Comunicación</span><span class="disc-kind">Campañas e instituciones</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
+        </article>
+        <article class="disc" data-anim="datos" data-desc="ChampiLeaks: cerca de 60,000 puntos de datos de redes para segmentar audiencias, mapear la presencia digital y saber qué contenido funciona.">
+          <button class="disc-head" type="button" aria-haspopup="dialog">
+            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 24 L36 31 L20 38 L4 31 Z"/><path class="draw" d="M10 31 L10 22 M20 35 L20 8 M30 31 L30 16"/><path d="M10 22 L20 8 L30 16"/></svg>
+            <span class="disc-name">Datos</span><span class="disc-kind">Inteligencia de audiencias</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
+        </article>
+        <article class="disc" data-src="media/tecnologia.mp4" data-desc="Desarrollo de herramientas de automatización e integración entre softwares de posproducción y modelado 3D, para llevar una idea del concepto a la pantalla.">
+          <button class="disc-head" type="button" aria-haspopup="dialog">
+            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z"/><path class="draw" d="M4 11 L20 20 L36 11 M20 20 L20 38"/><path d="M20 7 L28 11.5 L20 16 L12 11.5 Z"/></svg>
+            <span class="disc-name">Tecnología</span><span class="disc-kind">Automatización y 3D</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
+        </article>
+      </div>
+      <div class="actions blk-actions">
+        <a class="btn btn-acid" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn-line" href="media/cv-david-moran-perez.pdf" download>Descargar CV</a>
+        <a class="btn btn-line" href="#contacto">Contacto</a>
+      </div>
+    </section>
+
+    <section class="blk blk-dark ix-teaser" aria-labelledby="ixTeaserTitle">
+      <div class="ix-copy">
+        <p class="blk-label"><b>04</b>Software propio</p>
+        <h2 class="sr" id="ixTeaserTitle">INTENZA Color</h2>
+        <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128" loading="lazy">
+        <p class="ix-lead">Un estudio de color para cine y foto que diseñé y programé. Encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+        <a class="ix-more" href="#intenza">Conocer INTENZA <i aria-hidden="true">→</i></a>
+      </div>
+      <figure class="ix-shot"><img src="media/intenza-despues.jpg" alt="Retrato de un señor con sombrero corregido con INTENZA Color" width="840" height="472" loading="lazy" decoding="async"></figure>
+    </section>
+
+    <section class="blk blk-end" aria-label="Proyectos">
+      <p class="blk-label"><b>05</b>Proyectos</p>
+      <a class="next-view" href="#proyectos"><div><span>Nueve proyectos en tres líneas de trabajo</span><b>Álbum de proyectos</b></div><i aria-hidden="true">→</i></a>
+    </section>
+  </div>
 </div>
 
 <!-- ÁLBUM -->
@@ -1400,26 +1445,51 @@ p{margin:0;text-wrap:pretty}
         </dl>
       </div>
     </article>
-    <!-- C3 -->
-    <article class="spread" data-line="C" data-title="INTENZA Color">
-      <div class="pg pg-photos n2">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/intenza-1.jpg" alt="INTENZA Color en modo PowerGrade: comparación antes y después de un retrato, con ruedas HDR y cadena de nodos conectada a DaVinci Resolve" loading="lazy" decoding="async"><div class="slot-hint"><code>media/intenza-1.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/intenza-despues.jpg" alt="Retrato de un señor con sombrero corregido en INTENZA Color" loading="lazy" decoding="async"><div class="slot-hint"><code>media/intenza-despues.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>C</b>Software propio</span><span class="num">v4.0.0</span></div>
-        <img class="pg-logo" src="media/intenza-logo.png" alt="" width="334" height="85" loading="lazy">
-        <h3><span class="sr">INTENZA </span>Color</h3>
-        <p class="pg-role">Diseño y desarrollo · Electron, React, TypeScript y C++/CUDA</p>
-        <p>Estudio de color de escritorio, antes llamado GradeSplit. Compara una referencia con tu toma, mide qué tanto se parecen y construye el look como LUT, PowerGrade o nodos que se envían en vivo a DaVinci Resolve y Premiere Pro.</p>
-        <dl class="case">
-          <div><dt>Qué hace</dt><dd>Auto-Match con la referencia, curvas y 6 colores en OKLCh, emulación de película, modo Foto con revelado RAW por lotes y video con proxy de 10 bits.</dd></div>
-          <div><dt>Integración</dt><dd>Puente en vivo con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA que lleva el mismo motor dentro de DaVinci Resolve.</dd></div>
-        </dl>
-      </div>
-    </article>
   </div>
-  <a class="next-view" href="#galeria"><div><span>Siguiente</span><b>Galería de fotografía</b></div><i aria-hidden="true">→</i></a>
+  <a class="next-view" href="#intenza"><div><span>Siguiente</span><b>INTENZA Color</b></div><i aria-hidden="true">→</i></a>
+</section>
+
+<!-- INTENZA -->
+<section class="ixv view" data-view="intenza" id="intenza" aria-labelledby="ixTitle">
+  <section class="ix ixv-hero">
+    <div class="ix-copy">
+      <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
+      <h2 class="sr" id="ixTitle">INTENZA Color</h2>
+      <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128">
+      <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+    </div>
+      <figure class="ix-ba" id="ixBA" style="--x:50%">
+        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" decoding="async">
+        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" decoding="async">
+        <span class="ix-tag l">Antes · log</span><span class="ix-tag r">Después · INTENZA</span>
+        <span class="ix-handle" aria-hidden="true"><i>‹ ›</i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+        <figcaption class="ix-cap">Arrastra para comparar</figcaption>
+      </figure>
+  </section>
+
+  <section class="ix ixv-numbers" aria-labelledby="ixNumTitle">
+    <h3 class="ixv-h" id="ixNumTitle">En cifras</h3>
+    <dl class="ix-stats">
+          <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
+          <div><dt>14</dt><dd>perfiles de película originales</dd></div>
+          <div><dt>7</dt><dd>looks de cine para log de cámara</dd></div>
+          <div><dt>3</dt><dd>motores: TypeScript, C++ y CUDA</dd></div>
+        </dl>
+  </section>
+
+  <section class="ix ixv-work" aria-labelledby="ixWorkTitle">
+    <div class="ix-copy">
+      <h3 class="ixv-h" id="ixWorkTitle">Cómo trabaja</h3>
+      <dl class="ixv-case">
+        <div><dt>Qué hace</dt><dd>Auto-Match con la referencia, curvas y 6 colores en OKLCh, emulación de película, modo Foto con revelado RAW por lotes y video con proxy de 10 bits.</dd></div>
+        <div><dt>Integración</dt><dd>Puente en vivo con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA que lleva el mismo motor dentro de DaVinci Resolve.</dd></div>
+        <div><dt>Mi papel</dt><dd>Diseño y desarrollo completo con Electron, React, TypeScript y C++/CUDA. Antes se llamaba GradeSplit.</dd></div>
+      </dl>
+    </div>
+    <figure class="ix-shot"><img data-src="media/intenza-1.jpg" alt="INTENZA Color en modo PowerGrade: comparación antes y después de un retrato, con ruedas HDR y cadena de nodos conectada a DaVinci Resolve" width="1920" height="1080" decoding="async"></figure>
+  </section>
+  <div class="ixv-next"><a class="next-view" href="#galeria"><div><span>Siguiente</span><b>Galería de fotografía</b></div><i aria-hidden="true">→</i></a></div>
 </section>
 
 <!-- GALERÍA -->
@@ -1780,7 +1850,7 @@ p{margin:0;text-wrap:pretty}
 
   /* navegación */
   const nav = $('.nav'); let lastY = scrollY, ticking = false;
-  const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto)$/.test(viewName)); };
+  const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto|intenza)$/.test(viewName)); };
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => { const y = scrollY; nav.classList.toggle('is-hidden', y > lastY + 4 && y > 240); if (y < lastY - 4) nav.classList.remove('is-hidden'); lastY = y; heroTone(); ticking = false; });
@@ -2536,11 +2606,9 @@ p{margin:0;text-wrap:pretty}
 </script>
 
 <script>
-/* INTENZA: comparador antes/después y salto a su ficha del álbum. */
+/* INTENZA: comparador antes/después. */
 (function(){
   var ba=document.getElementById('ixBA');if(!ba)return;var r=ba.querySelector('input');
   r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%');ba.classList.add('touched')});
-  document.querySelector('[data-ix-album]').addEventListener('click',function(){
-    setTimeout(function(){var d=document.querySelector('#carDots button[aria-label="INTENZA Color"]');if(d)d.click()},400)});
 })();
 </script>
