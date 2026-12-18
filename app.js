@@ -1,5 +1,8 @@
 (() => {
   document.documentElement.lang = 'es';
+  /* al recargar, el navegador devolvía la página a media portada: siempre se abre desde arriba (o en la sección del enlace) */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo(0, 0);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -732,6 +735,8 @@
   });
   addEventListener('popstate', () => route(location.hash));
   route(location.hash);
+  /* el navegador salta solo al ancla al terminar de cargar y deja el título bajo el menú: si el enlace es una vista, se vuelve arriba */
+  addEventListener('load', () => { const t = location.hash && document.getElementById(location.hash.split('/')[0].slice(1)); if (t && t.classList.contains('view')) scrollTo({ top: 0, behavior: 'instant' }); }, { once: true });
 
   /* cifras que cuentan y entradas suaves */
   const io = new IntersectionObserver(es => es.forEach(e => {

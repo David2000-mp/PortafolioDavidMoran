@@ -1009,8 +1009,8 @@ p{margin:0;text-wrap:pretty}
 .foot{margin-top:clamp(70px,11vh,130px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--f-display);font-size:var(--t-xs);color:rgba(236,233,224,.55)}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--on-cover)}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 160%;background:var(--acid);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:var(--t-s);padding:12px 20px;border-radius:999px;z-index:45;transition:translate .5s var(--ease)}
-.toast.show{translate:-50% 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% calc(100% + 60px);visibility:hidden;background:var(--acid);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:var(--t-s);padding:12px 20px;border-radius:999px;z-index:45;transition:translate .5s var(--ease),visibility .5s}
+.toast.show{translate:-50% 0;visibility:visible}
 
 /* ---------- entrada y efectos de scroll ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -1043,7 +1043,7 @@ p{margin:0;text-wrap:pretty}
   .disc-go span{display:none}
   .disc-kind{display:none}
   .portrait{max-width:300px}
-  .nav .brand{display:none}
+  .nav .brand{font-size:14px}
   .hero-tools{top:auto;bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
   .hero .slot-hint{inset:calc(110px + env(safe-area-inset-top,0px)) var(--gutter) auto var(--gutter);max-width:none}
   .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -1142,3 +1142,9 @@ html.museo-on{overflow:hidden}
 .pg-out:hover{background:var(--acid);color:var(--ink)}
 /* con el menú abierto la barra se oscurece igual que el panel */
 .nav.menu-on{color:#fff;background:var(--ink);border-color:rgba(255,255,255,.08);text-shadow:none}
+
+/* celular: cada bloque mide lo que su contenido, sin pantallas medio vacías (el túnel y la portada siguen a pantalla completa) */
+@media (max-width:760px){
+  .blk:not(.blk-full){min-height:auto;padding:clamp(72px,11vh,96px) 0 clamp(48px,8vh,72px)}
+  .ixv > .ix:not(.ixv-hero){min-height:auto}
+}
