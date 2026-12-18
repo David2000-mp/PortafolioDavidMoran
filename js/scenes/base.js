@@ -8,7 +8,7 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function makeRenderer(el, { alpha = false, clear = 0x0f0f10 } = {}) {
   const r = new THREE.WebGLRenderer({ antialias: !isMobile, alpha, powerPreference: 'high-performance' });
   /* en teléfonos se limita la densidad de píxeles para no calentar el equipo */
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); // en pantallas retina, 2x cuadruplica los píxeles por cuadro sin diferencia visible en movimiento
   r.outputColorSpace = THREE.SRGBColorSpace;
   if (alpha) r.setClearColor(0x000000, 0); else r.setClearColor(clear, 1);
   r.domElement.className = 'gl-canvas';

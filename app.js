@@ -62,8 +62,9 @@
   heroBtn.addEventListener('click', () => { if (heroVideo.paused) { heroVideo.play().catch(() => {}); setHeroBtn(true); } else { heroVideo.pause(); setHeroBtn(false); } });
   // pausa la portada cuando la hoja siguiente ya la cubre; la reanuda al volver
   const heroEl = $('.hero');
+  let heroH = heroEl.offsetHeight; addEventListener('resize', () => { heroH = heroEl.offsetHeight; });
   addEventListener('scroll', () => {
-    const covered = viewName !== 'inicio' || scrollY > heroEl.offsetHeight * 1.15;
+    const covered = viewName !== 'inicio' || scrollY > heroH * 1.15;
     if (covered && !heroVideo.paused) heroVideo.pause();
     else if (!covered && heroVideo.paused && heroBtn.getAttribute('aria-pressed') === 'false' && !reduce) heroVideo.play().catch(() => {});
   }, { passive: true });

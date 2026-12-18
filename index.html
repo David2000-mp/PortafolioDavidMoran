@@ -65,11 +65,9 @@
   <header class="hero" id="inicio">
     <div class="hero-scroll" style="position:absolute;inset:0">
       <div class="slot is-empty" data-video>
-        <video muted loop playsinline autoplay preload="auto" poster="media/portada.jpg" aria-label="Fragmento del reel de David Morán Pérez">
-          <source src="media/portada.webm" type="video/webm">
-          <source src="media/portada.mp4" type="video/mp4">
-        </video>
-        <script>(function(){var v=document.currentScript.previousElementSibling;if(matchMedia('(max-width: 760px)').matches){v.innerHTML='<source src="media/portada-movil.mp4" type="video/mp4">';v.load();}})();</script>
+        <video muted loop playsinline autoplay preload="auto" poster="media/portada.jpg" aria-label="Fragmento del reel de David Morán Pérez"></video>
+        <!-- la fuente se elige antes de descargar nada: el celular ya no baja también la versión de escritorio -->
+        <script>(function(){var v=document.currentScript.previousElementSibling;v.innerHTML=matchMedia('(max-width: 760px)').matches?'<source src="media/portada-movil.mp4" type="video/mp4">':'<source src="media/portada.webm" type="video/webm"><source src="media/portada.mp4" type="video/mp4">';v.load();})();</script>
         <div class="slot-hint"><b>Video de portada</b>16:9, 10 a 20 s, sin audio<code>media/portada.mp4</code></div>
       </div>
     </div>
