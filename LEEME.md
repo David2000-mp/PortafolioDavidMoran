@@ -30,5 +30,5 @@ ChampiLeaks usa un tablero animado (al tocarlo abre la captura real). El cinefor
 
 ## Publicación
 - Repositorio: https://github.com/David2000-mp/PortafolioDavidMoran
-- El sitio es HTML estático: `index.html` en la raíz y los archivos en `media/`. No necesita compilación.
+- El sitio es HTML estático: `index.html` (contenido), `estilos.css` (diseño) y `app.js` (interacciones) en la raíz, y los archivos en `media/`. No necesita compilación.
 - En Vercel: **Add New… > Project**, importa el repositorio y usa **Framework Preset: Other**, sin comando de build y con el directorio de salida vacío (la raíz). Cada `git push` a `main` vuelve a publicar el sitio.
