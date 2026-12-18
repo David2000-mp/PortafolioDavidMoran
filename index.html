@@ -132,15 +132,47 @@ p{margin:0;text-wrap:pretty}
 .ixv-numbers .ix-stats dt{font-size:clamp(64px,9vw,150px)}
 .ixv-numbers .ix-stats dd{font-size:var(--t-s)}
 .ixv-h{margin:0 0 24px;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,4.2vw,64px);letter-spacing:-.035em;line-height:.95}
-.ixv-case{display:grid;gap:22px;margin:0}
-.ixv-case div{padding-top:14px;border-top:1px solid rgba(230,225,216,.14)}
-.ixv-case dt{font-family:var(--f-display);font-weight:700;color:#FFB347;margin-bottom:6px}
-.ixv-case dd{margin:0;line-height:1.5;color:rgba(230,225,216,.8)}
+/* INTENZA animado: aparición, brillo que sigue al cursor, conteo y recorrido guiado */
+.ixv .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.ixv .rv.in{opacity:1;transform:none}
+.ixv-hero{overflow:hidden}
+.ixv-glow{position:absolute;z-index:-1;left:var(--gx,30%);top:var(--gy,60%);width:46vw;height:46vw;max-width:720px;max-height:720px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,0,.28),transparent);pointer-events:none;transition:left .6s var(--ease),top .6s var(--ease)}
+.ixv-hero .ix-logo.in{animation:ixLogo 1.2s var(--ease) both}
+@keyframes ixLogo{0%{clip-path:inset(0 100% 0 0);filter:blur(6px)}100%{clip-path:inset(0 0 0 0);filter:none}}
+.ix-ba.sweeping .ix-handle i{box-shadow:0 0 0 10px rgba(255,107,0,.25),0 6px 24px rgba(0,0,0,.45)}
+.ixv-numbers .ix-stats div{transition-delay:calc(var(--d,0) * 120ms)}
+.ixv-numbers dt{font-variant-numeric:tabular-nums}
+.ixt-hint{margin:-8px 0 20px;color:rgba(230,225,216,.6);font-size:var(--t-s)}
+.ixt-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ixt-step{position:relative;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid rgba(230,225,216,.1);background:transparent;color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:background .3s,border-color .3s}
+.ixt-step b{font-family:var(--f-display);font-weight:700;color:rgba(230,225,216,.4);transition:color .3s}
+.ixt-step strong{display:block;font-family:var(--f-display);font-weight:700;font-size:var(--t-m)}
+.ixt-step em{display:block;font-style:normal;color:rgba(230,225,216,.75);line-height:1.5;overflow:hidden;max-height:0;transition:max-height .5s var(--ease),margin .5s var(--ease)}
+.ixt-step.on em{max-height:9em;margin-top:6px}
+.ixt-step:hover{border-color:rgba(230,225,216,.28)}
+.ixt-step.on{background:rgba(255,107,0,.08);border-color:rgba(255,107,0,.5)}
+.ixt-step.on b{color:#FF6B00}
+.ixt-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ix-grad);transform:scaleX(0);transform-origin:left}
+.ixt-step.on.run .ixt-bar{animation:ixtRun var(--t,5s) linear both}
+@keyframes ixtRun{to{transform:scaleX(1)}}
+.ixt-role{margin:22px 0 0;color:rgba(230,225,216,.7);font-size:var(--t-s);line-height:1.5}
+.ixt-role b{color:#FFB347}
+.ixt-win{margin:0;border-radius:14px;overflow:hidden;background:#151517;box-shadow:0 50px 100px -40px rgba(255,80,0,.5),0 0 0 1px rgba(230,225,216,.1);transform:perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s var(--ease)}
+.ixt-bar-top{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(230,225,216,.08);font-family:var(--f-display);font-size:12px;color:rgba(230,225,216,.55)}
+.ixt-bar-top i{width:10px;height:10px;border-radius:50%;background:rgba(230,225,216,.18)}
+.ixt-bar-top i:first-child{background:#FF5F57}.ixt-bar-top i:nth-child(2){background:#FEBC2E}.ixt-bar-top i:nth-child(3){background:#28C840}
+.ixt-bar-top span{margin-left:8px}
+.ixt-view{position:relative;aspect-ratio:1920 / 822;overflow:hidden}
+.ixt-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1)) translate(var(--tx,0%),var(--ty,0%));transition:transform 1.1s var(--ease)}
+.ixt-ring{position:absolute;left:var(--rl,50%);top:var(--rt,50%);width:34%;transition:opacity .5s,left 1.1s var(--ease),top 1.1s var(--ease);aspect-ratio:1.6;transform:translate(-50%,-50%);border:2px solid #FF6B00;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 40px rgba(255,107,0,.45);opacity:0;pointer-events:none}
+.ixt-win.zoomed .ixt-ring{opacity:1;animation:ixtPulse 2.4s ease-in-out infinite}
+@keyframes ixtPulse{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 70px rgba(255,107,0,.7)}}
+@media (prefers-reduced-motion:reduce){.ixv .rv{opacity:1;transform:none;transition:none}.ixv-hero .ix-logo.in,.ixt-win.zoomed .ixt-ring,.ixt-step.on.run .ixt-bar{animation:none}.ixt-view img,.ixt-win{transition:none}}
 .ixv-next{padding:0 var(--gutter) clamp(40px,6vh,64px)}
 .ixv-next .next-view{border-color:#E6E1D8;color:#E6E1D8}
 .ixv-next .next-view span{color:rgba(230,225,216,.6)}
 .ixv-next .next-view i{border-color:#E6E1D8}
-@media (max-width:900px){.ix,.blk.ix-teaser{grid-template-columns:1fr}.ix-ba,.ix-teaser .ix-shot{order:-1}.ixv-numbers .ix-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.ix,.blk.ix-teaser{grid-template-columns:1fr}.ix-ba,.ix-teaser .ix-shot,.ixt-win{order:-1}.ixv-numbers .ix-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ix-tag{font-size:11px;top:10px}.ix-tag.l{left:10px}.ix-tag.r{right:10px}.ix-handle i{width:40px;height:40px}.ix-logo{max-width:300px}}
 @media (prefers-reduced-motion:reduce){.ix-dot{animation:none}}
 /* ---------- túnel de imágenes ---------- */
@@ -1451,14 +1483,15 @@ p{margin:0;text-wrap:pretty}
 
 <!-- INTENZA -->
 <section class="ixv view" data-view="intenza" id="intenza" aria-labelledby="ixTitle">
-  <section class="ix ixv-hero">
+  <section class="ix ixv-hero" id="ixHero">
+    <span class="ixv-glow" aria-hidden="true"></span>
     <div class="ix-copy">
-      <p class="ix-kicker"><span class="ix-dot"></span>Software propio · v4.0.0</p>
+      <p class="ix-kicker rv"><span class="ix-dot"></span>Software propio · v4.0.0</p>
       <h2 class="sr" id="ixTitle">INTENZA Color</h2>
-      <img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128">
-      <p class="ix-lead">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
+      <img class="ix-logo rv" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128">
+      <p class="ix-lead rv">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
     </div>
-      <figure class="ix-ba" id="ixBA" style="--x:50%">
+      <figure class="ix-ba rv" id="ixBA" style="--x:50%">
         <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" decoding="async">
         <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" decoding="async">
         <span class="ix-tag l">Antes · log</span><span class="ix-tag r">Después · INTENZA</span>
@@ -1469,25 +1502,31 @@ p{margin:0;text-wrap:pretty}
   </section>
 
   <section class="ix ixv-numbers" aria-labelledby="ixNumTitle">
-    <h3 class="ixv-h" id="ixNumTitle">En cifras</h3>
+    <h3 class="ixv-h rv" id="ixNumTitle">En cifras</h3>
     <dl class="ix-stats">
-          <div><dt>13</dt><dd>espacios de cámara calibrados</dd></div>
-          <div><dt>14</dt><dd>perfiles de película originales</dd></div>
-          <div><dt>7</dt><dd>looks de cine para log de cámara</dd></div>
-          <div><dt>3</dt><dd>motores: TypeScript, C++ y CUDA</dd></div>
+          <div class="rv"><dt data-count="13">13</dt><dd>espacios de cámara calibrados</dd></div>
+          <div class="rv"><dt data-count="14">14</dt><dd>perfiles de película originales</dd></div>
+          <div class="rv"><dt data-count="7">7</dt><dd>looks de cine para log de cámara</dd></div>
+          <div class="rv"><dt data-count="3">3</dt><dd>motores: TypeScript, C++ y CUDA</dd></div>
         </dl>
   </section>
 
-  <section class="ix ixv-work" aria-labelledby="ixWorkTitle">
+  <section class="ix ixv-work" id="ixTour" aria-labelledby="ixWorkTitle">
     <div class="ix-copy">
-      <h3 class="ixv-h" id="ixWorkTitle">Cómo trabaja</h3>
-      <dl class="ixv-case">
-        <div><dt>Qué hace</dt><dd>Auto-Match con la referencia, curvas y 6 colores en OKLCh, emulación de película, modo Foto con revelado RAW por lotes y video con proxy de 10 bits.</dd></div>
-        <div><dt>Integración</dt><dd>Puente en vivo con Resolve y Premiere, y un plugin OpenFX propio en C++ y CUDA que lleva el mismo motor dentro de DaVinci Resolve.</dd></div>
-        <div><dt>Mi papel</dt><dd>Diseño y desarrollo completo con Electron, React, TypeScript y C++/CUDA. Antes se llamaba GradeSplit.</dd></div>
-      </dl>
+      <h3 class="ixv-h rv" id="ixWorkTitle">Cómo trabaja</h3>
+      <p class="ixt-hint rv">Toca cada paso para recorrer la interfaz real.</p>
+      <ol class="ixt-steps rv">
+        <li><button type="button" class="ixt-step on" data-x="8.6" data-y="49" data-z="2.4" aria-pressed="true"><b>01</b><span><strong>Referencia</strong><em>Elige una imagen que te guste: INTENZA sugiere las más parecidas a tu toma y calcula qué tanto coinciden.</em></span><i class="ixt-bar" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="ixt-step" data-x="50" data-y="47" data-z="1.6" aria-pressed="false"><b>02</b><span><strong>Auto-Match</strong><em>Con un clic iguala exposición, balance y color a la referencia. Lo ves al instante en la comparación antes y después.</em></span><i class="ixt-bar" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="ixt-step" data-x="91.7" data-y="53" data-z="2.6" aria-pressed="false"><b>03</b><span><strong>Ajuste fino</strong><em>Ruedas HDR por zonas, curvas y 6 colores en OKLCh, emulación de película y revelado RAW por lotes en modo Foto.</em></span><i class="ixt-bar" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="ixt-step" data-x="71" data-y="4" data-z="2.4" aria-pressed="false"><b>04</b><span><strong>En vivo a Resolve</strong><em>El look viaja como LUT, PowerGrade o nodos a DaVinci Resolve y Premiere Pro; además hay un plugin OpenFX propio en C++ y CUDA.</em></span><i class="ixt-bar" aria-hidden="true"></i></button></li>
+      </ol>
+      <p class="ixt-role rv"><b>Mi papel:</b> diseño y desarrollo completo con Electron, React, TypeScript y C++/CUDA. Antes se llamaba GradeSplit.</p>
     </div>
-    <figure class="ix-shot"><img data-src="media/intenza-1.jpg" alt="INTENZA Color en modo PowerGrade: comparación antes y después de un retrato, con ruedas HDR y cadena de nodos conectada a DaVinci Resolve" width="1920" height="1080" decoding="async"></figure>
+    <figure class="ixt-win rv">
+      <div class="ixt-bar-top" aria-hidden="true"><i></i><i></i><i></i><span>INTENZA Color · PowerGrade</span></div>
+      <div class="ixt-view"><img id="ixTourImg" data-src="media/intenza-1.jpg" alt="Interfaz de INTENZA Color en modo PowerGrade: referencia y sugerencias a la izquierda, comparación antes y después al centro, ruedas HDR a la derecha y conexión con DaVinci Resolve y Premiere arriba" width="1920" height="822" decoding="async"><span class="ixt-ring" aria-hidden="true"></span></div>
+    </figure>
   </section>
   <div class="ixv-next"><a class="next-view" href="#galeria"><div><span>Siguiente</span><b>Galería de fotografía</b></div><i aria-hidden="true">→</i></a></div>
 </section>
@@ -2606,9 +2645,40 @@ p{margin:0;text-wrap:pretty}
 </script>
 
 <script>
-/* INTENZA: comparador antes/después. */
+/* INTENZA: comparador que se mueve solo y sigue al cursor, apariciones, conteo y recorrido guiado. */
 (function(){
-  var ba=document.getElementById('ixBA');if(!ba)return;var r=ba.querySelector('input');
-  r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%');ba.classList.add('touched')});
+  var root=document.getElementById('intenza');if(!root)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
+  var ba=document.getElementById('ixBA'), r=ba.querySelector('input'), touched=false, sweepRaf=0;
+  function setX(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--x',v+'%');r.value=v}
+  function stopSweep(){cancelAnimationFrame(sweepRaf);ba.classList.remove('sweeping')}
+  r.addEventListener('input',function(){touched=true;stopSweep();setX(+r.value);ba.classList.add('touched')});
+  if(fine)ba.addEventListener('pointermove',function(e){if(e.buttons)return;touched=true;stopSweep();var b=ba.getBoundingClientRect();setX((e.clientX-b.left)/b.width*100);ba.classList.add('touched')});
+  /* barrido de demostración: 50 → 12 → 88 → 50 */
+  function sweep(){if(still||touched)return;var t0=performance.now(),D=3600;ba.classList.add('sweeping');
+    (function f(now){var p=Math.min(1,(now-t0)/D),k=[50,12,88,50],seg=p*3,i=Math.min(2,Math.floor(seg)),q=seg-i,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+      setX(k[i]+(k[i+1]-k[i])*e);if(p<1)sweepRaf=requestAnimationFrame(f);else ba.classList.remove('sweeping')})(t0)}
+  /* brillo que sigue al cursor en la portada de INTENZA */
+  var hero=document.getElementById('ixHero');
+  if(fine&&!still)hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();hero.style.setProperty('--gx',(e.clientX-b.left)+'px');hero.style.setProperty('--gy',(e.clientY-b.top)+'px')});
+  /* apariciones escalonadas y conteo de cifras */
+  root.querySelectorAll('.ix').forEach(function(sec){sec.querySelectorAll('.rv').forEach(function(el,i){el.style.setProperty('--d',i)})});
+  function count(dt){var end=+dt.dataset.count;if(still){dt.textContent=end;return}var t0=performance.now();(function f(now){var p=Math.min(1,(now-t0)/1400);dt.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
+    if(e.target===ba)setTimeout(sweep,700);var dt=e.target.querySelector&&e.target.querySelector('[data-count]');if(dt)count(dt)})},{threshold:.25});
+  function arm(){root.querySelectorAll('.rv').forEach(function(el){if(!el.classList.contains('in'))io.observe(el)})}
+  /* recorrido guiado: cada paso acerca la captura real a su zona */
+  var tour=document.getElementById('ixTour'), win=tour.querySelector('.ixt-win'), img=document.getElementById('ixTourImg'), steps=[].slice.call(tour.querySelectorAll('.ixt-step')), cur=0, timer=0, seen=false, held=false, T=5200;
+  function show(i,auto){cur=i;steps.forEach(function(b,k){var on=k===i;b.classList.toggle('on',on);b.classList.remove('run');b.setAttribute('aria-pressed',on)});
+    var b=steps[i];var z=+b.dataset.z,x=+b.dataset.x,y=+b.dataset.y,m=50/z,cx=Math.max(m,Math.min(100-m,x)),cy=Math.max(m,Math.min(100-m,y));/* centra la zona sin dejar ver bordes vacíos */img.style.setProperty('--z',z);img.style.setProperty('--tx',(50-cx)+'%');img.style.setProperty('--ty',(50-cy)+'%');win.style.setProperty('--rl',(50+(x-cx)*z)+'%');win.style.setProperty('--rt',(50+(y-cy)*z)+'%');win.classList.add('zoomed');
+    clearTimeout(timer);if(auto&&!still&&seen&&!held){void b.offsetWidth;b.style.setProperty('--t',T+'ms');b.classList.add('run');timer=setTimeout(function(){show((cur+1)%steps.length,true)},T)}}
+  steps.forEach(function(b,i){b.addEventListener('click',function(){held=true;show(i,false)})});
+  win.addEventListener('pointerenter',function(){clearTimeout(timer);steps[cur].classList.remove('run')});
+  win.addEventListener('pointerleave',function(){if(!held)show(cur,true);win.style.setProperty('--rx','0deg');win.style.setProperty('--ry','0deg')});
+  if(fine&&!still)win.addEventListener('pointermove',function(e){var b=win.getBoundingClientRect();win.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*6+'deg');win.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*6+'deg')});
+  new IntersectionObserver(function(en){seen=en[0].isIntersecting;if(seen)show(cur,true);else clearTimeout(timer)},{threshold:.35}).observe(tour);
+  /* al entrar a la sección se reinicia la demostración */
+  document.addEventListener('view',function(e){if(e.detail!=='intenza'){clearTimeout(timer);stopSweep();return}touched=false;held=false;setX(50);arm()});
+  arm();
 })();
 </script>
