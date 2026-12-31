@@ -884,6 +884,8 @@ a.stat:hover small i{transform:translateX(5px)}
 .copy:hover{background:var(--on-cover);color:var(--ink)}
 .links{display:flex;gap:10px;flex-wrap:wrap}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(236,233,224,.32);text-decoration:none;font-family:var(--f-display);font-weight:500;font-size:var(--t-s);transition:background .25s,color .25s}
+.cv-perfil{margin-top:22px}
+.cv-perfil p{margin:0 0 10px;font-size:var(--t-s);color:rgba(236,233,224,.78)}
 .links a:hover{background:var(--on-cover);color:var(--ink)}
 .foot{margin-top:clamp(70px,11vh,130px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--f-display);font-size:var(--t-xs);color:rgba(236,233,224,.55)}
 .foot a{text-decoration:none}

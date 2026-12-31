@@ -288,23 +288,24 @@
   /* ---------------- trayectoria: isla de edición ---------------- */
   (function editor() {
     const host = $('#editor'), mon = $('#monitor'), tcEl = $('#tc'), playBtn = $('#edPlay'); if (!host) return;
-    const NOW = 2026.78, T0 = 2018, T1 = 2027.2;
+    const hoy = new Date(), NOW = hoy.getFullYear() + (hoy.getMonth() + (hoy.getDate() - 1) / 31) / 12, T0 = 2018, T1 = NOW + .42;
     const items = [
-      { id: 'fm4', k: 'work', row: 0, a: 2018, b: 2019.6, l: 'FM4 Paso Libre', t: 'Asistencia humanitaria', o: 'Casa Migrante FM4 Paso Libre, Guadalajara', w: '2018 a 2019', d: 'Atención directa y acogida a personas en situación de movilidad.' },
-      { id: 'vmx', k: 'work', row: 0, a: 2021, b: 2024.45, l: 'VoluntariadoMx', t: 'Coordinador de Comunicación', o: 'VoluntariadoMx', w: '2021 a 2024', d: 'Comunicación para una red de unas 12 casas de acogida para personas migrantes.' },
-      { id: 'csf', k: 'work', row: 0, a: 2024.55, b: 2025.95, l: 'Corazón Sin Fronteras', t: 'Asesor de Comunicación', o: 'Corazón Sin Fronteras, La Guajira, Colombia', w: '2024 a 2025', d: 'Estrategia de comunicación y monitoreo de medios en la frontera colombiana.' },
+      { id: 'fm4', k: 'work', row: 0, a: 2018.42, b: 2019.5, l: 'FM4 Paso Libre', t: 'Investigación y vinculación', o: 'FM4 Paso Libre, Guadalajara', w: 'Junio de 2018 a junio de 2019', d: 'Apoyo a la investigación para el informe anual sobre personas migrantes 2019 y actividades de vinculación.' },
+      { id: 'vol', k: 'work', row: 1, a: 2019.33, b: 2022.67, l: 'Volcano Labs', t: 'Director creativo', o: 'Volcano Labs, Ciudad de México', w: 'Mayo de 2019 a agosto de 2022', d: 'Producción y dirección de los cortometrajes Los maestros, En casa con mi pánico y Baile de media noche.' },
+      { id: 'vmx', k: 'work', row: 0, a: 2020.5, b: 2025, l: 'VoluntariadoMx', t: 'Coordinador de Medios', o: 'VoluntariadoMx', w: 'Julio de 2020 a diciembre de 2024', d: 'Identidad visual, 103 entrevistas y producción audiovisual en albergues para personas migrantes y refugiadas en Chiapas y Tabasco.' },
+      { id: 'csf', k: 'work', row: 2, a: 2024.83, b: 2025.08, l: 'Corazón Sin Fronteras', t: 'Asesor de Comunicación', o: 'Corazón Sin Fronteras, Maicao, La Guajira, Colombia', w: 'Noviembre de 2024 a enero de 2025', d: 'Estrategia de comunicación y monitoreo de medios en la frontera colombiana.' },
       { id: 'mar', k: 'work', row: 1, a: 2023.67, b: NOW, l: 'Provincia Marista', t: 'Productor de Contenidos y Análisis Digital', o: 'Provincia Marista de México Central', w: 'Septiembre de 2023 a hoy', d: 'Video institucional, campañas y análisis de audiencias para unos 20 colegios.', open: true },
       { id: 'cec', k: 'edu', row: 0, a: 2018, b: 2018.95, l: 'CEC', t: 'Diplomado de Producción Cinematográfica', o: 'Centro de Estudios Cinematográficos', w: '2018 a 2019', d: 'Formación en producción cinematográfica.' },
       { id: 'uam', k: 'edu', row: 0, a: 2019.05, b: 2024.95, l: 'UAM Xochimilco', t: 'Licenciatura en Comunicación Social', o: 'Universidad Autónoma Metropolitana, Xochimilco', w: '2019 a 2024', d: 'Especialidad en periodismo con perspectiva de género.' },
       { id: 'cpia', k: 'edu', row: 0, a: 2026, b: 2026.7, l: 'CPIA e IBM', t: 'Analítica de datos e inteligencia artificial', o: 'Centro Público de Inteligencia Artificial e IBM', w: '2026', d: 'Formación en analítica de datos, IA y habilidades tecnológicas.' },
-      { id: 'eicc', k: 'edu', row: 1, a: 2019, b: 2022.95, l: 'Cine Comunitario', t: 'Diplomado de Cinematografía', o: 'Escuela Internacional de Cine Comunitario, El Salvador', w: '2019 a 2022', d: 'Formación en cinematografía.' },
-      { id: 'udem', k: 'edu', row: 1, a: 2026.67, b: NOW, l: 'UDEM', t: 'Diplomado en Data Analyst y Business Intelligence', o: 'Universidad de Monterrey (UDEM)', w: 'En curso desde septiembre de 2026', d: 'Análisis de datos e inteligencia de negocios.', open: true },
+      { id: 'eicc', k: 'edu', row: 1, a: 2021, b: 2023.95, l: 'Cine Comunitario', t: 'Producción Cinematográfica', o: 'Escuela de Cine Comunitario ACISAM, El Salvador', w: '2021 a 2023', d: 'Formación en cinematografía.' },
+      { id: 'udem', k: 'edu', row: 1, a: 2026.67, b: NOW, l: 'UDEM', t: 'Diplomado en Data Analysis y Business Intelligence', o: 'Universidad de Monterrey (UDEM)', w: 'En curso desde septiembre de 2026', d: 'Análisis de datos e inteligencia de negocios.', open: true },
       { id: 'rw', k: 'edu', row: 2, a: 2022, b: 2022.9, l: 'Rwanda', t: 'Creative Video Making', o: 'University of Rwanda Cinema Center', w: '2022', d: 'Taller de realización audiovisual.' },
       { id: 'lm', k: 'doc', row: 0, a: 2019.5, l: 'Los maestros', t: 'Los maestros', o: 'Ópera prima. Dirección y edición', w: '2019', d: 'Cómo se viven el amor y la muerte en un asilo de ancianos.' },
       { id: 'rai', k: 'doc', row: 0, a: 2022.5, l: 'Raíces', t: 'Raíces', o: 'Documental. Dirección, guion y fotografía', w: '2022', d: 'Un documental sobre la tierra; Mejor documental en el Festival Internacional de Cine Comunitario.' },
-      { id: 'car', k: 'doc', row: 0, a: 2026.25, l: 'El camino del caracol', t: 'El camino del caracol', o: 'Documental. Dirección y edición', w: '2026', d: 'Proceso pedagógico y comunitario en una sola narrativa.' }
+      { id: 'car', k: 'doc', row: 0, a: 2026.25, l: 'El camino del caracol', t: 'El camino del caracol', o: 'Documental. Dirección, guion y montaje', w: '2026', d: 'Proceso pedagógico y comunitario en una sola narrativa.' }
     ];
-    const tracks = [{ k: 'work', name: 'V1 · TRABAJO', rows: 2 }, { k: 'edu', name: 'V2 · FORMACIÓN', rows: 3 }, { k: 'doc', name: 'A1 · DOCUMENTALES', rows: 1 }];
+    const tracks = [{ k: 'work', name: 'V1 · TRABAJO', rows: 3 }, { k: 'edu', name: 'V2 · FORMACIÓN', rows: 3 }, { k: 'doc', name: 'A1 · DOCUMENTALES', rows: 1 }];
     const KIND = { work: ['Trabajo', '#FFC400'], edu: ['Formación', '#FF6B00'], doc: ['Documental', '#FFE08A'] };
     const RH = 30, RULER = 30, X0 = 136;
     let W = 0, H = 0, xs, t = NOW, cur = null, svg, dim, rbar, ph, raf = 0, clips = {};
@@ -323,9 +324,9 @@
       tracks.forEach(L => { laneY[L.k] = y; y += L.rows * RH + 10; });
       H = y;
       host.innerHTML = ''; clips = {};
-      svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group', 'aria-label': 'Trayectoria de 2018 a 2026 como línea de tiempo de edición' }, host);
+      svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group', 'aria-label': `Trayectoria de 2018 a ${hoy.getFullYear()} como línea de tiempo de edición` }, host);
       el('rect', { class: 'ruler', x: 0, y: 0, width: W, height: RULER }, svg);
-      for (let yr = T0; yr <= 2027; yr++) {
+      for (let yr = T0; yr <= T1; yr++) {
         el('line', { class: 'tk', x1: xs(yr), x2: xs(yr), y1: 0, y2: H }, svg);
         for (let q = 1; q < 4; q++) el('line', { class: 'tk sm', x1: xs(yr + q / 4), x2: xs(yr + q / 4), y1: RULER - 6, y2: RULER }, svg);
         const tx = el('text', { class: 'yr', x: xs(yr) + 5, y: 19 }, svg); tx.textContent = yr;
@@ -354,7 +355,7 @@
             let s = it.l; while (s && tx.getComputedTextLength() > w - 12) { s = s.slice(0, -1); tx.textContent = s.trim() + '…'; }
           } else if (tw > w) { g.classList.add('out'); if (x + w + 8 + tw > W) { tx.setAttribute('x', x - 6); tx.setAttribute('text-anchor', 'end'); } else tx.setAttribute('x', x + w + 6); }
         }
-        const pick = () => { stop(); setT(Math.min(NOW, it.a + .02)); };
+        const pick = () => { stop(); setT(Math.min(NOW, it.a + .02), it); };
         g.addEventListener('click', pick);
         g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         clips[it.id] = g;
@@ -374,7 +375,7 @@
       svg.addEventListener('pointerup', () => down = false);
       cur = null; setT(t);
     }
-    function setT(v) {
+    function setT(v, elegido) {
       t = Math.max(T0, Math.min(NOW, v));
       const x = xs(t);
       rbar.setAttribute('width', Math.max(0, x - X0));
@@ -383,7 +384,7 @@
       if (raf && host.scrollWidth > host.clientWidth) host.scrollLeft = x - host.clientWidth * .6;
       const mm = String(Math.min(12, Math.floor((t % 1) * 12) + 1)).padStart(2, '0');
       tcEl.textContent = `${Math.floor(t)}:${mm}`;
-      const it = at(t);
+      const it = elegido || at(t);
       if (it !== cur) {
         cur = it;
         Object.entries(clips).forEach(([id, g]) => g.classList.toggle('on', id === it.id));
