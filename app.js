@@ -716,6 +716,9 @@
   /* el navegador salta solo al ancla al terminar de cargar, o al cambiar la dirección a mano, y deja el título bajo el menú: si el enlace es una vista, se vuelve arriba */
   ['load', 'hashchange'].forEach(ev => addEventListener(ev, () => { const t = location.hash && document.getElementById(location.hash.split('/')[0].slice(1)); if (t && t.classList.contains('view')) scrollTo({ top: 0, behavior: 'instant' }); }));
 
+  /* años de experiencia: años cumplidos desde el primer trabajo del CV en el área (mayo de 2019) */
+  $$('[data-desde]').forEach(b => { const [a, m] = b.dataset.desde.split('-'), h = new Date(); b.textContent = b.dataset.count = h.getFullYear() - a - (h.getMonth() + 1 < m); });
+
   /* cifras que cuentan y entradas suaves */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
