@@ -383,7 +383,7 @@
       cards.forEach((c, i) => {
         const vi = vis.indexOf(i);
         if (vi < 0) { c.style.opacity = 0; c.style.pointerEvents = 'none'; c.style.transform = 'translate(-50%,-50%) translateZ(-600px) scale(.6)'; c.classList.remove('on'); return; }
-        const o = vi - cur, a = Math.abs(o);
+        const n = vis.length, d = (vi - cur + n) % n, o = d > n / 2 ? d - n : d, a = Math.abs(o); // en círculo: siempre hay tarjetas a ambos lados
         const tilt = o === 0 ? ` rotateX(${rx}deg) rotateY(${ry}deg)` : '';
         c.style.transform = `translate(-50%,-50%) translateX(${o * 62}%) translateZ(${-a * 230}px) rotateY(${-o * 34}deg) scale(${1 - Math.min(a, 3) * .06})${tilt}`;
         c.style.opacity = a > 2 ? 0 : 1 - a * .18; c.style.zIndex = 20 - a; c.style.pointerEvents = a > 2 ? 'none' : 'auto';
@@ -475,7 +475,7 @@
     function measure() {
       if (mobile.matches) { wrap.style.height = ''; track.style.transform = ''; return; }
       TW = track.scrollWidth;
-      wrap.style.height = (TW - innerWidth + innerHeight) + 'px';
+      wrap.style.height = ((TW - innerWidth) * .5 + innerHeight) + 'px'; // la sala avanza el doble de lo que se desplaza la rueda
       update();
     }
     function update() {
@@ -494,7 +494,7 @@
         o.style.setProperty('--px', (d * -5).toFixed(2) + '%');
         o.style.setProperty('--gs', Math.min(1, Math.max(0, (a - .25) * 1.6)).toFixed(2));
         o.style.setProperty('--lit', (1 - Math.min(a * 1.6, 1) * .75).toFixed(2));
-        o.style.setProperty('--cd', Math.max(0, 1 - a * 3).toFixed(2));
+        o.style.setProperty('--cd', Math.max(0, Math.min(1, 2 - a * 6)).toFixed(2));
       });
       count.textContent = bd < .5 ? `Sala 01 · Obra ${String(best + 1).padStart(2, '0')} / ${obras.length}` : 'Sala 01 · Fotografía';
     }

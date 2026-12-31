@@ -74,7 +74,7 @@ export function init(box) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     alto = w / h < 1.2;
-    frac = alto ? .62 : .34; // en vertical manda una sola tarjeta y las vecinas asoman a los lados
+    frac = alto ? .62 : .52; // en vertical manda una sola tarjeta y las vecinas asoman a los lados
     const dist = R + CAM_Z;
     camera.fov = 2 * Math.atan((H / frac) / 2 / dist) * 180 / Math.PI;
     camera.updateProjectionMatrix();

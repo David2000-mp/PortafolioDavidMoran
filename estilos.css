@@ -1211,3 +1211,47 @@ html.museo-on{overflow:hidden}
   .ix-tag,.ix-cap,.t-body small,.t-stub i,.idiomas,.cedula-h,.reverso b,.giro,.pg-out small{font-size:13px}
   .cedula-h b{font-size:14px}
 }
+
+/* ---------- escritorio: aprovechar la pantalla ---------- */
+.quien-foto{display:none}
+@media (min-width:901px){
+  /* carrusel de Inicio: tarjetas grandes y todo el bloque a la vista */
+  .tunel{height:clamp(300px,56svh,620px)}
+  .blk-full{padding-top:88px;padding-bottom:36px;gap:clamp(14px,2.4vh,28px)}
+
+  /* quién soy, con retrato */
+  .quien{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,27vw,460px);column-gap:clamp(40px,5vw,96px);align-content:center}
+  .quien > *{grid-column:1}
+  .quien .full-name{font-size:clamp(56px,min(9.2vw,19svh),170px)}
+  .quien-foto{display:block;grid-column:2;grid-row:1/span 4;align-self:center;width:100%;aspect-ratio:4/5;max-height:72svh;object-fit:cover;object-position:50% 30%;border-radius:6px}
+
+  /* cine: la pantalla y "Ver función" caben sin bajar */
+  .cine{padding-top:84px}
+  .cine-head{margin-bottom:22px}
+  .marquee{padding:14px 24px}
+  .marquee h2{font-size:clamp(44px,min(7.6vw,11svh),128px)}
+  .screen-wrap{width:min(100%,1500px,calc((100svh - 270px) * 16 / 9))}
+  .screen-ui h3{font-size:clamp(34px,min(6vw,9svh),92px)}
+
+  /* reconocimientos: las flechas a la vista */
+  .recon.xview{padding-top:88px}
+  .recon .x-head{margin-bottom:20px}
+  .recon .x-head h2{font-size:clamp(56px,min(10vw,15svh),170px)}
+  .vitrina{height:clamp(320px,calc(100svh - 360px),660px)}
+
+  /* contacto: ocupa la pantalla */
+  .back-cover.view.is-on{display:flex;flex-direction:column}
+  .back-cover h2{font-size:clamp(64px,min(21vw,40svh),420px)}
+  .foot{margin-top:auto;padding-top:48px}
+
+  .ixv > .ixv-numbers{min-height:auto;padding-top:clamp(80px,15vh,150px);padding-bottom:clamp(80px,15vh,150px)}
+}
+@media (min-width:761px){
+  /* la ficha de cada obra cabe entre dos cuadros */
+  .hall-track{gap:clamp(236px,18vw,320px)}
+  .cedula{font-size:14px}
+  .cedula em,.cedula .no,.t-body small,.t-stub i,.ix-tag,.ix-cap,.reverso small,.giro,.cedula-h .no{font-size:13px}
+  .cedula-h{font-size:14px}
+  .editor .yr,.editor .clip text{font-size:13px}
+  .editor .lname{font-size:13px;letter-spacing:0}
+}
