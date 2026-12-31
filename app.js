@@ -28,7 +28,7 @@
 
   /* navegación */
   const nav = $('.nav'); let lastY = scrollY, ticking = false;
-  const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto|intenza)$/.test(viewName)); };
+  const heroTone = () => { nav.classList.toggle('on-hero', viewName === 'inicio' && scrollY < innerHeight - nav.offsetHeight); nav.classList.toggle('on-dark', /^(cine|trayectoria|contacto|intenza|proyectos)$/.test(viewName)); };
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => { const y = scrollY; lastY = y; heroTone(); ticking = false; });
@@ -54,7 +54,6 @@
   }
   function stopDash(el) { clearTimeout(dashTimers.get(el)); el.classList.remove('play'); }
   const dashSrc = $('#dash');
-  const cloneDash = () => { const c = dashSrc.cloneNode(true); c.removeAttribute('id'); return c; };
 
   const heroVideo = $('.hero video'), heroBtn = $('#heroToggle');
   const setHeroBtn = playing => { heroBtn.textContent = playing ? 'Pausar video' : 'Reproducir video'; heroBtn.setAttribute('aria-pressed', !playing); };
@@ -69,120 +68,12 @@
     else if (!covered && heroVideo.paused && heroBtn.getAttribute('aria-pressed') === 'false' && !reduce) heroVideo.play().catch(() => {});
   }, { passive: true });
 
-  /* disciplinas: vista previa y sala a pantalla completa */
-  $$('.iso path.draw').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {} });
-  const discs = $$('.disc');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const DATA_DUR = 9;
-
-  // vista previa que sigue al cursor
-  const peek = document.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
-  const peekVid = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none' });
-  const peekDash = cloneDash();
-  peek.append(peekVid, peekDash); document.body.appendChild(peek);
-  let px = 0, py = 0, tx = 0, ty = 0, peekRaf = 0;
-  const peekLoop = () => { px += (tx - px) * .16; py += (ty - py) * .16; peek.style.transform = `translate(${px}px, ${py}px) rotate(${(tx - px) * .02}deg)`; peekRaf = requestAnimationFrame(peekLoop); };
-  if (fine && !reduce) discs.forEach(d => {
-    d.addEventListener('mouseenter', e => {
-      tx = px = e.clientX + 24; ty = py = e.clientY - 120;
-      if (d.dataset.anim) { peekVid.style.display = 'none'; peekDash.style.display = 'grid'; playDash(peekDash); }
-      else { stopDash(peekDash); peekDash.style.display = 'none'; peekVid.style.display = 'block'; if (peekVid.getAttribute('src') !== d.dataset.src) peekVid.src = d.dataset.src; peekVid.currentTime = 0; peekVid.play().catch(() => {}); }
-      peek.classList.add('on'); if (!peekRaf) peekLoop();
-    });
-    d.addEventListener('mousemove', e => { const w = peek.offsetWidth; tx = Math.min(e.clientX + 28, innerWidth - w - 16); ty = e.clientY - peek.offsetHeight / 2; });
-    d.addEventListener('mouseleave', () => { peek.classList.remove('on'); peekVid.pause(); stopDash(peekDash); setTimeout(() => { if (!peek.classList.contains('on')) { cancelAnimationFrame(peekRaf); peekRaf = 0; } }, 400); });
-  });
-
-  // sala
-  const sala = document.createElement('div');
-  sala.className = 'sala'; sala.setAttribute('role', 'dialog'); sala.setAttribute('aria-modal', 'true'); sala.setAttribute('aria-label', 'Disciplinas a pantalla completa');
-  const D = discs.map(d => ({ name: d.querySelector('.disc-name').textContent, kind: d.querySelector('.disc-kind').textContent, desc: d.dataset.desc, src: d.dataset.src, data: !!d.dataset.anim }));
-  sala.innerHTML = `${D.map((x, i) => `<div class="sala-layer${x.data ? ' is-data' : ''}" data-i="${i}">${x.data ? '<div class="sala-dash"></div>' : `<video src="${x.src}" poster="${x.src.replace('.mp4', '-poster.jpg')}" muted playsinline preload="none"></video>`}</div>`).join('')}
-    <div class="sala-scrim"></div>
-    <button class="sala-hit prev" type="button" aria-label="Disciplina anterior"></button><button class="sala-hit next" type="button" aria-label="Disciplina siguiente"></button>
-    <div class="sala-top"><span class="sala-count"></span><div class="sala-btns"><button type="button" class="sala-pause">Pausa</button><button type="button" class="sala-close">Cerrar ✕</button></div></div>
-    <div class="sala-copy" aria-live="polite"><span class="sala-kind"></span><h2 class="sala-name"></h2><p class="sala-desc"></p></div>
-    <div class="sala-tabs" role="tablist">${D.map((x, i) => `<button class="sala-tab" type="button" role="tab" data-i="${i}"><span class="bar"><i></i></span><span>${x.name}<small>${x.kind}</small></span></button>`).join('')}</div>`;
-  document.body.appendChild(sala);
-  const layers = $$('.sala-layer', sala), tabs = $$('.sala-tab', sala), copy = $('.sala-copy', sala);
-  const salaDash = cloneDash(); $('.sala-dash', sala).appendChild(salaDash);
-  let si = 0, sOpen = false, sPaused = false, sT0 = 0, sElapsed = 0, sRaf = 0, sBack = null;
-  const media = i => layers[i].querySelector('video');
-  function sShow(i) {
-    const prevV = media(si); if (prevV) prevV.pause();
-    stopDash(salaDash);
-    si = (i + D.length) % D.length; sElapsed = 0; sT0 = performance.now();
-    layers.forEach((l, k) => l.classList.toggle('on', k === si));
-    sala.classList.toggle('is-data', D[si].data);
-    tabs.forEach((t, k) => { t.classList.toggle('on', k === si); t.setAttribute('aria-selected', k === si); t.querySelector('i').style.setProperty('--p', k < si ? 1 : 0); });
-    $('.sala-count', sala).textContent = `${String(si + 1).padStart(2, '0')} / ${String(D.length).padStart(2, '0')}`;
-    $('.sala-kind', sala).textContent = D[si].kind;
-    $('.sala-name', sala).innerHTML = `<span>${D[si].name}</span>`;
-    $('.sala-desc', sala).textContent = D[si].desc;
-    copy.classList.remove('swap'); void copy.offsetWidth; copy.classList.add('swap');
-    const v = media(si);
-    if (v) { v.currentTime = 0; if (!sPaused && !reduce) v.play().catch(() => {}); }
-    else playDash(salaDash);
-  }
-  function sTick(now) {
-    if (!sOpen) return;
-    const v = media(si);
-    let p;
-    if (v) p = v.duration ? v.currentTime / v.duration : 0;
-    else { if (!sPaused) sElapsed = (now - sT0) / 1000; p = sElapsed / DATA_DUR; }
-    tabs[si].querySelector('i').style.setProperty('--p', Math.min(1, p));
-    if (!sPaused && !reduce && (p >= .995 || (v && v.ended))) sShow(si + 1);
-    sRaf = requestAnimationFrame(sTick);
-  }
-  function sPause(on) {
-    sPaused = on; $('.sala-pause', sala).textContent = on ? 'Reproducir' : 'Pausa';
-    const v = media(si);
-    if (v) on ? v.pause() : v.play().catch(() => {});
-    else if (!on) sT0 = performance.now() - sElapsed * 1000;
-  }
-  function sOpenAt(i, from) {
-    sBack = from; sOpen = true; sPaused = false; $('.sala-pause', sala).textContent = 'Pausa';
-    peek.classList.remove('on'); peekVid.pause(); stopDash(peekDash);
-    if (!reduce && heroVideo) heroVideo.pause();
-    document.documentElement.style.overflow = 'hidden';
-    sala.classList.add('open'); sShow(i);
-    cancelAnimationFrame(sRaf); sRaf = requestAnimationFrame(sTick);
-    $('.sala-close', sala).focus();
-  }
-  function sClose() {
-    sOpen = false; sala.classList.remove('open'); cancelAnimationFrame(sRaf);
-    layers.forEach((l, k) => { const v = media(k); if (v) v.pause(); }); stopDash(salaDash);
-    document.documentElement.style.overflow = '';
-    if (sBack) sBack.focus();
-  }
-  discs.forEach((d, i) => d.querySelector('.disc-head').addEventListener('click', e => sOpenAt(i, e.currentTarget)));
-  $('.sala-close', sala).addEventListener('click', sClose);
-  $('.sala-pause', sala).addEventListener('click', () => sPause(!sPaused));
-  $('.sala-hit.prev', sala).addEventListener('click', () => sShow(si - 1));
-  $('.sala-hit.next', sala).addEventListener('click', () => sShow(si + 1));
-  tabs.forEach(t => t.addEventListener('click', () => sShow(+t.dataset.i)));
-  addEventListener('keydown', e => {
-    if (!sOpen) return;
-    if (e.key === 'Escape') sClose();
-    else if (e.key === 'ArrowRight') sShow(si + 1);
-    else if (e.key === 'ArrowLeft') sShow(si - 1);
-    else if (e.key === ' ' && !/button/i.test(document.activeElement.tagName)) { e.preventDefault(); sPause(!sPaused); }
-    else if (e.key === 'Tab') { const f = $$('button', sala); const a = f.indexOf(document.activeElement); if (e.shiftKey && a <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); } }
-  });
-  let ssx = null, ssy = null;
-  sala.addEventListener('touchstart', e => { ssx = e.touches[0].clientX; ssy = e.touches[0].clientY; }, { passive: true });
-  sala.addEventListener('touchend', e => {
-    if (ssx == null) return; const dx = e.changedTouches[0].clientX - ssx, dy = e.changedTouches[0].clientY - ssy; ssx = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) sShow(si + (dx < 0 ? 1 : -1));
-    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) sClose();
-  });
-
   /* ---------------- álbum: carrusel ---------------- */
   const album = $('#proyectos'), track = $('#track'), spreads = $$('.spread'), N = spreads.length;
   const prev = $('#prevPage'), next = $('#nextPage'), title = $('#pageTitle'), count = $('#pageCount'), dotsBox = $('#carDots');
-  const lineBtns = $$('.lines button');
-  const lineStart = { A: spreads.findIndex(s => s.dataset.line === 'A'), B: spreads.findIndex(s => s.dataset.line === 'B'), C: spreads.findIndex(s => s.dataset.line === 'C') };
   let cur = -1;
+  /* la sección tiene dos estados: la cartelera (#proyectos) y la ficha de un proyecto (#proyectos/raices) */
+  const enFicha = () => viewName === 'proyectos' && album.classList.contains('is-ficha');
   /* cada proyecto tiene su propio enlace: #proyectos/raices */
   const slugOf = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const slugs = spreads.map(sp => slugOf(sp.dataset.title));
@@ -197,11 +88,10 @@
     title.textContent = spreads[i].dataset.title;
     count.textContent = `${i + 1} de ${N}`;
     prev.disabled = i === 0; next.disabled = i === N - 1;
-    lineBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.line === spreads[i].dataset.line));
     dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
     spreads.forEach((sp, k) => { sp.classList.toggle('is-current', k === i); sp.inert = k !== i; });
     document.dispatchEvent(new CustomEvent('spread', { detail: spreads[i] }));
-    if (viewName === 'proyectos') history.replaceState(null, '', '#proyectos/' + slugs[i]);
+    if (enFicha()) history.replaceState(null, '', '#proyectos/' + slugs[i]);
   }
   function go(j, instant) {
     j = Math.max(0, Math.min(N - 1, j));
@@ -209,12 +99,11 @@
     paint(j);
   }
   let st;
-  track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => paint(Math.round(track.scrollLeft / step())), 60); }, { passive: true });
+  track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => enFicha() && paint(Math.round(track.scrollLeft / step())), 60); }, { passive: true });
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
-  lineBtns.forEach(b => b.addEventListener('click', () => go(lineStart[b.dataset.line])));
   addEventListener('keydown', e => {
-    if (viewName !== 'proyectos' || sOpen || $('.lb.open') || /input|textarea/i.test(document.activeElement.tagName)) return;
+    if (!enFicha() || $('.lb.open') || /input|textarea/i.test(document.activeElement.tagName)) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
@@ -245,7 +134,7 @@
       ph.insertAdjacentHTML('beforeend', '<span class="stage-ct"></span>');
     }
     ph.insertAdjacentHTML('beforeend', '<span class="stage-zoom" aria-hidden="true">Ampliar ⤢</span>');
-    const live = () => viewName === 'proyectos' && sp.classList.contains('is-current');
+    const live = () => enFicha() && sp.classList.contains('is-current');
     function paintBg() { const m = figs[k].querySelector('img, video'); const bsrc = m && (m.tagName === 'IMG' ? m.getAttribute('src') : m.getAttribute('poster')); bg.style.backgroundImage = bsrc ? `url("${bsrc}")` : 'none'; }
     function sync() { paintBg(); vids.forEach((v, i) => { if (!v) return; if (i === k && live() && !reduce) v.play().catch(() => {}); else v.pause(); }); if (figs[k].querySelector('.cf') && live()) playCf(); }
     function show(i) {
@@ -270,7 +159,7 @@
   function restart() {
     clearInterval(stageTimer); if (reduce) return;
     stageTimer = setInterval(() => {
-      if (viewName !== 'proyectos' || hoverStage || document.hidden || $('.lb.open') || $('.sala.open')) return;
+      if (!enFicha() || hoverStage || document.hidden || $('.lb.open')) return;
       const st = stages.find(x => x.sp.classList.contains('is-current'));
       if (st && st.n > 1) st.next();
     }, 5200);
@@ -307,16 +196,89 @@
   const dash = dashSrc, cf = $('#cineforo');
   function playCf() { cf.classList.remove('play'); void cf.offsetWidth; cf.classList.add('play'); $$('.cf-big b', cf).forEach(b => countUp(b, 1600)); }
   function onSpread(sp) {
-    if (viewName !== 'proyectos') { stopDash(dash); return; }
+    if (!enFicha()) { stopDash(dash); return; }
     if (sp.contains(dash)) playDash(dash, true); else stopDash(dash);
   }
   document.addEventListener('spread', e => onSpread(e.detail));
+
+  /* ---------------- cartelera de proyectos ----------------
+     Señalar un proyecto (cursor, teclado, rueda o dedo) cambia el fondo; abrirlo lleva a su ficha. Sola avanza cada 6.5 s:
+     la barra bajo el nombre es una animación CSS y su final pide el siguiente. */
+  const cartelera = (() => {
+    const box = $('#pj'), fondo = $('#pjFondo'), lista = $('#pjLista'), txt = $('#pjTxt'), ver = $('#pjVer'), pausa = $('#pjPausa');
+    const items = $$('li', lista), filtros = $$('.lines button', box), raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let on = -1, espera = 0;
+    const visibles = () => items.filter(li => !li.hidden);
+    const abierta = () => viewName === 'proyectos' && !enFicha();
+    function capa(li) {
+      const d = li.dataset, fotos = d.i.split(' '), c = document.createElement('div');
+      c.className = 'pj-capa' + ('piezas' in d ? ' es-piezas' : '') + ('franjas' in d ? ' con-franjas' : '');
+      if (d.v && !reduce) {
+        const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, poster: fotos[0], src: d.v });
+        c.append(v); v.play().catch(() => {});
+      } else c.innerHTML = fotos.map((f, k) => `<img src="${f}" alt="" style="--k:${k}">`).join('');
+      if (fotos.length > 1) c.classList.add('varias');
+      return c;
+    }
+    function elegir(i) {
+      if (i === on) return;
+      const li = items[i], sube = i < on; on = i;
+      items.forEach((x, k) => x.classList.toggle('on', k === i));
+      const c = capa(li); c.classList.toggle('sube', sube); fondo.append(c);
+      while (fondo.children.length > 2) fondo.firstChild.remove();
+      const vieja = c.previousElementSibling;
+      if (vieja) setTimeout(() => vieja.remove(), 1000);
+      txt.innerHTML = '<b></b><span></span>'; txt.firstChild.textContent = li.dataset.rol; txt.lastChild.textContent = li.dataset.txt;
+      ver.href = $('a', li).getAttribute('href');
+    }
+    function mover(d) { const v = visibles(), k = v.indexOf(items[on]); elegir(items.indexOf(v[(k + d + v.length) % v.length])); }
+    function sync() {
+      if (abierta() && on < 0) elegir(0);
+      $$('video', fondo).forEach(v => abierta() ? v.play().catch(() => {}) : v.pause());
+    }
+    items.forEach((li, i) => {
+      const a = $('a', li);
+      if (raton) li.addEventListener('mouseenter', () => { clearTimeout(espera); espera = setTimeout(() => elegir(i), 70); });
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) elegir(i); });
+      /* con el dedo no hay «señalar»: el primer toque muestra y el segundo abre */
+      a.addEventListener('click', e => { if (!raton && i !== on && e.detail) { e.preventDefault(); e.stopPropagation(); elegir(i); } });
+    });
+    lista.addEventListener('mouseleave', () => clearTimeout(espera));
+    lista.addEventListener('animationend', e => { if (e.animationName === 'pjBarra') mover(1); });
+    filtros.forEach(b => b.addEventListener('click', () => {
+      filtros.forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(li => { li.hidden = !!b.dataset.line && li.dataset.line !== b.dataset.line; });
+      lista.classList.remove('entra'); void lista.offsetWidth; lista.classList.add('entra');
+      if (items[on].hidden) elegir(items.indexOf(visibles()[0]));
+    }));
+    if (reduce) pausa.hidden = true;
+    pausa.addEventListener('click', () => { const p = box.classList.toggle('en-pausa'); pausa.setAttribute('aria-pressed', p); pausa.textContent = p ? 'Reanudar' : 'Pausar'; $$('video', fondo).forEach(v => p ? v.pause() : v.play().catch(() => {})); });
+    /* la rueda recorre la lista solo cuando la página no tiene nada que desplazar */
+    let rueda = 0;
+    box.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) < 8 || document.documentElement.scrollHeight > innerHeight + 2 || performance.now() - rueda < 420) return;
+      rueda = performance.now(); clearTimeout(espera); mover(e.deltaY > 0 ? 1 : -1);
+    }, { passive: true });
+    let x0 = null, y0 = 0;
+    box.addEventListener('touchstart', e => { x0 = e.target.closest('.lines') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1); }, { passive: true });
+    if (raton && !reduce) box.addEventListener('pointermove', e => { box.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); box.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
+    addEventListener('keydown', e => {
+      if (viewName !== 'proyectos' || $('.lb.open') || menuPanel.classList.contains('open')) return;
+      if (enFicha()) { if (e.key === 'Escape') route('#proyectos', true); return; }
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); mover(d);
+      if (lista.contains(document.activeElement)) $('a', items[on]).focus();
+    });
+    document.addEventListener('view', () => { if (viewName !== 'proyectos') sync(); });
+    return { sync, enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]); if (items[i].hidden) filtros[0].click(); elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
+  })();
 
   /* menú compacto */
   const menuBtn = $('.menu-btn'), menuPanel = $('#menuPanel');
   function setMenu(on) {
     menuPanel.classList.toggle('open', on); nav.classList.toggle('menu-on', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.textContent = on ? 'Cerrar' : 'Menú';
-    menuPanel.inert = !on; document.documentElement.style.overflow = on ? 'hidden' : (sOpen ? 'hidden' : '');
+    menuPanel.inert = !on; document.documentElement.style.overflow = on ? 'hidden' : '';
   }
   menuPanel.inert = true;
   menuBtn.addEventListener('click', () => setMenu(!menuPanel.classList.contains('open')));
@@ -725,8 +687,15 @@
     const t = base && document.getElementById(base.slice(1));
     const v = (t && t.closest('.view')) || views[0];
     if (push && location.hash !== hash) history.pushState(null, '', hash);
+    const ficha = v === album && slugs.includes(sub), antes = enFicha(), estaba = viewName === 'proyectos';
+    if (v === album) album.classList.toggle('is-ficha', ficha);
     showView(v, t);
-    if (base === '#proyectos' && sub && slugs.includes(sub)) go(slugs.indexOf(sub), true);
+    if (ficha) go(slugs.indexOf(sub), true);
+    if (v === album && estaba && antes !== ficha) {
+      document.dispatchEvent(new CustomEvent('spread', { detail: spreads[cur] }));
+      ficha ? $('#pjVolver').focus({ preventScroll: true }) : cartelera.enfocar();
+    }
+    cartelera.sync();
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -843,7 +812,7 @@
   document.addEventListener('view',function(){if(!mgr)return;mgr.then(function(m){auto.forEach(function(p){if(!inView(p[1]))m.unmount(p[1])})})});
   /* estatuilla de ChampiAwards: solo mientras su página del álbum está a la vista */
   var aw=document.getElementById('award3d');
-  function award(){if(!aw||!gl||lite)return;var sp=aw.closest('.spread'),on=inView(aw)&&sp.classList.contains('is-current');
+  function award(){if(!aw||!gl||lite)return;var sp=aw.closest('.spread'),on=inView(aw)&&!!aw.closest('.is-ficha')&&sp.classList.contains('is-current');
     if(on)manager().then(function(m){if(inView(aw)&&sp.classList.contains('is-current'))return m.mount('award',aw)}).catch(function(e){console.warn('3D no disponible:',e)});
     else if(mgr)mgr.then(function(m){m.unmount(aw)})}
   document.addEventListener('spread',award);document.addEventListener('view',award);award();

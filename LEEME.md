@@ -11,7 +11,7 @@ Todo va en la carpeta `media/` con estos nombres exactos. Mientras falte un arch
 | Archivo | Dónde aparece | Estado |
 |---|---|---|
 | portada.mp4 / .webm / .jpg | Portada | Incluido |
-| documental.mp4, comunicacion.mp4, tecnologia.mp4 | Disciplinas | Incluidos |
+| documental.mp4, tecnologia.mp4 | Fondo de la cartelera de Proyectos | Incluidos |
 | (Datos) | Disciplina: Datos | Animación hecha en código, no lleva archivo |
 | caracol-1/2/3.jpg | Álbum: El camino del caracol | Incluidos |
 | raices.jpg | Álbum: Raíces y Los maestros | Incluido |

@@ -120,7 +120,7 @@
         <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
       </div>
-      <div class="tunel-foot"><p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p><button type="button" class="pill-sm" id="tunelPause" aria-pressed="false" aria-controls="tunel">Pausar giro</button></div>
+      <div class="tunel-foot"><p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p><button type="button" class="pill-sm" id="tunelPause" aria-pressed="false" aria-controls="tunel">Pausar giro</button><a class="btn btn-acid" href="#proyectos">Ver todos los proyectos</a></div>
     </section>
 
     <section class="blk" aria-labelledby="fullName">
@@ -130,67 +130,55 @@
         <p class="bio">Conecto comunicación, producción audiovisual y datos para contar historias, entender audiencias y crear herramientas útiles.</p>
         <p class="role">Productor de Contenidos y Análisis Digital en la Provincia Marista de México Central. Cursando el Diplomado en Data Analyst y Business Intelligence (UDEM).</p>
       </div>
-    </section>
-
-    <section class="blk" aria-labelledby="exploraTitle">
-      <div class="blk-head">
-        <p class="blk-label"><b>03</b>Explora</p>
-        <h2 class="blk-title" id="exploraTitle">¿Qué quieres ver?</h2>
-      </div>
-      <div class="disciplines">
-        <article class="disc" data-src="media/documental.mp4" data-desc="Dirección, montaje y sonido de historias educativas y comunitarias.">
-          <button class="disc-head" type="button" aria-haspopup="dialog">
-            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M6 6 L30 18 L30 36 L6 24 Z"/><path class="draw" d="M30 18 L34 16 L34 34 L30 36"/><path d="M15 16 L22 23 L15 25 Z"/></svg>
-            <span class="disc-name">Documental</span><span class="disc-kind">Dirección y montaje</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-        </article>
-        <article class="disc" data-src="media/comunicacion.mp4" data-desc="Estrategia y posicionamiento de la marca Marista a nivel nacional: producción y diseño de materiales institucionales, codiseño de estrategias de comunicación y acompañamiento a una red de 20 colegios en el centro y sur de México.">
-          <button class="disc-head" type="button" aria-haspopup="dialog">
-            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 4 L36 13 L20 22 L4 13 Z"/><path class="draw" d="M4 13 L4 25 L20 34 L36 25 L36 13"/><path d="M4 17 L20 26 L36 17 M4 21 L20 30 L36 21"/></svg>
-            <span class="disc-name">Comunicación</span><span class="disc-kind">Campañas e instituciones</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-        </article>
-        <article class="disc" data-anim="datos" data-desc="ChampiLeaks: cerca de 60,000 puntos de datos de redes para segmentar audiencias, mapear la presencia digital y saber qué contenido funciona.">
-          <button class="disc-head" type="button" aria-haspopup="dialog">
-            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 24 L36 31 L20 38 L4 31 Z"/><path class="draw" d="M10 31 L10 22 M20 35 L20 8 M30 31 L30 16"/><path d="M10 22 L20 8 L30 16"/></svg>
-            <span class="disc-name">Datos</span><span class="disc-kind">Inteligencia de audiencias</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-        </article>
-        <article class="disc" data-src="media/tecnologia.mp4" data-desc="Desarrollo de herramientas de automatización e integración entre softwares de posproducción y modelado 3D, para llevar una idea del concepto a la pantalla.">
-          <button class="disc-head" type="button" aria-haspopup="dialog">
-            <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><path class="draw" d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z"/><path class="draw" d="M4 11 L20 20 L36 11 M20 20 L20 38"/><path d="M20 7 L28 11.5 L20 16 L12 11.5 Z"/></svg>
-            <span class="disc-name">Tecnología</span><span class="disc-kind">Automatización y 3D</span><span class="disc-go" aria-hidden="true"><i>▶</i><span>Ver</span></span></button>
-        </article>
-      </div>
       <div class="actions blk-actions">
-        <a class="btn btn-acid" href="#proyectos">Ver proyectos</a>
-        <a class="btn btn-line" href="media/cv-david-moran-perez.pdf" download>Descargar CV</a>
+        <a class="btn btn-acid" href="#perfil">Conocer más</a>
         <a class="btn btn-line" href="#contacto">Contacto</a>
       </div>
-    </section>
-
-    <section class="blk blk-end" aria-label="Proyectos">
-      <p class="blk-label"><b>04</b>Proyectos</p>
-      <a class="next-view" href="#proyectos"><div><span>Nueve proyectos en tres líneas de trabajo</span><b>Álbum de proyectos</b></div><i aria-hidden="true">→</i></a>
     </section>
   </div>
 </div>
 
 <!-- ÁLBUM -->
 <section class="sheet album view" data-view="proyectos" id="proyectos" aria-labelledby="albumTitle">
-  <div class="album-head">
-    <h2 id="albumTitle">Álbum de proyectos</h2>
-    <div class="lines" role="group" aria-label="Líneas de trabajo">
-      <button type="button" data-line="A" aria-pressed="true"><b>A</b>Audiovisual</button>
-      <button type="button" data-line="B" aria-pressed="false"><b>B</b>Comunicación e impacto social</button>
-      <button type="button" data-line="C" aria-pressed="false"><b>C</b>Datos y tecnología</button>
+  <!-- cartelera: la lista manda y el fondo la sigue -->
+  <div class="pj" id="pj">
+    <div class="pj-fondo" id="pjFondo" aria-hidden="true"></div>
+    <div class="pj-top">
+      <h2 id="albumTitle">Proyectos</h2>
+      <div class="lines" role="group" aria-label="Filtrar por línea de trabajo">
+        <button type="button" data-line="" aria-pressed="true">Todos</button>
+        <button type="button" data-line="A" aria-pressed="false">Audiovisual</button>
+        <button type="button" data-line="B" aria-pressed="false">Comunicación</button>
+        <button type="button" data-line="C" aria-pressed="false">Datos y tecnología</button>
+      </div>
+    </div>
+    <ul class="pj-lista" id="pjLista">
+      <li data-line="A" data-rol="Dirección, guion y montaje" data-txt="El Buen Vivir contado desde la red marista. Lo vieron más de 900 estudiantes." data-v="media/documental.mp4" data-i="media/documental-poster.jpg"><a href="#proyectos/el-camino-del-caracol"><span class="pj-nom">El camino del caracol</span><small>Documental · 2026</small></a></li>
+      <li data-line="A" data-rol="Dirección, guion y fotografía" data-txt="La tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario." data-v="media/raices-avance.mp4" data-i="media/raices-avance-poster.jpg" data-franjas><a href="#proyectos/raices"><span class="pj-nom">Raíces</span><small>Documental · 10 min</small></a></li>
+      <li data-line="A" data-rol="Ópera prima · Dirección y edición" data-txt="El amor y la muerte en un asilo de ancianos, contados por quienes lo habitan." data-v="media/maestros-avance.mp4" data-i="media/maestros-avance-poster.jpg"><a href="#proyectos/los-maestros"><span class="pj-nom">Los maestros</span><small>Documental · 2019</small></a></li>
+      <li data-line="B" data-rol="Productor de Contenidos y Análisis Digital" data-txt="Video, campañas nacionales y análisis de audiencias para una red educativa." data-v="media/maristas-1.mp4" data-i="media/maristas-1-poster.jpg"><a href="#proyectos/provincia-marista-de-mexico-central"><span class="pj-nom">Provincia Marista</span><small>Comunicación · 2023 a hoy</small></a></li>
+      <li data-line="B" data-rol="Equipo organizador · Capacitación" data-txt="El encuentro de comunicación de la red marista." data-i="media/conecta-3.jpg media/conecta-2.jpg media/conecta-7.jpg"><a href="#proyectos/conecta"><span class="pj-nom">Conecta +</span><small>Encuentro nacional · 2026</small></a></li>
+      <li data-line="B" data-rol="Coordinador de Comunicación" data-txt="Identidad y campañas para una red de casas de acogida para personas migrantes." data-i="media/voluntariadomx-3.jpg media/voluntariadomx-2.jpg media/voluntariadomx-4.jpg" data-piezas><a href="#proyectos/voluntariadomx"><span class="pj-nom">VoluntariadoMx</span><small>Impacto social · 2021 a 2024</small></a></li>
+      <li data-line="B" data-rol="Asesor de Comunicación, La Guajira, Colombia" data-txt="Estrategia de comunicación y monitoreo de medios en un contexto fronterizo." data-i="media/guajira-1.jpg"><a href="#proyectos/corazon-sin-fronteras"><span class="pj-nom">Corazón Sin Fronteras</span><small>Impacto social · 2024 a 2025</small></a></li>
+      <li data-line="C" data-rol="Proyecto propio" data-txt="89 cuentas de redes de 32 colegios convertidas en decisiones de comunicación." data-i="media/champileaks-dashboard.jpg" data-piezas><a href="#proyectos/champileaks"><span class="pj-nom">ChampiLeaks</span><small>Inteligencia digital</small></a></li>
+      <li data-line="C" data-rol="Diseño y programación" data-txt="Un estudio de color para cine y foto que trabaja en vivo con DaVinci Resolve y Premiere Pro." data-i="media/intenza-1.jpg" data-piezas><a href="#intenza"><span class="pj-nom">INTENZA Color</span><small>Software propio · v4.0.0</small></a></li>
+      <li data-line="C" data-rol="Concepto, selección y organización" data-txt="Los premios de comunicación de la red y la animación 3D de su estatuilla." data-v="media/tecnologia.mp4" data-i="media/tecnologia-poster.jpg"><a href="#proyectos/champiawards"><span class="pj-nom">ChampiAwards</span><small>Reconocimientos · 3D</small></a></li>
+    </ul>
+    <div class="pj-pie">
+      <p class="pj-txt" id="pjTxt"></p>
+      <div class="pj-ctrl"><a class="btn btn-acid" id="pjVer" href="#proyectos/el-camino-del-caracol">Ver proyecto</a><button type="button" class="pill-sm" id="pjPausa" aria-pressed="false">Pausar</button></div>
     </div>
   </div>
 
+  <div class="ficha">
+  <a class="pj-volver" id="pjVolver" href="#proyectos">← Todos los proyectos</a>
   <div class="car-ui">
     <p class="pos" aria-live="polite"><b id="pageTitle">El camino del caracol</b><span id="pageCount">1 de 12</span></p>
     <div class="car-right">
-      <div class="car-dots" id="carDots" role="group" aria-label="Páginas del álbum"></div>
+      <div class="car-dots" id="carDots" role="group" aria-label="Proyectos"></div>
       <div class="car-arrows">
-        <button class="round" type="button" id="prevPage" aria-label="Página anterior">←</button>
-        <button class="round" type="button" id="nextPage" aria-label="Página siguiente">→</button>
+        <button class="round" type="button" id="prevPage" aria-label="Proyecto anterior">←</button>
+        <button class="round" type="button" id="nextPage" aria-label="Proyecto siguiente">→</button>
       </div>
     </div>
   </div>
@@ -403,6 +391,7 @@
     </article>
   </div>
   <a class="next-view" href="#intenza"><div><span>Siguiente</span><b>INTENZA Color</b></div><i aria-hidden="true">→</i></a>
+  </div>
 </section>
 
 <!-- INTENZA -->

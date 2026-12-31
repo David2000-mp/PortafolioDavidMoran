@@ -91,7 +91,7 @@ export function init(box) {
     if (!drag) {
       if (target !== null) { const d = wrap(target - phi); phi += d * Math.min(1, dt * .009); if (Math.abs(d) < .0005) target = null; }
       else if (Math.abs(vel) > .00002) { phi += vel * dt; vel *= Math.pow(.94, dt / 16); }
-      else if (!still && box.dataset.paused !== '1') phi += dt * .00005;
+      else if (!still && box.dataset.paused !== '1') phi += dt * .00009;
     }
     ring.rotation.y = phi;
     camera.position.x += (aim.x * .9 - camera.position.x) * .05;
@@ -101,7 +101,7 @@ export function init(box) {
     cards.forEach((c, i) => {
       const a = Math.abs(wrap(i * STEP - phi));
       if (a < best) { best = a; fi = i; }
-      const k = i === hover ? 1.06 : 1; c.k += (k - c.k) * .15; c.holder.scale.setScalar(c.k);
+      const k = (i === hover ? 1.06 : 1) + Math.max(0, 1 - a / STEP) * .1; c.k += (k - c.k) * .15; c.holder.scale.setScalar(c.k);
     });
     if (fi !== front || hover >= 0) {
       front = fi;
@@ -141,6 +141,11 @@ export function init(box) {
   cv.addEventListener('wheel', onWheel, { passive: false });
   box.addEventListener('keydown', onKey);
 
+  /* bajar o subir por la página empuja el túnel; al soltar, frena con la misma inercia del arrastre */
+  let sy = scrollY;
+  const onScroll = () => { const d = scrollY - sy; sy = scrollY; if (L.on && !drag && !still && box.dataset.paused !== '1') vel = Math.max(-.0016, Math.min(.0016, vel + d * .000012)); };
+  addEventListener('scroll', onScroll, { passive: true });
+
   let disposed = false;
   resize();
   return {
@@ -149,7 +154,7 @@ export function init(box) {
     destroy() {
       disposed = true; L.stop(); clearTimeout(failSafe);
       vids.forEach(x => { x.pause(); x.removeAttribute('src'); x.load(); });
-      box.removeEventListener('keydown', onKey);
+      box.removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll);
       box.classList.remove('is-3d'); cap.remove();
       disposeScene(scene); geo.dispose(); killRenderer(renderer);
     }
