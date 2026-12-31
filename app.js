@@ -179,7 +179,7 @@
       const li = items[i], sube = i < on; on = i;
       items.forEach((x, k) => x.classList.toggle('on', k === i));
       box.dataset.line = li.dataset.line;
-      $$('.pj-area', lista).forEach(a => a.classList.toggle('on', a.contains(li)));
+      $$('.pj-area', lista).forEach(a => { const s = a.contains(li); a.classList.toggle('on', s); $('h3 button', a).setAttribute('aria-pressed', s); });
       const c = capa(li); c.classList.toggle('sube', sube); fondo.append(c);
       while (fondo.children.length > 2) fondo.firstChild.remove();
       const vieja = c.previousElementSibling;
@@ -188,6 +188,13 @@
       ver.href = $('a', li).getAttribute('href');
     }
     function mover(d) { elegir((on + d + items.length) % items.length); }
+    /* en celular solo se ve un área: el avance automático no debe cambiarla mientras se lee */
+    function avanzar() {
+      if (!matchMedia('(max-width:760px)').matches) return mover(1);
+      const g = items.filter(x => x.dataset.line === items[on].dataset.line);
+      elegir(items.indexOf(g[(g.indexOf(items[on]) + 1) % g.length]));
+    }
+    $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); }));
     function sync() {
       if (abierta() && on < 0) elegir(0);
       $$('video', fondo).forEach(v => abierta() ? v.play().catch(() => {}) : v.pause());
@@ -200,7 +207,7 @@
       a.addEventListener('click', e => { if (!raton && i !== on && e.detail) { e.preventDefault(); e.stopPropagation(); elegir(i); } });
     });
     lista.addEventListener('mouseleave', () => clearTimeout(espera));
-    lista.addEventListener('animationend', e => { if (e.animationName === 'pjBarra') mover(1); });
+    lista.addEventListener('animationend', e => { if (e.animationName === 'pjBarra') avanzar(); });
     if (reduce) pausa.hidden = true;
     pausa.addEventListener('click', () => { const p = box.classList.toggle('en-pausa'); pausa.setAttribute('aria-pressed', p); pausa.textContent = p ? 'Reanudar' : 'Pausar'; $$('video', fondo).forEach(v => p ? v.pause() : v.play().catch(() => {})); });
     /* la rueda recorre la lista solo cuando la página no tiene nada que desplazar */
@@ -223,6 +230,15 @@
     document.addEventListener('view', () => { if (viewName !== 'proyectos') sync(); });
     return { sync, fondo: slug => capa(items.find(li => $('a', li).hash === '#proyectos/' + slug)), enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]); elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
   })();
+
+  /* fichas en celular: lo secundario se abre con un botón */
+  $$('.pg-text').forEach(t => {
+    if (!$('.mas,.case,.quote,.note', t)) return;
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pg-mas', textContent: 'Más detalles' });
+    b.setAttribute('aria-expanded', false);
+    b.addEventListener('click', () => { const s = t.classList.toggle('abierto'); b.setAttribute('aria-expanded', s); b.textContent = s ? 'Menos detalles' : 'Más detalles'; });
+    t.append(b);
+  });
 
   /* menú compacto */
   const menuBtn = $('.menu-btn'), menuPanel = $('#menuPanel');

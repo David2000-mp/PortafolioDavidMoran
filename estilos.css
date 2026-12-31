@@ -1251,3 +1251,31 @@ html.museo-on{overflow:hidden}
   .editor .yr,.editor .clip text{font-size:13px}
   .editor .lname{font-size:13px;letter-spacing:0}
 }
+
+/* ---------- Proyectos: el área es un botón; en celular se ve una a la vez ---------- */
+.pj-area h3 button{padding:0;border:0;background:none;letter-spacing:inherit;text-align:left}
+.pg-mas{display:none}
+@media (max-width:760px){
+  .pj-top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pj{grid-template-rows:1fr auto auto;gap:12px}
+  .pj-lista{align-self:stretch;display:grid;grid-template-columns:repeat(3,auto);grid-template-rows:auto 1fr;justify-content:start;gap:0 8px}
+  .pj-area{display:contents}
+  .pj-area h3{grid-row:1;padding:0;opacity:1;color:#ECE9E0}
+  .pj-area h3::before{display:none}
+  .pj-area h3 button{min-height:44px;padding:0 13px;border:1px solid rgba(236,233,224,.4);border-radius:999px;background:rgba(12,12,13,.55);font-size:14px}
+  .pj-area.on h3 button{background:var(--c);border-color:var(--c);color:#1E1E1C}
+  .pj-area ul{grid-row:2;grid-column:1/-1;align-self:end}
+  .pj-area:not(.on) ul,.pj-txt span,.pj-area h3 .solo-ancho{display:none}
+  .pj-lista a{min-height:48px}
+  .pj-nom{font-size:clamp(27px,8.4vw,40px)}
+  .pj-txt{min-height:0}
+  .pj-txt b{font-size:15px}
+  .pj-fondo::after{background:linear-gradient(0deg,rgba(12,12,13,.95),rgba(12,12,13,.72) 34%,rgba(12,12,13,.08) 66%,rgba(12,12,13,.5))}
+  .pj-capa.es-piezas > img{filter:none}
+
+  .pg-meta span:not(:last-child){display:none}
+  .pg-text:not(.abierto) :is(.mas,.case,.quote,.note){display:none}
+  .pg-text{padding-bottom:36px}
+  .pg-text > p:first-child{font-size:20px}
+  .pg-mas{display:block;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;font-family:var(--f-display);font-size:15px;font-weight:600}
+}
