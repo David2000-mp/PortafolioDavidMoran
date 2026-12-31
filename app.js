@@ -223,7 +223,7 @@
       const g = items.filter(x => x.dataset.line === items[on].dataset.line);
       elegir(items.indexOf(g[(g.indexOf(items[on]) + 1) % g.length]));
     }
-    $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (enTodos()) verTodos(false); if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); }));
+    $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); if (enTodos()) verTodos(false); }));
     function sync() {
       if (viewName === 'proyectos' && enTodos()) armar();
       if (abierta() && on < 0) elegir(0);
