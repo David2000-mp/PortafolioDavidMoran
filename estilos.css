@@ -226,8 +226,7 @@ p{margin:0;text-wrap:pretty}
 .blk-actions{padding-top:8px}
 .btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff}
-.full-name{font-family:var(--f-display);font-weight:700;font-size:clamp(56px,11vw,184px);line-height:.86;letter-spacing:-.042em;font-variation-settings:"wdth" var(--wdth,80);margin:0}
-.full-name span{display:block}
+.frase{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,64px);line-height:.98;letter-spacing:-.038em;font-variation-settings:"wdth" 88;text-wrap:balance;margin:0}
 .intro-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:start;margin:0}
 @media (max-width:900px){.intro-lead{grid-template-columns:1fr}}
 .intro-lead .role{font-family:var(--f-display);font-size:var(--t-s);font-weight:500;line-height:1.4;color:var(--ink-2);max-width:32ch}
@@ -895,13 +894,10 @@ p{margin:0;text-wrap:pretty}
   @supports (animation-timeline:scroll()){
     .hero-scroll{animation:away linear both;animation-timeline:scroll(root);animation-range:0 100svh}
     @keyframes away{to{transform:scale(.9);border-radius:20px;filter:brightness(.55)}}
-    .full-name{animation:widen linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-    @keyframes widen{from{--wdth:75}to{--wdth:100}}
   }
   .reveal{transition:transform .9s var(--ease)}
   .reveal:not(.seen){transform:translateY(28px)}
 }
-@property --wdth{syntax:"<number>";inherits:true;initial-value:80}
 
 /* ---------- adaptación ---------- */
 @media (max-width:1100px){
@@ -1222,7 +1218,7 @@ html.museo-on{overflow:hidden}
   /* quién soy, con retrato */
   .quien{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,27vw,460px);column-gap:clamp(40px,5vw,96px);align-content:center}
   .quien > *{grid-column:1}
-  .quien .full-name{font-size:clamp(56px,min(9.2vw,19svh),170px)}
+  .quien .frase{font-size:clamp(44px,min(5.6vw,11svh),104px)}
   .quien-foto{display:block;grid-column:2;grid-row:1/span 4;align-self:center;width:100%;aspect-ratio:4/5;max-height:72svh;object-fit:cover;object-position:50% 30%;border-radius:6px}
 
   /* cine: la pantalla y "Ver función" caben sin bajar */
