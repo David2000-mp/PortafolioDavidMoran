@@ -65,7 +65,7 @@ export function init(box) {
   cap.className = 'tunel-cap'; cap.setAttribute('aria-hidden', 'true'); // cambia a cada momento: no se anuncia
   box.appendChild(cap);
 
-  let phi = 0, vel = 0, target = null, drag = null, moved = 0, hover = -1, front = -1, frac = .28;
+  let phi = 0, vel = 0, target = null, drag = null, moved = 0, hover = -1, front = -1, frac = .28, alto = false;
   const ptr = new THREE.Vector2(), aim = new THREE.Vector2(), ray = new THREE.Raycaster();
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -73,7 +73,8 @@ export function init(box) {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    frac = w / h < 1.2 ? .3 : .34; // en vertical la tarjeta del centro necesita más presencia
+    alto = w / h < 1.2;
+    frac = alto ? .62 : .34; // en vertical manda una sola tarjeta y las vecinas asoman a los lados
     const dist = R + CAM_Z;
     camera.fov = 2 * Math.atan((H / frac) / 2 / dist) * 180 / Math.PI;
     camera.updateProjectionMatrix();
@@ -117,7 +118,7 @@ export function init(box) {
     const b = cv.getBoundingClientRect();
     aim.set((e.clientX - b.left) / b.width - .5, .5 - (e.clientY - b.top) / b.height);
     if (drag) {
-      const dx = e.clientX - drag.x, now = performance.now(), k = 1.6 / b.width;
+      const dx = e.clientX - drag.x, now = performance.now(), k = (alto ? .6 : 1.6) / b.width;
       moved += Math.abs(dx); phi -= dx * k; vel = -dx * k / Math.max(8, now - drag.t); drag = { x: e.clientX, t: now };
     } else if (e.pointerType === 'mouse') {
       hover = pick(e); cv.style.cursor = hover >= 0 ? 'pointer' : 'grab';

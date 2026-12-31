@@ -111,8 +111,8 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  /* decodificar muchos videos a la vez cuesta: solo corren los cuatro que más se ven (dos en el celular) */
-  const aLaVista = new Map(), MAX_VIDEOS = matchMedia('(max-width: 760px)').matches ? 2 : 4;
+  /* decodificar muchos videos a la vez cuesta: solo corren los cuatro que más se ven (tres en el celular) */
+  const aLaVista = new Map(), MAX_VIDEOS = matchMedia('(max-width: 760px)').matches ? 3 : 4;
   const verVideo = new IntersectionObserver(es => {
     es.forEach(({ target: t, intersectionRatio: r }) => { if (r >= .25) aLaVista.set(t, r); else { aLaVista.delete(t); t.pause(); } });
     if (reduce) return;
@@ -340,6 +340,10 @@
         mon.classList.remove('swap'); void mon.offsetWidth; mon.classList.add('swap');
       }
     }
+    /* en el celular la línea de tiempo se lee como lista por año, de lo más reciente a lo más antiguo */
+    const angosto = matchMedia('(max-width: 760px)'), porAno = {};
+    items.slice().sort((a, b) => b.a - a.a).forEach(i => (porAno[Math.floor(i.a)] ??= []).push(i));
+    $('#ruta').innerHTML = Object.keys(porAno).sort((a, b) => b - a).map(y => `<li><h3>${y}</h3>${porAno[y].map(i => `<article style="--c:${KIND[i.k][1]}"><span class="mon-k"><i></i>${KIND[i.k][0]}${i.open ? ' · En curso' : ''}</span><h4>${i.t}</h4><p>${i.o}. ${i.d}</p>${i.k === 'doc' ? '' : `<small>${i.w}</small>`}</article>`).join('')}</li>`).join('');
     function stop() { cancelAnimationFrame(raf); raf = 0; playBtn.textContent = '▶ Reproducir'; }
     function play() {
       stop(); if (reduce) { setT(NOW); return; }
@@ -349,7 +353,7 @@
       raf = requestAnimationFrame(tick);
     }
     playBtn.addEventListener('click', () => raf ? stop() : play());
-    document.addEventListener('view', e => { if (e.detail === 'trayectoria') { draw(); play(); } else stop(); });
+    document.addEventListener('view', e => { if (e.detail === 'trayectoria' && !angosto.matches) { draw(); play(); } else stop(); });
     let rz; addEventListener('resize', () => { if (viewName !== 'trayectoria') return; clearTimeout(rz); rz = setTimeout(draw, 150); });
   })();
 
@@ -610,7 +614,7 @@
   })();
 
   /* vistas: el menú abre cada sección como una ventana */
-  const views = $$('.view'), navLinks = $$('.nav ul a, .menu-panel a');
+  const views = $$('.view'), navLinks = $$('.nav ul a, .menu-panel a, .barra a');
   function showView(v, target) {
     const changed = v.dataset.view !== viewName || !v.classList.contains('is-on');
     if (changed) {
@@ -652,8 +656,8 @@
   });
   addEventListener('popstate', () => route(location.hash));
   route(location.hash);
-  /* el navegador salta solo al ancla al terminar de cargar y deja el título bajo el menú: si el enlace es una vista, se vuelve arriba */
-  addEventListener('load', () => { const t = location.hash && document.getElementById(location.hash.split('/')[0].slice(1)); if (t && t.classList.contains('view')) scrollTo({ top: 0, behavior: 'instant' }); }, { once: true });
+  /* el navegador salta solo al ancla al terminar de cargar, o al cambiar la dirección a mano, y deja el título bajo el menú: si el enlace es una vista, se vuelve arriba */
+  ['load', 'hashchange'].forEach(ev => addEventListener(ev, () => { const t = location.hash && document.getElementById(location.hash.split('/')[0].slice(1)); if (t && t.classList.contains('view')) scrollTo({ top: 0, behavior: 'instant' }); }));
 
   /* cifras que cuentan y entradas suaves */
   const io = new IntersectionObserver(es => es.forEach(e => {

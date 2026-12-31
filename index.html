@@ -44,6 +44,12 @@
   </ul>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuPanel">Menú</button>
 </nav>
+<nav class="barra" aria-label="Accesos rápidos">
+  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg>Inicio</a>
+  <a href="#proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Proyectos</a>
+  <a href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>Perfil</a>
+  <a href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg>Contacto</a>
+</nav>
 <div class="menu-panel" id="menuPanel">
   <ol>
     <li><a href="#inicio" style="--i:0"><span>01</span>Inicio</a></li>
@@ -498,6 +504,7 @@
           <h2 id="galTitle" class="split">Galería</h2>
           <p class="hall-lede">Retrato, territorio y escena. Dieciocho obras sobre personas que casi nunca salen en la foto.</p>
           <p class="hall-hint"><span class="mouse" aria-hidden="true"></span>Desplázate para recorrer la sala</p>
+          <p class="hall-toca">Toca una foto para verla completa y leer su ficha.</p>
           <button type="button" class="btn-3d" id="museoBtn" hidden><span aria-hidden="true">◳</span> Explorar en 3D</button>
         </div>
       <figure class="obra" style="--h:76;--y:0;--ar:1.4010" data-i="0">
@@ -654,7 +661,7 @@
 <section class="sheet xview tray view" data-view="trayectoria" id="trayectoria" aria-labelledby="trayTitle">
   <div class="x-head">
     <h2 id="trayTitle" class="split">Trayectoria</h2>
-    <p>Mi recorrido como una línea de tiempo de edición. Dale play o arrastra el cabezal.</p>
+    <p>Mi recorrido como una línea de tiempo de edición. <span class="solo-ancho">Dale play o arrastra el cabezal.</span></p>
   </div>
   <div class="monitor">
     <div class="tc" aria-hidden="true"><small>Timecode</small><span id="tc">2018:01</span></div>
@@ -665,6 +672,7 @@
     <span>Arrastra el cabezal rojo o toca un clip</span>
   </div>
   <div class="editor" id="editor"></div>
+  <ol class="ruta" id="ruta"></ol>
   <a class="next-view" href="#reconocimientos"><div><span>Siguiente</span><b>Reconocimientos</b></div><i aria-hidden="true">→</i></a>
 </section>
 

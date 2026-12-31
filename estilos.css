@@ -1147,3 +1147,67 @@ html.museo-on{overflow:hidden}
   .pj-lista li.on a::after{animation:none}
   .pj-capa.varias:not(.es-piezas) > img + img{display:none}
 }
+
+/* ---------- celular: barra inferior, galería en dos columnas, ruta por año, mosaico y letra ---------- */
+.barra,.ruta,.hall-toca{display:none}
+@media (max-width:760px){
+  :root{--barra:60px}
+  body{padding-bottom:var(--barra)}
+  .barra{position:fixed;inset:auto 0 0;z-index:28;height:var(--barra);display:grid;grid-template-columns:repeat(4,1fr);background:#121211;color:rgba(236,233,224,.72);border-top:1px solid rgba(236,233,224,.14)}
+  .barra a{display:grid;justify-items:center;align-content:center;gap:3px;text-decoration:none;font-family:var(--f-display);font-size:13px;font-weight:600;line-height:1;-webkit-tap-highlight-color:transparent}
+  .barra a:focus-visible{outline:2px solid var(--acid);outline-offset:-4px}
+  .barra a[aria-current="true"]{color:var(--acid)}
+  .barra svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+  .toast{bottom:calc(var(--barra) + 16px)}
+  .hero,.pj{min-height:calc(100svh - var(--barra))}
+  .hero{height:calc(100svh - var(--barra))}
+  .pill,.pill-sm{min-height:44px}
+  /* la cartelera cabe completa sobre la barra; en teléfonos bajos el botón se queda a la vista */
+  .pj{overflow:clip;gap:8px;padding-top:76px;padding-bottom:14px}
+  .pj-lista a{min-height:36px}
+  .pj-txt{min-height:4.2em}
+  .pj-pie{display:contents}
+  .pj-ctrl{position:sticky;bottom:calc(var(--barra) + 12px);z-index:2}
+  .tunel{height:min(50svh,460px)}
+  .blk-full{min-height:calc(100svh - var(--barra));padding-bottom:28px}
+  /* sala oscura: la foto arriba y su ficha debajo, sin encimarse */
+  .dark{align-items:start}
+  .dark figure{margin-top:76px}
+  .dark img{max-height:calc(100svh - 310px)}
+
+  .tools.xview{padding-top:88px}
+
+  /* galería: la obra premiada a todo lo ancho y el resto en dos columnas */
+  .hall-track{display:block;columns:2;column-gap:10px;padding:96px var(--gutter) 48px}
+  .hall-intro,.hall-end,.obra[data-i="0"]{column-span:all}
+  .hall-intro{margin-bottom:28px}
+  .hall-toca{display:block;margin-top:14px;font-family:var(--f-display);font-size:14px;color:var(--ink-2)}
+  .obra{break-inside:avoid;margin-bottom:10px}
+  .obra-img{box-shadow:none}
+  .obra:not([data-i="0"]) .cedula{display:none}
+  .obra[data-i="0"]{margin-bottom:24px}
+  .cedula{font-size:14px}
+  .cedula em,.cedula .no{font-size:13px}
+  .hall-end{padding-top:40px}
+
+  /* trayectoria */
+  .tray .monitor,.tray .ed-ctrl,.tray .editor,.solo-ancho{display:none}
+  .ruta{display:block;list-style:none;margin:0;padding:0}
+  .ruta li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:14px;padding:20px 0;border-top:1px solid rgba(236,233,224,.16)}
+  .ruta h3{grid-row:1/span 9;align-self:start;font-size:24px;line-height:1;color:var(--acid);font-variant-numeric:tabular-nums}
+  .ruta article{grid-column:2;display:grid;gap:5px}
+  .ruta article + article{margin-top:22px}
+  .ruta h4{font-size:20px;line-height:1.15;color:#fff}
+  .ruta p{font-size:16px;line-height:1.4;color:rgba(236,233,224,.76)}
+  .ruta small{font-family:var(--f-display);font-size:14px;font-weight:600;color:#ECE9E0}
+
+  /* fichas: una imagen grande y dos chicas; al tocarlas se ven completas */
+  .pg-photos{gap:8px}
+  .pg-photos .print:not(.diagram,.award-print){flex:1 1 calc(50% - 4px);aspect-ratio:4/3}
+  .pg-photos .print:not(.diagram,.award-print):nth-child(3n+1),.pg-photos .print:not(.diagram,.award-print):last-child:nth-child(3n+2){flex-basis:100%;aspect-ratio:var(--r,1.6)}
+  .pg-photos .print.tall:nth-child(3n+2),.pg-photos .print.tall:nth-child(3n+2) + .print{aspect-ratio:2/3}
+
+  /* ningún texto de lectura por debajo de 13 px */
+  .ix-tag,.ix-cap,.t-body small,.t-stub i,.idiomas,.cedula-h,.reverso b,.giro,.pg-out small{font-size:13px}
+  .cedula-h b{font-size:14px}
+}
