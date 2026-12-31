@@ -1041,7 +1041,7 @@ html.museo-on{overflow:hidden}
 .pj-lista li.on .pj-nom{font-variation-settings:"wdth" 100}
 .pj-lista li.on small{opacity:.9;transform:none}
 .pj-lista li.on a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--c);transform-origin:left;animation:pjBarra 6.5s linear both}
-.pj-lista:hover a::after,.pj-lista:has(:focus-visible) a::after,.pj.en-pausa .pj-lista a::after,.pj.en-pausa .pj-capa > *{animation-play-state:paused !important}
+.pj-lista:hover a::after,.pj-lista:has(:focus-visible) a::after,.pj.en-pausa .pj-lista a::after,.pj.en-pausa .pj-capa.varias:not(.es-piezas) > img + img{animation-play-state:paused !important}
 @keyframes pjBarra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .album.is-on .pj-lista li{animation:pjFila .7s var(--ease) both}
 @keyframes pjFila{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -1272,6 +1272,7 @@ html.museo-on{overflow:hidden}
   .pj-txt b{font-size:15px}
   .pj-fondo::after{background:linear-gradient(0deg,rgba(12,12,13,.95),rgba(12,12,13,.72) 34%,rgba(12,12,13,.08) 66%,rgba(12,12,13,.5))}
   .pj-capa.es-piezas > img{filter:none}
+  .pj-fondo .pj-capa.es-piezas:not(.varias) > img{top:136px;height:auto;-webkit-mask:none;mask:none}
 
   .pg-meta span:not(:last-child){display:none}
   .pg-text:not(.abierto) :is(.mas,.case,.quote,.note){display:none}

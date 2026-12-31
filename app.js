@@ -181,6 +181,7 @@
       box.dataset.line = li.dataset.line;
       $$('.pj-area', lista).forEach(a => { const s = a.contains(li); a.classList.toggle('on', s); $('h3 button', a).setAttribute('aria-pressed', s); });
       const c = capa(li); c.classList.toggle('sube', sube); fondo.append(c);
+      if (box.classList.contains('en-pausa')) $$('video', c).forEach(v => v.pause());
       while (fondo.children.length > 2) fondo.firstChild.remove();
       const vieja = c.previousElementSibling;
       if (vieja) setTimeout(() => vieja.remove(), 1000);
@@ -197,7 +198,7 @@
     $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); }));
     function sync() {
       if (abierta() && on < 0) elegir(0);
-      $$('video', fondo).forEach(v => abierta() ? v.play().catch(() => {}) : v.pause());
+      $$('video', fondo).forEach(v => abierta() && !box.classList.contains('en-pausa') ? v.play().catch(() => {}) : v.pause());
     }
     items.forEach((li, i) => {
       const a = $('a', li);
@@ -316,7 +317,11 @@
           el('rect', { x, y: top + 1, width: w, height: RH - 6, rx: 5 }, g);
           const tx = el('text', { x: x + 8, y: top + 17 }, g); tx.textContent = it.l;
           const tw = tx.getComputedTextLength() + 14;
-          if (tw > w) { g.classList.add('out'); if (x + w + 8 + tw > W) { tx.setAttribute('x', x - 6); tx.setAttribute('text-anchor', 'end'); } else tx.setAttribute('x', x + w + 6); }
+          const k = (w - 12) / (tw - 14); // si falta poco, se ajusta la letra en vez de sacar el texto sobre otro clip
+          if (tw > w && k >= .85) tx.style.fontSize = 13 * Math.min(1, k) + 'px';
+          else if (tw > w && x + w + 8 + tw > W && items.some(o => o !== it && o.k === it.k && o.row === it.row && o.a < it.a && xs(o.b) > x - tw)) {
+            let s = it.l; while (s && tx.getComputedTextLength() > w - 12) { s = s.slice(0, -1); tx.textContent = s.trim() + '…'; }
+          } else if (tw > w) { g.classList.add('out'); if (x + w + 8 + tw > W) { tx.setAttribute('x', x - 6); tx.setAttribute('text-anchor', 'end'); } else tx.setAttribute('x', x + w + 6); }
         }
         const pick = () => { stop(); setT(Math.min(NOW, it.a + .02)); };
         g.addEventListener('click', pick);
@@ -512,6 +517,7 @@
         o.style.setProperty('--lit', (1 - Math.min(a * 1.6, 1) * .75).toFixed(2));
         o.style.setProperty('--cd', Math.max(0, Math.min(1, 2 - a * 6)).toFixed(2));
       });
+      if (!reduce) obras.forEach((o, i) => { if (i !== best) o.style.setProperty('--cd', 0); }); // dos fichas comparten hueco: solo la más cercana
       count.textContent = bd < .5 ? `Sala 01 · Obra ${String(best + 1).padStart(2, '0')} / ${obras.length}` : 'Sala 01 · Fotografía';
     }
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
