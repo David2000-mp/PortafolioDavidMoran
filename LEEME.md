@@ -11,17 +11,17 @@ Todo va en la carpeta `media/` con estos nombres exactos. Mientras falte un arch
 | Archivo | Dónde aparece | Estado |
 |---|---|---|
 | portada.mp4 / .webm / .jpg | Portada | Incluido |
-| documental.mp4, tecnologia.mp4 | Fondo de la cartelera de Proyectos | Incluidos |
+| clips/*.mp4 + .jpg | Fragmentos en bucle de las fichas y la cartelera de Proyectos | Incluidos |
+| tecnologia.mp4 | Fondo de la cartelera de Proyectos | Incluidos |
 | (Datos) | Disciplina: Datos | Animación hecha en código, no lleva archivo |
 | caracol-1/2/3.jpg | Álbum: El camino del caracol | Incluidos |
-| raices.jpg | Álbum: Raíces y Los maestros | Incluido |
-| los-maestros.jpg | Álbum: Raíces y Los maestros | Incluido (fotograma del documental) |
+| raices.jpg | Álbum: Raíces | Incluido |
 | foto-*.jpg | Álbum: Retrato, Territorio y Escena; reconocimientos | Incluidos |
 | matices.jpg | Reconocimientos: publicación en Matices | Incluido |
-| maristas-1.mp4, maristas-2.mp4, maristas-3.jpg | Álbum: Provincia Marista | Incluidos |
+| maristas-2.mp4 | Álbum: Provincia Marista | Incluidos |
 | voluntariadomx-1/2/3/4.jpg | Álbum: VoluntariadoMx | Incluidos |
 | guajira-1/2.jpg | Álbum: Corazón Sin Fronteras | Incluidos |
-| tecnologia.mp4, conecta.mp4 | Álbum: ChampiAwards y Conecta + | Incluidos |
+| tecnologia.mp4 | Álbum: ChampiAwards | Incluidos |
 | retrato.jpg | Perfil | Incluido |
 | cv-david-moran-perez.pdf | Botones "Descargar CV" | Incluido |
 | champileaks-dashboard.jpg | Álbum: ChampiLeaks (captura real al tocar el tablero) | Incluido |

@@ -68,104 +68,48 @@
     else if (!covered && heroVideo.paused && heroBtn.getAttribute('aria-pressed') === 'false' && !reduce) heroVideo.play().catch(() => {});
   }, { passive: true });
 
-  /* ---------------- álbum: carrusel ---------------- */
-  const album = $('#proyectos'), track = $('#track'), spreads = $$('.spread'), N = spreads.length;
-  const prev = $('#prevPage'), next = $('#nextPage'), title = $('#pageTitle'), count = $('#pageCount'), dotsBox = $('#carDots');
+  /* ---------------- fichas de proyecto ---------------- */
+  const album = $('#proyectos'), spreads = $$('.spread'), N = spreads.length;
+  const prev = $('#prevPage'), next = $('#nextPage'), title = $('#pageTitle'), count = $('#pageCount'), sig = $('#casoSig');
   let cur = -1;
   /* la sección tiene dos estados: la cartelera (#proyectos) y la ficha de un proyecto (#proyectos/raices) */
   const enFicha = () => viewName === 'proyectos' && album.classList.contains('is-ficha');
-  /* cada proyecto tiene su propio enlace: #proyectos/raices */
   const slugOf = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const slugs = spreads.map(sp => slugOf(sp.dataset.title));
-  const dots = spreads.map((sp, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', sp.dataset.title);
-    if (i && sp.dataset.line !== spreads[i - 1].dataset.line) b.classList.add('gap');
-    b.addEventListener('click', () => go(i)); dotsBox.appendChild(b); return b;
-  });
-  const step = () => (spreads[1] ? spreads[1].offsetLeft - spreads[0].offsetLeft : track.clientWidth) || 1;
   function paint(i) {
     if (i === cur) return; cur = i;
     title.textContent = spreads[i].dataset.title;
     count.textContent = `${i + 1} de ${N}`;
     prev.disabled = i === 0; next.disabled = i === N - 1;
-    dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
-    spreads.forEach((sp, k) => { sp.classList.toggle('is-current', k === i); sp.inert = k !== i; });
+    spreads.forEach((sp, k) => sp.classList.toggle('is-current', k === i));
+    const s = spreads[i + 1];
+    sig.href = s ? '#proyectos/' + slugs[i + 1] : '#intenza'; sig.dataset.line = s ? s.dataset.line : 'C';
+    $('span', sig).textContent = 'Siguiente · ' + (s ? $('.pg-meta b', s).textContent : 'Datos y tecnología');
+    $('b', sig).textContent = s ? s.dataset.title : 'INTENZA Color';
     document.dispatchEvent(new CustomEvent('spread', { detail: spreads[i] }));
     if (enFicha()) history.replaceState(null, '', '#proyectos/' + slugs[i]);
   }
-  function go(j, instant) {
-    j = Math.max(0, Math.min(N - 1, j));
-    track.scrollTo({ left: spreads[j].offsetLeft - spreads[0].offsetLeft, behavior: reduce || instant ? 'auto' : 'smooth' });
-    paint(j);
+  function go(j) {
+    if (j < 0 || j >= N) return;
+    paint(j); scrollTo({ top: 0, behavior: 'instant' });
+    /* la portada de la ficha es el mismo fondo que tenía en la cartelera */
+    const f = $('.caso-fondo', spreads[j]);
+    if (!f.firstChild) { f.append(cartelera.fondo(slugs[j])); $$('video', f).forEach(v => alVer.observe(v)); }
   }
-  let st;
-  track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => enFicha() && paint(Math.round(track.scrollLeft / step())), 60); }, { passive: true });
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
   addEventListener('keydown', e => {
-    if (!enFicha() || $('.lb.open') || /input|textarea/i.test(document.activeElement.tagName)) return;
+    if (!enFicha() || $('.lb.open') || /input|textarea|video/i.test(document.activeElement.tagName)) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  addEventListener('resize', () => { if (cur >= 0) track.scrollTo({ left: spreads[cur].offsetLeft - spreads[0].offsetLeft }); });
+  /* videos y gráficas solo se mueven mientras están a la vista */
+  const alVer = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting: si }) => {
+    if (t.tagName === 'VIDEO') si && !reduce ? t.play().catch(() => {}) : t.pause();
+    else if (t === cf) { if (si) playCf(); }
+    else si ? playDash(t, true) : stopDash(t);
+  }), { threshold: .25 });
   paint(0);
-
-  /* álbum: cada página es un escenario con miniaturas */
-  const stages = $$('.pg-photos').map(ph => {
-    const figs = $$('.print', ph), n = figs.length, sp = ph.closest('.spread');
-    const vids = figs.map(f => f.querySelector('video'));
-    vids.forEach(v => v && v.removeAttribute('autoplay'));
-    let k = 0, thumbs = [];
-    const bg = document.createElement('div'); bg.className = 'stage-bg'; ph.prepend(bg);
-    if (n === 1 && figs[0].classList.contains('diagram')) { figs[0].classList.add('on'); bg.remove(); return { sp, n, show() {}, sync() {} }; }
-    if (n > 1) {
-      ph.classList.add('has-thumbs');
-      const bar = document.createElement('div'); bar.className = 'thumbs'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Imágenes del proyecto');
-      thumbs = figs.map((f, i) => {
-        const m = f.querySelector('img, video'), b = document.createElement('button');
-        b.type = 'button'; b.setAttribute('aria-label', `Imagen ${i + 1} de ${n}`);
-        if (!m) { b.classList.add('is-chart'); b.textContent = 'Cifras'; b.setAttribute('aria-label', 'Resultados del cineforo'); }
-        else if (m.tagName === 'IMG') b.innerHTML = `<img data-src="${m.getAttribute('src') || m.dataset.src}" alt="">`;
-        else { b.classList.add('is-vid'); const pp = m.getAttribute('poster') || m.dataset.poster; b.innerHTML = pp ? `<img data-src="${pp}" alt="">` : ''; }
-        b.addEventListener('click', e => { e.stopPropagation(); show(i); restart(); });
-        bar.appendChild(b); return b;
-      });
-      ph.appendChild(bar);
-      ph.insertAdjacentHTML('beforeend', '<span class="stage-ct"></span>');
-    }
-    ph.insertAdjacentHTML('beforeend', '<span class="stage-zoom" aria-hidden="true">Ampliar ⤢</span>');
-    const live = () => enFicha() && sp.classList.contains('is-current');
-    function paintBg() { const m = figs[k].querySelector('img, video'); const bsrc = m && (m.tagName === 'IMG' ? m.getAttribute('src') : m.getAttribute('poster')); bg.style.backgroundImage = bsrc ? `url("${bsrc}")` : 'none'; }
-    function sync() { paintBg(); vids.forEach((v, i) => { if (!v) return; if (i === k && live() && !reduce) v.play().catch(() => {}); else v.pause(); }); if (figs[k].querySelector('.cf') && live()) playCf(); }
-    function show(i) {
-      k = (i + n) % n;
-      figs.forEach((f, j) => f.classList.toggle('on', j === k));
-      thumbs.forEach((b, j) => b.classList.toggle('on', j === k));
-      const ct = ph.querySelector('.stage-ct'); if (ct) ct.textContent = `${k + 1} / ${n}` + (figs[k].dataset.cap ? ` · ${figs[k].dataset.cap}` : '');
-      const m = figs[k].querySelector('img, video');
-      paintBg();
-      ph.classList.toggle('on-chart', !m);
-      if (thumbs[k]) thumbs[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      if (figs[k].querySelector('.cf') && live()) playCf();
-      if (vids[k]) vids[k].currentTime = 0;
-      sync();
-    }
-    show(0);
-    return { sp, n, ph, show, sync, next: () => show(k + 1) };
-  });
-  // avance automático lento en la página visible; se detiene al pasar el mouse
-  let stageTimer = 0, hoverStage = false;
-  $$('.pg-photos').forEach(ph => { ph.addEventListener('mouseenter', () => hoverStage = true); ph.addEventListener('mouseleave', () => hoverStage = false); });
-  function restart() {
-    clearInterval(stageTimer); if (reduce) return;
-    stageTimer = setInterval(() => {
-      if (!enFicha() || hoverStage || document.hidden || $('.lb.open')) return;
-      const st = stages.find(x => x.sp.classList.contains('is-current'));
-      if (st && st.n > 1) st.next();
-    }, 5200);
-  }
-  document.addEventListener('spread', () => { stages.forEach(x => x.sync()); restart(); });
-  restart();
 
   /* visor de fotos y videos */
   const lb = document.createElement('div');
@@ -190,29 +134,24 @@
     if (pr) openLb(pr.querySelector('img, video'), pr);
   });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLb(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) { e.stopImmediatePropagation(); closeLb(); } });
 
   /* tablero de ChampiLeaks y resultados del cineforo: se animan al llegar a su página */
   const dash = dashSrc, cf = $('#cineforo');
   function playCf() { cf.classList.remove('play'); void cf.offsetWidth; cf.classList.add('play'); $$('.cf-big b', cf).forEach(b => countUp(b, 1600)); }
-  function onSpread(sp) {
-    if (!enFicha()) { stopDash(dash); return; }
-    if (sp.contains(dash)) playDash(dash, true); else stopDash(dash);
-  }
-  document.addEventListener('spread', e => onSpread(e.detail));
+  $$('.pg-photos video').concat(dash, cf).forEach(x => alVer.observe(x));
 
   /* ---------------- cartelera de proyectos ----------------
      Señalar un proyecto (cursor, teclado, rueda o dedo) cambia el fondo; abrirlo lleva a su ficha. Sola avanza cada 6.5 s:
      la barra bajo el nombre es una animación CSS y su final pide el siguiente. */
   const cartelera = (() => {
     const box = $('#pj'), fondo = $('#pjFondo'), lista = $('#pjLista'), txt = $('#pjTxt'), ver = $('#pjVer'), pausa = $('#pjPausa');
-    const items = $$('li', lista), filtros = $$('.lines button', box), raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const items = $$('li', lista), raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
     let on = -1, espera = 0;
-    const visibles = () => items.filter(li => !li.hidden);
     const abierta = () => viewName === 'proyectos' && !enFicha();
     function capa(li) {
       const d = li.dataset, fotos = d.i.split(' '), c = document.createElement('div');
-      c.className = 'pj-capa' + ('piezas' in d ? ' es-piezas' : '') + ('franjas' in d ? ' con-franjas' : '');
+      c.className = 'pj-capa' + ('piezas' in d ? ' es-piezas' : '');
       if (d.v && !reduce) {
         const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, poster: fotos[0], src: d.v });
         c.append(v); v.play().catch(() => {});
@@ -224,6 +163,8 @@
       if (i === on) return;
       const li = items[i], sube = i < on; on = i;
       items.forEach((x, k) => x.classList.toggle('on', k === i));
+      box.dataset.line = li.dataset.line;
+      $$('.pj-area', lista).forEach(a => a.classList.toggle('on', a.contains(li)));
       const c = capa(li); c.classList.toggle('sube', sube); fondo.append(c);
       while (fondo.children.length > 2) fondo.firstChild.remove();
       const vieja = c.previousElementSibling;
@@ -231,7 +172,7 @@
       txt.innerHTML = '<b></b><span></span>'; txt.firstChild.textContent = li.dataset.rol; txt.lastChild.textContent = li.dataset.txt;
       ver.href = $('a', li).getAttribute('href');
     }
-    function mover(d) { const v = visibles(), k = v.indexOf(items[on]); elegir(items.indexOf(v[(k + d + v.length) % v.length])); }
+    function mover(d) { elegir((on + d + items.length) % items.length); }
     function sync() {
       if (abierta() && on < 0) elegir(0);
       $$('video', fondo).forEach(v => abierta() ? v.play().catch(() => {}) : v.pause());
@@ -245,12 +186,6 @@
     });
     lista.addEventListener('mouseleave', () => clearTimeout(espera));
     lista.addEventListener('animationend', e => { if (e.animationName === 'pjBarra') mover(1); });
-    filtros.forEach(b => b.addEventListener('click', () => {
-      filtros.forEach(x => x.setAttribute('aria-pressed', x === b));
-      items.forEach(li => { li.hidden = !!b.dataset.line && li.dataset.line !== b.dataset.line; });
-      lista.classList.remove('entra'); void lista.offsetWidth; lista.classList.add('entra');
-      if (items[on].hidden) elegir(items.indexOf(visibles()[0]));
-    }));
     if (reduce) pausa.hidden = true;
     pausa.addEventListener('click', () => { const p = box.classList.toggle('en-pausa'); pausa.setAttribute('aria-pressed', p); pausa.textContent = p ? 'Reanudar' : 'Pausar'; $$('video', fondo).forEach(v => p ? v.pause() : v.play().catch(() => {})); });
     /* la rueda recorre la lista solo cuando la página no tiene nada que desplazar */
@@ -260,7 +195,7 @@
       rueda = performance.now(); clearTimeout(espera); mover(e.deltaY > 0 ? 1 : -1);
     }, { passive: true });
     let x0 = null, y0 = 0;
-    box.addEventListener('touchstart', e => { x0 = e.target.closest('.lines') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1); }, { passive: true });
     if (raton && !reduce) box.addEventListener('pointermove', e => { box.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); box.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
     addEventListener('keydown', e => {
@@ -271,7 +206,7 @@
       if (lista.contains(document.activeElement)) $('a', items[on]).focus();
     });
     document.addEventListener('view', () => { if (viewName !== 'proyectos') sync(); });
-    return { sync, enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]); if (items[i].hidden) filtros[0].click(); elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
+    return { sync, fondo: slug => capa(items.find(li => $('a', li).hash === '#proyectos/' + slug)), enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]); elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
   })();
 
   /* menú compacto */
@@ -671,9 +606,6 @@
       dispatchEvent(new Event('resize'));
       if (viewName === 'inicio') { if (heroBtn.getAttribute('aria-pressed') === 'false' && !reduce) heroVideo.play().catch(() => {}); }
       else heroVideo.pause();
-      if (viewName === 'proyectos') { track.scrollTo({ left: spreads[cur].offsetLeft - spreads[0].offsetLeft }); onSpread(spreads[cur]); }
-      else stopDash(dash);
-      stages.forEach(x => x.sync());
       document.dispatchEvent(new CustomEvent('view', { detail: viewName }));
     }
     navLinks.forEach(a => a.setAttribute('aria-current', $(a.getAttribute('href')).closest('.view') === v));
@@ -690,7 +622,7 @@
     const ficha = v === album && slugs.includes(sub), antes = enFicha(), estaba = viewName === 'proyectos';
     if (v === album) album.classList.toggle('is-ficha', ficha);
     showView(v, t);
-    if (ficha) go(slugs.indexOf(sub), true);
+    if (ficha) go(slugs.indexOf(sub));
     if (v === album && estaba && antes !== ficha) {
       document.dispatchEvent(new CustomEvent('spread', { detail: spreads[cur] }));
       ficha ? $('#pjVolver').focus({ preventScroll: true }) : cartelera.enfocar();

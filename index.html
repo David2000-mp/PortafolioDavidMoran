@@ -145,25 +145,34 @@
     <div class="pj-fondo" id="pjFondo" aria-hidden="true"></div>
     <div class="pj-top">
       <h2 id="albumTitle">Proyectos</h2>
-      <div class="lines" role="group" aria-label="Filtrar por línea de trabajo">
-        <button type="button" data-line="" aria-pressed="true">Todos</button>
-        <button type="button" data-line="A" aria-pressed="false">Audiovisual</button>
-        <button type="button" data-line="B" aria-pressed="false">Comunicación</button>
-        <button type="button" data-line="C" aria-pressed="false">Datos y tecnología</button>
-      </div>
     </div>
-    <ul class="pj-lista" id="pjLista">
-      <li data-line="A" data-rol="Dirección, guion y montaje" data-txt="El Buen Vivir contado desde la red marista. Lo vieron más de 900 estudiantes." data-v="media/documental.mp4" data-i="media/documental-poster.jpg"><a href="#proyectos/el-camino-del-caracol"><span class="pj-nom">El camino del caracol</span><small>Documental · 2026</small></a></li>
-      <li data-line="A" data-rol="Dirección, guion y fotografía" data-txt="La tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario." data-v="media/raices-avance.mp4" data-i="media/raices-avance-poster.jpg" data-franjas><a href="#proyectos/raices"><span class="pj-nom">Raíces</span><small>Documental · 10 min</small></a></li>
-      <li data-line="A" data-rol="Ópera prima · Dirección y edición" data-txt="El amor y la muerte en un asilo de ancianos, contados por quienes lo habitan." data-v="media/maestros-avance.mp4" data-i="media/maestros-avance-poster.jpg"><a href="#proyectos/los-maestros"><span class="pj-nom">Los maestros</span><small>Documental · 2019</small></a></li>
-      <li data-line="B" data-rol="Productor de Contenidos y Análisis Digital" data-txt="Video, campañas nacionales y análisis de audiencias para una red educativa." data-v="media/maristas-1.mp4" data-i="media/maristas-1-poster.jpg"><a href="#proyectos/provincia-marista-de-mexico-central"><span class="pj-nom">Provincia Marista</span><small>Comunicación · 2023 a hoy</small></a></li>
-      <li data-line="B" data-rol="Equipo organizador · Capacitación" data-txt="El encuentro de comunicación de la red marista." data-i="media/conecta-3.jpg media/conecta-2.jpg media/conecta-7.jpg"><a href="#proyectos/conecta"><span class="pj-nom">Conecta +</span><small>Encuentro nacional · 2026</small></a></li>
-      <li data-line="B" data-rol="Coordinador de Comunicación" data-txt="Identidad y campañas para una red de casas de acogida para personas migrantes." data-i="media/voluntariadomx-3.jpg media/voluntariadomx-2.jpg media/voluntariadomx-4.jpg" data-piezas><a href="#proyectos/voluntariadomx"><span class="pj-nom">VoluntariadoMx</span><small>Impacto social · 2021 a 2024</small></a></li>
-      <li data-line="B" data-rol="Asesor de Comunicación, La Guajira, Colombia" data-txt="Estrategia de comunicación y monitoreo de medios en un contexto fronterizo." data-i="media/guajira-1.jpg"><a href="#proyectos/corazon-sin-fronteras"><span class="pj-nom">Corazón Sin Fronteras</span><small>Impacto social · 2024 a 2025</small></a></li>
-      <li data-line="C" data-rol="Proyecto propio" data-txt="89 cuentas de redes de 32 colegios convertidas en decisiones de comunicación." data-i="media/champileaks-dashboard.jpg" data-piezas><a href="#proyectos/champileaks"><span class="pj-nom">ChampiLeaks</span><small>Inteligencia digital</small></a></li>
-      <li data-line="C" data-rol="Diseño y programación" data-txt="Un estudio de color para cine y foto que trabaja en vivo con DaVinci Resolve y Premiere Pro." data-i="media/intenza-1.jpg" data-piezas><a href="#intenza"><span class="pj-nom">INTENZA Color</span><small>Software propio · v4.0.0</small></a></li>
-      <li data-line="C" data-rol="Concepto, selección y organización" data-txt="Los premios de comunicación de la red y la animación 3D de su estatuilla." data-v="media/tecnologia.mp4" data-i="media/tecnologia-poster.jpg"><a href="#proyectos/champiawards"><span class="pj-nom">ChampiAwards</span><small>Reconocimientos · 3D</small></a></li>
-    </ul>
+    <div class="pj-lista" id="pjLista">
+      <section class="pj-area" data-line="A" aria-labelledby="areaA">
+        <h3 id="areaA">Audiovisual</h3>
+        <ul>
+          <li data-line="A" data-rol="Dirección, guion y montaje" data-txt="El Buen Vivir contado desde la red marista. Lo vieron más de 900 estudiantes." data-v="media/clips/caracol-canal.mp4" data-i="media/clips/caracol-canal.jpg"><a href="#proyectos/el-camino-del-caracol"><span class="pj-nom">El camino del caracol</span><small>Documental · 2026</small></a></li>
+          <li data-line="A" data-rol="Dirección, guion y fotografía" data-txt="La tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario." data-v="media/clips/raices-sol.mp4" data-i="media/clips/raices-sol.jpg"><a href="#proyectos/raices"><span class="pj-nom">Raíces</span><small>Documental · 10 min</small></a></li>
+          <li data-line="A" data-rol="Ópera prima · Dirección y edición" data-txt="El amor y la muerte en un asilo de ancianos, contados por quienes lo habitan." data-v="media/clips/maestros-sombrero.mp4" data-i="media/clips/maestros-sombrero.jpg"><a href="#proyectos/los-maestros"><span class="pj-nom">Los maestros</span><small>Documental · 2019</small></a></li>
+        </ul>
+      </section>
+      <section class="pj-area" data-line="B" aria-labelledby="areaB">
+        <h3 id="areaB">Comunicación</h3>
+        <ul>
+          <li data-line="B" data-rol="Productor de Contenidos y Análisis Digital" data-txt="Video, campañas nacionales y análisis de audiencias para una red educativa." data-v="media/clips/maristas-danza.mp4" data-i="media/clips/maristas-danza.jpg"><a href="#proyectos/provincia-marista-de-mexico-central"><span class="pj-nom">Provincia Marista</span><small>Comunicación · 2023 a hoy</small></a></li>
+          <li data-line="B" data-rol="Equipo organizador · Capacitación" data-txt="El encuentro de comunicación de la red marista." data-v="media/clips/conecta-lectura.mp4" data-i="media/clips/conecta-lectura.jpg"><a href="#proyectos/conecta"><span class="pj-nom">Conecta +</span><small>Encuentro nacional · 2026</small></a></li>
+          <li data-line="B" data-rol="Coordinador de Comunicación" data-txt="Identidad y campañas para una red de casas de acogida para personas migrantes." data-i="media/voluntariadomx-3.jpg media/voluntariadomx-2.jpg media/voluntariadomx-4.jpg" data-piezas><a href="#proyectos/voluntariadomx"><span class="pj-nom">VoluntariadoMx</span><small>Impacto social · 2021 a 2024</small></a></li>
+          <li data-line="B" data-rol="Asesor de Comunicación, La Guajira, Colombia" data-txt="Estrategia de comunicación y monitoreo de medios en un contexto fronterizo." data-i="media/guajira-1.jpg"><a href="#proyectos/corazon-sin-fronteras"><span class="pj-nom">Corazón Sin Fronteras</span><small>Impacto social · 2024 a 2025</small></a></li>
+        </ul>
+      </section>
+      <section class="pj-area" data-line="C" aria-labelledby="areaC">
+        <h3 id="areaC">Datos y tecnología</h3>
+        <ul>
+          <li data-line="C" data-rol="Proyecto propio" data-txt="89 cuentas de redes de 32 colegios convertidas en decisiones de comunicación." data-i="media/champileaks-dashboard.jpg" data-piezas><a href="#proyectos/champileaks"><span class="pj-nom">ChampiLeaks</span><small>Inteligencia digital</small></a></li>
+          <li data-line="C" data-rol="Diseño y programación" data-txt="Un estudio de color para cine y foto que trabaja en vivo con DaVinci Resolve y Premiere Pro." data-i="media/intenza-1.jpg" data-piezas><a href="#intenza"><span class="pj-nom">INTENZA Color</span><small>Software propio · v4.0.0</small></a></li>
+          <li data-line="C" data-rol="Concepto, selección y organización" data-txt="Los premios de comunicación de la red y la animación 3D de su estatuilla." data-v="media/tecnologia.mp4" data-i="media/tecnologia-poster.jpg"><a href="#proyectos/champiawards"><span class="pj-nom">ChampiAwards</span><small>Reconocimientos · 3D</small></a></li>
+        </ul>
+      </section>
+    </div>
     <div class="pj-pie">
       <p class="pj-txt" id="pjTxt"></p>
       <div class="pj-ctrl"><a class="btn btn-acid" id="pjVer" href="#proyectos/el-camino-del-caracol">Ver proyecto</a><button type="button" class="pill-sm" id="pjPausa" aria-pressed="false">Pausar</button></div>
@@ -171,25 +180,41 @@
   </div>
 
   <div class="ficha">
-  <a class="pj-volver" id="pjVolver" href="#proyectos">← Todos los proyectos</a>
   <div class="car-ui">
-    <p class="pos" aria-live="polite"><b id="pageTitle">El camino del caracol</b><span id="pageCount">1 de 12</span></p>
-    <div class="car-right">
-      <div class="car-dots" id="carDots" role="group" aria-label="Proyectos"></div>
-      <div class="car-arrows">
-        <button class="round" type="button" id="prevPage" aria-label="Proyecto anterior">←</button>
-        <button class="round" type="button" id="nextPage" aria-label="Proyecto siguiente">→</button>
-      </div>
-    </div>
+    <a class="pj-volver" id="pjVolver" href="#proyectos">← Todos los proyectos</a>
+    <p class="pos" aria-live="polite"><span class="sr" id="pageTitle"></span><span id="pageCount"></span></p>
+    <button class="round" type="button" id="prevPage" aria-label="Proyecto anterior">←</button>
+    <button class="round" type="button" id="nextPage" aria-label="Proyecto siguiente">→</button>
   </div>
 
   <div class="spreads" id="track">
     <!-- A1 -->
     <article class="spread" data-line="A" data-title="El camino del caracol">
-      <div class="pg pg-photos n4">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/caracol-1.jpg" alt="Proyección de El camino del caracol en un auditorio lleno de estudiantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Proyección</b><code>media/caracol-1.jpg</code></div></div></figure>
-        <figure class="print tall"><div class="slot is-empty"><img data-src="media/caracol-2.jpg" alt="Cartel de El camino del caracol: un caracol sobre una figura de colores" loading="lazy" decoding="async"><div class="slot-hint"><b>Cartel</b><code>media/caracol-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/caracol-3.jpg" alt="Toma aérea de canales y chinampas" loading="lazy" decoding="async"><div class="slot-hint"><b>Fotograma</b><code>media/caracol-3.jpg</code></div></div></figure>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Audiovisual</b><span>Documental</span><span class="num">2026</span></div>
+        <h3>El camino del caracol</h3>
+        <p class="pg-role">Dirección, guion y montaje</p>
+      </header>
+      <div class="pg pg-text">
+        <p>Primer documental de la Provincia Marista de México Central, sobre el Buen Vivir. Después de verlo, estudiantes, docentes y familias de 16 colegios y obras respondieron un cineforo.</p>
+        <a class="pg-link" href="#cine" data-film="0">Ver en la sala de cine →</a>
+        <dl class="facts">
+          <div><dt>respuestas en el cineforo</dt><dd>1,026</dd></div>
+          <div><dt>le dio 4 o 5 estrellas</dt><dd>90.5%</dd></div>
+          <div><dt>calificación promedio, de 5</dt><dd>4.45</dd></div>
+          <div><dt>estudiantes participantes</dt><dd>+900</dd></div>
+        </dl>
+        <blockquote class="quote"><p>“Muy conmovedor e inspirador a querer hacer un cambio para el bien de todos.”</p><cite>Docente de primaria</cite></blockquote>
+        <p class="note">Coguion: Rocío Espinosa y Javier Dimas Sánchez. Comontaje: Valentina Puerto Villamizar. Cifras del cineforo al 12 de octubre de 2026.</p>
+      </div>
+      <div class="pg pg-photos n7">
+        <figure class="print" style="--r:1.326"><div class="slot is-empty"><img data-src="media/caracol-1.jpg" alt="Proyección de El camino del caracol en un auditorio lleno de estudiantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Proyección</b><code>media/caracol-1.jpg</code></div></div></figure>
+        <figure class="print tall" style="--r:0.647"><div class="slot is-empty"><img data-src="media/caracol-2.jpg" alt="Cartel de El camino del caracol: un caracol sobre una figura de colores" loading="lazy" decoding="async"><div class="slot-hint"><b>Cartel</b><code>media/caracol-2.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-chinampas.mp4" data-poster="media/clips/caracol-chinampas.jpg" muted loop playsinline preload="none" aria-label="Vista aérea de canales y chinampas, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-chinampas.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-composta.mp4" data-poster="media/clips/caracol-composta.jpg" muted loop playsinline preload="none" aria-label="Personas trabajando la tierra, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-composta.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-estanque.mp4" data-poster="media/clips/caracol-estanque.jpg" muted loop playsinline preload="none" aria-label="Estanque entre árboles, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-estanque.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-columnas.mp4" data-poster="media/clips/caracol-columnas.jpg" muted loop playsinline preload="none" aria-label="Dos personas caminan por un patio de columnas azules, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-columnas.mp4</code></div></div></figure>
         <figure class="print diagram"><div class="cf" id="cineforo" role="img" aria-label="Resultados del cineforo: 1,026 respuestas, calificación promedio de 4.45 de 5, 90.5% lo calificó con 4 o 5 estrellas. El Monstruo más mencionado fue la contaminación.">
           <div class="cf-big">
             <div><b data-to="1026">1,026</b><span>respuestas en 12 días</span></div>
@@ -203,34 +228,16 @@
           <div class="cf-bot"><h4>Lo que más se repite en sus compromisos</h4><div class="cf-words"><span class="" style="--s:1.60;--d:0">cuidar <small>252</small></span><span class="" style="--s:1.35;--d:1">ambiente <small>169</small></span><span class="" style="--s:1.33;--d:2">basura <small>161</small></span><span class="" style="--s:1.10;--d:3">ayudar <small>85</small></span><span class="" style="--s:1.04;--d:4">agua <small>63</small></span><span class="" style="--s:0.99;--d:5">reciclar <small>47</small></span><span class="" style="--s:0.96;--d:6">árboles <small>37</small></span></div></div>
         </div></figure>
       </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>A</b>Documental</span><span class="num">2026</span></div>
-        <h3>El camino del caracol</h3>
-        <p class="pg-role">Dirección, guion y montaje</p>
-        <p>Primer documental de la Provincia Marista de México Central, sobre el Buen Vivir. Después de verlo, estudiantes, docentes y familias de 16 colegios y obras respondieron un cineforo.</p>
-        <a class="pg-link" href="#cine" data-film="0">Ver en la sala de cine →</a>
-        <dl class="facts">
-          <div><dt>respuestas en el cineforo</dt><dd>1,026</dd></div>
-          <div><dt>le dio 4 o 5 estrellas</dt><dd>90.5%</dd></div>
-          <div><dt>calificación promedio, de 5</dt><dd>4.45</dd></div>
-          <div><dt>estudiantes participantes</dt><dd>+900</dd></div>
-        </dl>
-        <blockquote class="quote"><p>“Muy conmovedor e inspirador a querer hacer un cambio para el bien de todos.”</p><cite>Docente de primaria</cite></blockquote>
-        <p class="note">Coguion: Rocío Espinosa y Javier Dimas Sánchez. Comontaje: Valentina Puerto Villamizar. Cifras del cineforo al 12 de octubre de 2026.</p>
-      </div>
     </article>
     <!-- A2 -->
     <article class="spread" data-line="A" data-title="Raíces">
-      <div class="pg pg-photos n4">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/raices.jpg" alt="Cartel de Raíces, un filme de David Morán" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/raices-1.jpg" alt="Manos, fotograma de Raíces" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices-1.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/raices-2.jpg" alt="Vista aérea de chinampas, fotograma de Raíces" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/raices-3.jpg" alt="Atardecer sobre el lago, fotograma de Raíces" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices-3.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>A</b>Documental</span><span class="num">10 min</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Audiovisual</b><span>Documental</span><span class="num">10 min</span></div>
         <h3>Raíces</h3>
         <p class="pg-role">Dirección, guion y fotografía</p>
+      </header>
+      <div class="pg pg-text">
         <p>Un documental sobre la tierra y quienes la trabajan. Con él gané el premio a Mejor documental en el Festival Internacional de Cine Comunitario, en El Salvador.</p>
         <a class="pg-link" href="#cine" data-film="1">Ver en la sala de cine →</a>
         <dl class="facts words">
@@ -238,20 +245,24 @@
           <div><dt>duración</dt><dd>10:52</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n6">
+        <figure class="print" style="--r:1.462"><div class="slot is-empty"><img data-src="media/raices.jpg" alt="Cartel de Raíces, un filme de David Morán" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-camino.mp4" data-poster="media/clips/raices-camino.jpg" muted loop playsinline preload="none" aria-label="Un triciclo recorre un camino entre el campo visto desde el aire, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-camino.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-manos.mp4" data-poster="media/clips/raices-manos.jpg" muted loop playsinline preload="none" aria-label="Manos de un campesino, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-manos.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-arboles.mp4" data-poster="media/clips/raices-arboles.jpg" muted loop playsinline preload="none" aria-label="Alguien en triciclo avanza entre árboles altos, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-arboles.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-lago.mp4" data-poster="media/clips/raices-lago.jpg" muted loop playsinline preload="none" aria-label="El sol sobre el lago, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-lago.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-raiz.mp4" data-poster="media/clips/raices-raiz.jpg" muted loop playsinline preload="none" aria-label="Copa de un árbol vista desde abajo, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-raiz.mp4</code></div></div></figure>
+      </div>
     </article>
     <!-- A3 -->
     <article class="spread" data-line="A" data-title="Los maestros">
-      <div class="pg pg-photos n5">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/maestros-2.jpg" alt="Hombre mayor con lentes mirando a cámara, fotograma de Los maestros" loading="lazy" decoding="async"><div class="slot-hint"><code>media/maestros-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/maestros-1.jpg" alt="Mujer mayor conmovida, fotograma de Los maestros" loading="lazy" decoding="async"><div class="slot-hint"><code>media/maestros-1.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/maestros-3.jpg" alt="Mujer mayor con pañoleta, fotograma de Los maestros" loading="lazy" decoding="async"><div class="slot-hint"><code>media/maestros-3.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/maestros-4.jpg" alt="Residentes de un asilo junto a una mesa, fotograma de Los maestros" loading="lazy" decoding="async"><div class="slot-hint"><code>media/maestros-4.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/los-maestros.jpg" alt="Persona en silla de ruedas, fotograma de Los maestros" loading="lazy" decoding="async"><div class="slot-hint"><code>media/los-maestros.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>A</b>Documental</span><span class="num">2019</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Audiovisual</b><span>Documental</span><span class="num">2019</span></div>
         <h3>Los maestros</h3>
         <p class="pg-role">Ópera prima · Dirección y edición</p>
+      </header>
+      <div class="pg pg-text">
         <p>Mi primer documental: cómo se viven el amor y la muerte en un asilo de ancianos, contado por quienes lo habitan.</p>
         <a class="pg-link" href="#cine" data-film="2">Ver en la sala de cine →</a>
         <dl class="facts words">
@@ -259,87 +270,129 @@
           <div><dt>duración</dt><dd>9:01</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n4">
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-sonrisa.mp4" data-poster="media/clips/maestros-sonrisa.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor sonríe a cámara, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-sonrisa.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-pano.mp4" data-poster="media/clips/maestros-pano.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor con pañoleta aplaude y ríe, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-pano.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-anillo.mp4" data-poster="media/clips/maestros-anillo.jpg" muted loop playsinline preload="none" aria-label="Manos con un anillo, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-anillo.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-risa.mp4" data-poster="media/clips/maestros-risa.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor suelta una carcajada, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-risa.mp4</code></div></div></figure>
+      </div>
     </article>
     <!-- B1 -->
     <article class="spread" data-line="B" data-title="Provincia Marista de México Central">
-      <div class="pg pg-photos n3">
-        <figure class="print"><div class="slot is-empty" data-video><video src="media/maristas-1.mp4" data-poster="media/maristas-1-poster.jpg" muted loop playsinline preload="none" aria-label="Fragmento del video institucional del Instituto México Primaria"></video><div class="slot-hint"><b>Video institucional</b><code>media/maristas-1.mp4</code></div></div></figure>
-        <figure class="print tall"><span class="tape"></span><div class="slot is-empty" data-video><video src="media/maristas-2.mp4" data-poster="media/maristas-2-poster.jpg" muted loop playsinline preload="none" aria-label="Fragmento de un spot vertical para el Instituto México Toluca"></video><div class="slot-hint"><b>Spot vertical</b><code>media/maristas-2.mp4</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/maristas-3.jpg" alt="Estudiante en un laboratorio de ciencias, fotograma de un spot" loading="lazy" decoding="async"><div class="slot-hint"><b>Campaña</b><code>media/maristas-3.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>B</b>Comunicación institucional</span><span class="num">2023 a hoy</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Comunicación</b><span>Comunicación institucional</span><span class="num">2023 a hoy</span></div>
         <h3>Provincia Marista de México Central</h3>
         <p class="pg-role">Productor de Contenidos y Análisis Digital</p>
+      </header>
+      <div class="pg pg-text">
         <p>Video institucional, campañas nacionales, materiales de formación y análisis de audiencias para una red educativa.</p>
         <dl class="facts">
           <div><dt>colegios en la red</dt><dd>20</dd></div>
           <div><dt>alumnos</dt><dd>+20,000</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n8">
+        <figure class="print tall" style="--r:0.562"><div class="slot is-empty" data-video><video src="media/maristas-2.mp4" data-poster="media/maristas-2-poster.jpg" muted loop playsinline preload="none" aria-label="Fragmento de un spot vertical para el Instituto México Toluca"></video><div class="slot-hint"><b>Spot vertical</b><code>media/maristas-2.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-pozarica.mp4" data-poster="media/clips/maristas-pozarica.jpg" muted loop playsinline preload="none" aria-label="Vista aérea de la escuela marista de Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-pozarica.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-banda.mp4" data-poster="media/clips/maristas-banda.jpg" muted loop playsinline preload="none" aria-label="Banda de guerra en el patio de la escuela de Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-banda.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-ims.mp4" data-poster="media/clips/maristas-ims.jpg" muted loop playsinline preload="none" aria-label="Vista aérea del Instituto México Secundaria"></video><div class="slot-hint"><code>media/clips/maristas-ims.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-portero.mp4" data-poster="media/clips/maristas-portero.jpg" muted loop playsinline preload="none" aria-label="La portería, de espaldas, en un partido de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-portero.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-basquet.mp4" data-poster="media/clips/maristas-basquet.jpg" muted loop playsinline preload="none" aria-label="Partido de basquetbol de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-basquet.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-voley.mp4" data-poster="media/clips/maristas-voley.jpg" muted loop playsinline preload="none" aria-label="Partido de voleibol visto desde la espalda de quien juega de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-voley.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-guitarra.mp4" data-poster="media/clips/maristas-guitarra.jpg" muted loop playsinline preload="none" aria-label="Clase de guitarra al aire libre en Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-guitarra.mp4</code></div></div></figure>
+      </div>
     </article>
     <!-- B1b -->
     <article class="spread" data-line="B" data-title="Conecta +">
-      <div class="pg pg-photos n9">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-1.jpg" alt="Asistentes de Conecta + atentos a una presentación" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-1.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty" data-video><video src="media/conecta.mp4" data-poster="media/conecta-poster.jpg" muted loop playsinline preload="none" aria-label="Fragmento del video de Conecta +"></video><div class="slot-hint"><code>media/conecta.mp4</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-2.jpg" alt="Participantes de pie celebrando en Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-3.jpg" alt="Asistentes con las manos arriba durante una dinámica" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-3.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-8.jpg" alt="Mesa de trabajo durante Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-8.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-6.jpg" alt="Participantes alrededor de una mesa con tarjetas" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-6.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-7.jpg" alt="Asistente sonriendo con una tarjeta en la mano" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-7.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-4.jpg" alt="Foto grupal de los asistentes a Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-4.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/conecta-5.jpg" alt="Equipo de Conecta + en un patio" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-5.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>B</b>Encuentro nacional</span><span class="num">2026</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Comunicación</b><span>Encuentro nacional</span><span class="num">2026</span></div>
         <h3>Conecta +</h3>
         <p class="pg-role">Equipo organizador · Capacitación</p>
+      </header>
+      <div class="pg pg-text">
         <p>Encuentro de comunicación de la red marista. Formé parte del equipo organizador y di capacitaciones a equipos de comunicación y mercadotecnia.</p>
         <dl class="facts words">
           <div><dt>del encuentro</dt><dd>Equipo organizador</dd></div>
           <div><dt>a equipos de comunicación y mercadotecnia</dt><dd>Capacitaciones</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n10">
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-1.jpg" alt="Asistentes de Conecta + atentos a una presentación" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-1.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/conecta-platica.mp4" data-poster="media/clips/conecta-platica.jpg" muted loop playsinline preload="none" aria-label="Asistentes de Conecta + platican durante una dinámica"></video><div class="slot-hint"><code>media/clips/conecta-platica.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/conecta-lectura.mp4" data-poster="media/clips/conecta-lectura.jpg" muted loop playsinline preload="none" aria-label="Participantes de Conecta + leen y toman notas"></video><div class="slot-hint"><code>media/clips/conecta-lectura.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-2.jpg" alt="Participantes de pie celebrando en Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-2.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-3.jpg" alt="Asistentes con las manos arriba durante una dinámica" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-3.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-8.jpg" alt="Mesa de trabajo durante Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-8.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-6.jpg" alt="Participantes alrededor de una mesa con tarjetas" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-6.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-7.jpg" alt="Asistente sonriendo con una tarjeta en la mano" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-7.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-4.jpg" alt="Foto grupal de los asistentes a Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-4.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-5.jpg" alt="Equipo de Conecta + en un patio" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-5.jpg</code></div></div></figure>
+      </div>
     </article>
     <!-- B2 -->
     <article class="spread" data-line="B" data-title="VoluntariadoMx">
-      <div class="pg pg-photos n4">
-        <figure class="print"><span class="tape"></span><div class="slot is-empty"><img data-src="media/voluntariadomx-3.jpg" alt="Cartel de la segunda convocatoria de voluntariado con personas migrantes en Tapachula" loading="lazy" decoding="async"><div class="slot-hint"><b>Convocatoria</b><code>media/voluntariadomx-3.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/voluntariadomx-1.jpg" alt="Logotipo de VoluntariadoMx: un faro sobre fondo amarillo" loading="lazy" decoding="async"><div class="slot-hint"><b>Identidad</b><code>media/voluntariadomx-1.jpg</code></div></div></figure>
-        <figure class="print tall"><div class="slot is-empty"><img data-src="media/voluntariadomx-2.jpg" alt="Cartel Actúa hoy: haz voluntariado con personas migrantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Campaña</b><code>media/voluntariadomx-2.jpg</code></div></div></figure>
-        <figure class="print"><div class="slot is-empty"><img data-src="media/voluntariadomx-4.jpg" alt="Pieza para redes Ping pong con Beto, encargado de voluntariado" loading="lazy" decoding="async"><div class="slot-hint"><b>Redes</b><code>media/voluntariadomx-4.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>B</b>Impacto social</span><span class="num">2021 a 2024</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Comunicación</b><span>Impacto social</span><span class="num">2021 a 2024</span></div>
         <h3>VoluntariadoMx</h3>
         <p class="pg-role">Coordinador de Comunicación</p>
+      </header>
+      <div class="pg pg-text">
         <p>Identidad, campañas y video de sensibilización para una red de casas de acogida para personas migrantes.</p>
         <dl class="facts">
           <div><dt>casas de acogida, aprox.</dt><dd>12</dd></div>
           <div><dt>alcance reportado de una convocatoria</dt><dd>80,000</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n7">
+        <figure class="print" style="--r:1.544"><div class="slot is-empty"><img data-src="media/voluntariadomx-3.jpg" alt="Cartel de la segunda convocatoria de voluntariado con personas migrantes en Tapachula" loading="lazy" decoding="async"><div class="slot-hint"><b>Convocatoria</b><code>media/voluntariadomx-3.jpg</code></div></div></figure>
+        <figure class="print" style="--r:0.879"><div class="slot is-empty"><img data-src="media/voluntariadomx-1.jpg" alt="Logotipo de VoluntariadoMx: un faro sobre fondo amarillo" loading="lazy" decoding="async"><div class="slot-hint"><b>Identidad</b><code>media/voluntariadomx-1.jpg</code></div></div></figure>
+        <figure class="print tall" style="--r:1.408"><div class="slot is-empty"><img data-src="media/voluntariadomx-2.jpg" alt="Cartel Actúa hoy: haz voluntariado con personas migrantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Campaña</b><code>media/voluntariadomx-2.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/voluntariadomx-4.jpg" alt="Pieza para redes Ping pong con Beto, encargado de voluntariado" loading="lazy" decoding="async"><div class="slot-hint"><b>Redes</b><code>media/voluntariadomx-4.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-escribe.mp4" data-poster="media/clips/voluntariado-escribe.jpg" muted loop playsinline preload="none" aria-label="Una persona toma notas en el jardín durante el encuentro de voluntariado"></video><div class="slot-hint"><code>media/clips/voluntariado-escribe.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-sesion.mp4" data-poster="media/clips/voluntariado-sesion.jpg" muted loop playsinline preload="none" aria-label="Sesión de formación de voluntariado en círculo"></video><div class="slot-hint"><code>media/clips/voluntariado-sesion.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-jardin.mp4" data-poster="media/clips/voluntariado-jardin.jpg" muted loop playsinline preload="none" aria-label="Personas voluntarias escuchan durante una sesión al aire libre"></video><div class="slot-hint"><code>media/clips/voluntariado-jardin.mp4</code></div></div></figure>
+      </div>
     </article>
     <!-- B3 -->
     <article class="spread" data-line="B" data-title="Corazón Sin Fronteras">
-      <div class="pg pg-photos n2">
-        <figure class="print"><div class="slot is-empty"><img data-src="media/guajira-1.jpg" alt="Niñas y niños jugando con un balón en una cancha" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-1.jpg</code></div></div></figure>
-        <figure class="print"><span class="tape"></span><div class="slot is-empty"><img data-src="media/guajira-2.jpg" alt="Dos niñas posando frente a un mural, en blanco y negro" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-2.jpg</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>B</b>Impacto social</span><span class="num">2024 a 2025</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Comunicación</b><span>Impacto social</span><span class="num">2024 a 2025</span></div>
         <h3>Corazón Sin Fronteras</h3>
         <p class="pg-role">Asesor de Comunicación, La Guajira, Colombia</p>
+      </header>
+      <div class="pg pg-text">
         <p>Estrategia de comunicación y monitoreo de medios en un contexto fronterizo y de movilidad humana.</p>
         <dl class="facts words">
           <div><dt>vinculación y cooperación</dt><dd>México y Colombia</dd></div>
           <div><dt>comunicación</dt><dd>Intercultural</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n2">
+        <figure class="print" style="--r:1.268"><div class="slot is-empty"><img data-src="media/guajira-1.jpg" alt="Niñas y niños jugando con un balón en una cancha" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-1.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/guajira-2.jpg" alt="Dos niñas posando frente a un mural, en blanco y negro" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-2.jpg</code></div></div></figure>
+      </div>
     </article>
     <!-- C1 -->
     <article class="spread" data-line="C" data-title="ChampiLeaks">
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Datos y tecnología</b><span>Inteligencia digital</span><span class="num">~60,000 datos</span></div>
+        <h3>ChampiLeaks</h3>
+        <p class="pg-role">Proyecto propio de inteligencia digital</p>
+      </header>
+      <div class="pg pg-text">
+        <p>Reúne 89 cuentas de 32 colegios maristas en Facebook, Instagram y TikTok y convierte cerca de 60,000 datos en decisiones de comunicación.</p>
+        <dl class="case">
+          <div><dt>Qué hace</dt><dd>Audiencias y riesgo, contenidos que funcionan, comentarios, mapa de México, comparador de colegios y modelos que mejoran con cada captura mensual.</dd></div>
+          <div><dt>Acceso</dt><dd>En producción, con cuenta institucional y roles: dirección ve toda la red; cada colegio, solo lo suyo.</dd></div>
+          <div><dt>Herramientas</dt><dd>Python, IA, Streamlit y Supabase (PostgreSQL).</dd></div>
+        </dl>
+        <a class="pg-out" href="https://champileaks.streamlit.app/" target="_blank" rel="noopener">Abrir ChampiLeaks ↗<small>requiere cuenta institucional</small></a>
+      </div>
       <div class="pg pg-photos n1">
         <figure class="print diagram dash-fig"><img class="dash-shot" data-src="media/champileaks-dashboard.jpg" alt="Captura del Dashboard Global de ChampiLeaks" hidden>
           <div class="dash" id="dash" role="img" aria-label="Animación del Dashboard Global de ChampiLeaks: 370,433 seguidores, engagement promedio de 1.42% y desglose por red social">
@@ -360,37 +413,28 @@
           </div>
         </figure>
       </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>C</b>Inteligencia digital</span><span class="num">~60,000 datos</span></div>
-        <h3>ChampiLeaks</h3>
-        <p class="pg-role">Proyecto propio de inteligencia digital</p>
-        <p>Reúne 89 cuentas de 32 colegios maristas en Facebook, Instagram y TikTok y convierte cerca de 60,000 datos en decisiones de comunicación.</p>
-        <dl class="case">
-          <div><dt>Qué hace</dt><dd>Audiencias y riesgo, contenidos que funcionan, comentarios, mapa de México, comparador de colegios y modelos que mejoran con cada captura mensual.</dd></div>
-          <div><dt>Acceso</dt><dd>En producción, con cuenta institucional y roles: dirección ve toda la red; cada colegio, solo lo suyo.</dd></div>
-          <div><dt>Herramientas</dt><dd>Python, IA, Streamlit y Supabase (PostgreSQL).</dd></div>
-        </dl>
-        <a class="pg-out" href="https://champileaks.streamlit.app/" target="_blank" rel="noopener">Abrir ChampiLeaks ↗<small>requiere cuenta institucional</small></a>
-      </div>
     </article>
     <!-- C2 -->
     <article class="spread" data-line="C" data-title="ChampiAwards">
-      <div class="pg pg-photos n1">
-        <figure class="print award-print"><div class="award3d" id="award3d"><p class="award-hint">Arrastra para girar la estatuilla</p></div><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
-      </div>
-      <div class="pg pg-text">
-        <div class="pg-meta"><span><b>C</b>Reconocimientos</span><span>Concepto y organización</span></div>
+      <header class="caso-hero">
+        <div class="caso-fondo" aria-hidden="true"></div>
+        <div class="pg-meta"><b>Datos y tecnología</b><span>Reconocimientos</span><span>Concepto y organización</span></div>
         <h3>ChampiAwards</h3>
         <p class="pg-role">Concepto, selección y organización</p>
+      </header>
+      <div class="pg pg-text">
         <p>Codiseñé el concepto y la selección de los ChampiAwards y la organización en colaboración con el equipo de comunicación central. También generé la animación de la estatuilla a partir de su modelo 3D.</p>
         <dl class="facts words">
           <div><dt>con el equipo de comunicación central</dt><dd>Concepto y selección</dd></div>
           <div><dt>a partir del modelo 3D de la estatuilla</dt><dd>Animación</dd></div>
         </dl>
       </div>
+      <div class="pg pg-photos n1">
+        <figure class="print award-print"><div class="award3d" id="award3d"><p class="award-hint">Arrastra para girar la estatuilla</p></div><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
+      </div>
     </article>
   </div>
-  <a class="next-view" href="#intenza"><div><span>Siguiente</span><b>INTENZA Color</b></div><i aria-hidden="true">→</i></a>
+  <a class="next-view" id="casoSig" href="#intenza"><div><span></span><b></b></div><i aria-hidden="true">→</i></a>
   </div>
 </section>
 
