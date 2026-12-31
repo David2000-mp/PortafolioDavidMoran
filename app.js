@@ -89,12 +89,20 @@
     document.dispatchEvent(new CustomEvent('spread', { detail: spreads[i] }));
     if (enFicha()) history.replaceState(null, '', '#proyectos/' + slugs[i]);
   }
+  /* las imágenes de una vista se piden al abrirla; las de cada ficha, al abrir la ficha */
+  function cargar(raiz) {
+    $$('img[data-src], video[data-poster]', raiz).forEach(m => {
+      if (raiz === album && m.closest('.spread')) return;
+      if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); }
+      if (m.dataset.poster) { m.poster = m.dataset.poster; m.removeAttribute('data-poster'); }
+    });
+  }
   function go(j) {
     if (j < 0 || j >= N) return;
-    paint(j); scrollTo({ top: 0, behavior: 'instant' });
+    cargar(spreads[j]); paint(j); scrollTo({ top: 0, behavior: 'instant' });
     /* la portada de la ficha es el mismo fondo que tenía en la cartelera */
     const f = $('.caso-fondo', spreads[j]);
-    if (!f.firstChild) { f.append(cartelera.fondo(slugs[j])); $$('video', f).forEach(v => alVer.observe(v)); }
+    if (!f.firstChild) { f.append(cartelera.fondo(slugs[j])); $$('video', f).forEach(v => verVideo.observe(v)); }
   }
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
@@ -103,10 +111,16 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  /* videos y gráficas solo se mueven mientras están a la vista */
+  /* decodificar muchos videos a la vez cuesta: solo corren los cuatro que más se ven (dos en el celular) */
+  const aLaVista = new Map(), MAX_VIDEOS = matchMedia('(max-width: 760px)').matches ? 2 : 4;
+  const verVideo = new IntersectionObserver(es => {
+    es.forEach(({ target: t, intersectionRatio: r }) => { if (r >= .25) aLaVista.set(t, r); else { aLaVista.delete(t); t.pause(); } });
+    if (reduce) return;
+    [...aLaVista].sort((a, b) => b[1] - a[1]).forEach(([t], k) => { if (k >= MAX_VIDEOS) t.pause(); else if (t.paused) t.play().catch(() => {}); });
+  }, { threshold: [0, .25, .5, .75, 1] });
+  /* las gráficas se animan al quedar a la vista */
   const alVer = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting: si }) => {
-    if (t.tagName === 'VIDEO') si && !reduce ? t.play().catch(() => {}) : t.pause();
-    else if (t === cf) { if (si) playCf(); }
+    if (t === cf) { if (si) playCf(); }
     else si ? playDash(t, true) : stopDash(t);
   }), { threshold: .25 });
   paint(0);
@@ -139,7 +153,8 @@
   /* tablero de ChampiLeaks y resultados del cineforo: se animan al llegar a su página */
   const dash = dashSrc, cf = $('#cineforo');
   function playCf() { cf.classList.remove('play'); void cf.offsetWidth; cf.classList.add('play'); $$('.cf-big b', cf).forEach(b => countUp(b, 1600)); }
-  $$('.pg-photos video').concat(dash, cf).forEach(x => alVer.observe(x));
+  $$('.pg-photos video').forEach(x => verVideo.observe(x));
+  [].concat(dash, cf).forEach(x => alVer.observe(x));
 
   /* ---------------- cartelera de proyectos ----------------
      Señalar un proyecto (cursor, teclado, rueda o dedo) cambia el fondo; abrirlo lleva a su ficha. Sola avanza cada 6.5 s:
@@ -342,9 +357,9 @@
   (function vitrina() {
     const box = $('#vitrina'); if (!box) return;
     const data = [
-      { y: 2019, type: 'premio', t: 'Primer lugar', p: 'Noveno Concurso Nacional de Fotografía de Derechos Humanos, Ciudad de México', s: 'Fotografía: Mírate en mis ojos', img: 'media/foto-mirate.jpg', alt: 'Mírate en mis ojos, retrato en blanco y negro' },
-      { y: 2019, type: 'publicacion', t: 'Publicación', p: 'Matices, Zeitschrift zu Lateinamerika, Spanien und Portugal', s: 'Revista', img: 'media/matices.jpg', alt: 'Portada de Matices', contain: true },
-      { y: 2021, type: 'premio', t: 'Mejor documental', p: 'Festival Internacional de Cine Comunitario, El Salvador', s: 'Documental: Raíces', img: 'media/raices.jpg', alt: 'Cartel de Raíces' },
+      { y: 2019, type: 'premio', t: 'Primer lugar', p: 'Noveno Concurso Nacional de Fotografía de Derechos Humanos, Ciudad de México', s: 'Fotografía: Mírate en mis ojos', img: 'media/foto-mirate.webp', alt: 'Mírate en mis ojos, retrato en blanco y negro' },
+      { y: 2019, type: 'publicacion', t: 'Publicación', p: 'Matices, Zeitschrift zu Lateinamerika, Spanien und Portugal', s: 'Revista', img: 'media/matices.webp', alt: 'Portada de Matices', contain: true },
+      { y: 2021, type: 'premio', t: 'Mejor documental', p: 'Festival Internacional de Cine Comunitario, El Salvador', s: 'Documental: Raíces', img: 'media/raices.webp', alt: 'Cartel de Raíces' },
       { y: 2022, type: 'premio', t: 'Mención honorífica', p: 'The Fear Fair Film Festival, Las Vegas', s: 'Cine' },
       { y: 2022, type: 'publicacion', t: 'Publicación', p: 'Revista Ágora, COLMEX, Ciudad de México', s: 'Revista' }
     ];
@@ -529,7 +544,7 @@
   /* ---------------- sala de cine ---------------- */
   (function cine() {
     const theater = $('.theater'); if (!theater) return;
-    const FILMS = [{"id": "caracol", "t": "El camino del caracol", "yt": "AyXnP10dirg", "y": "2026", "d": "", "r": "Dirección, guion y montaje", "tr": "media/documental.mp4", "po": "media/caracol-2.jpg", "syn": "Primer documental de la Provincia Marista de México Central: una conversación sobre el Buen Vivir y el cuidado de la Casa Común."}, {"id": "raices", "t": "Raíces", "yt": "oLh7a1mBWBg", "y": "2022", "d": "10:52", "r": "Dirección, guion y fotografía", "tr": "media/raices-avance.mp4", "po": "media/raices.jpg", "syn": "Un documental sobre la tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario, El Salvador."}, {"id": "maestros", "t": "Los maestros", "yt": "19xK-XsL2qA", "y": "2019", "d": "9:01", "r": "Ópera prima", "tr": "media/maestros-avance.mp4", "po": "media/maestros-2.jpg", "syn": "Cómo se viven el amor y la muerte en un asilo de ancianos, contado por quienes lo habitan."}];
+    const FILMS = [{"id": "caracol", "t": "El camino del caracol", "yt": "AyXnP10dirg", "y": "2026", "d": "", "r": "Dirección, guion y montaje", "tr": "media/documental.mp4", "po": "media/caracol-2.webp", "syn": "Primer documental de la Provincia Marista de México Central: una conversación sobre el Buen Vivir y el cuidado de la Casa Común."}, {"id": "raices", "t": "Raíces", "yt": "oLh7a1mBWBg", "y": "2022", "d": "10:52", "r": "Dirección, guion y fotografía", "tr": "media/raices-avance.mp4", "po": "media/raices.webp", "syn": "Un documental sobre la tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario, El Salvador."}, {"id": "maestros", "t": "Los maestros", "yt": "19xK-XsL2qA", "y": "2019", "d": "9:01", "r": "Ópera prima", "tr": "media/maestros-avance.mp4", "po": "media/maestros-2.webp", "syn": "Cómo se viven el amor y la muerte en un asilo de ancianos, contado por quienes lo habitan."}];
     const screen = $('#screen'), trailer = $('#trailer'), ui = $('#screenUi'), player = $('#player'), leader = $('#leader'), leaderN = $('#leaderN');
     const tickets = $$('.ticket'), beam = $('#beam'), bctx = beam.getContext('2d');
     let cur = 0, timers = [], braf = 0, dust = [];
@@ -599,7 +614,7 @@
   function showView(v, target) {
     const changed = v.dataset.view !== viewName || !v.classList.contains('is-on');
     if (changed) {
-      $$('img[data-src], video[data-poster]', v).forEach(m => { if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } if (m.dataset.poster) { m.poster = m.dataset.poster; m.removeAttribute('data-poster'); } });
+      cargar(v);
       views.forEach(x => x.classList.toggle('is-on', x === v));
       viewName = v.dataset.view;
       scrollTo({ top: 0, behavior: 'instant' });

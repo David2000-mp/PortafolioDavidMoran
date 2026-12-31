@@ -31,7 +31,7 @@ export function init(hero) {
   win.position.set(5.2, 1.9, -11);
   win.rotation.set(-.06, -.5, .03);
   scene.add(win);
-  loadTex('media/intenza-1.jpg', renderer).then(t => { if (!t || dead) return; shot.map = t; shot.color.set(0xffffff); shot.needsUpdate = true; });
+  loadTex('media/intenza-1.webp', renderer).then(t => { if (!t || dead) return; shot.map = t; shot.color.set(0xffffff); shot.needsUpdate = true; });
 
   /* partículas que suben despacio */
   const n = isMobile ? 220 : 520;

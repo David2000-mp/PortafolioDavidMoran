@@ -8,13 +8,15 @@
 ## Dónde van tus archivos
 Todo va en la carpeta `media/` con estos nombres exactos. Mientras falte un archivo, su espacio muestra una guía punteada.
 
+La página pide las imágenes en `.webp` cuando existe esa versión (pesa menos); los `.jpg` del mismo nombre quedan como originales. Si cambias una foto, genera también su `.webp`. Vercel guarda `media/` un día en caché (`vercel.json`): para ver un cambio al momento, usa un nombre de archivo nuevo.
+
 | Archivo | Dónde aparece | Estado |
 |---|---|---|
 | portada.mp4 / .webm / .jpg | Portada | Incluido |
 | clips/*.mp4 + .jpg | Fragmentos en bucle de las fichas y la cartelera de Proyectos | Incluidos |
 | tecnologia.mp4 | Fondo de la cartelera de Proyectos | Incluidos |
 | (Datos) | Disciplina: Datos | Animación hecha en código, no lleva archivo |
-| caracol-1/2/3.jpg | Álbum: El camino del caracol | Incluidos |
+| caracol-1/2.jpg | Álbum: El camino del caracol | Incluidos |
 | raices.jpg | Álbum: Raíces | Incluido |
 | foto-*.jpg | Álbum: Retrato, Territorio y Escena; reconocimientos | Incluidos |
 | matices.jpg | Reconocimientos: publicación en Matices | Incluido |

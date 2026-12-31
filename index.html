@@ -65,9 +65,9 @@
   <header class="hero" id="inicio">
     <div class="hero-scroll" style="position:absolute;inset:0">
       <div class="slot is-empty" data-video>
-        <video muted loop playsinline autoplay preload="auto" poster="media/portada.jpg" aria-label="Fragmento del reel de David Morán Pérez"></video>
-        <!-- la fuente se elige antes de descargar nada: el celular ya no baja también la versión de escritorio -->
-        <script>(function(){var v=document.currentScript.previousElementSibling;v.innerHTML=matchMedia('(max-width: 760px)').matches?'<source src="media/portada-movil.mp4" type="video/mp4">':'<source src="media/portada.webm" type="video/webm"><source src="media/portada.mp4" type="video/mp4">';v.load();})();</script>
+        <video muted loop playsinline autoplay preload="auto" poster="media/portada.webp" aria-label="Fragmento del reel de David Morán Pérez"></video>
+        <!-- la fuente se elige antes de descargar nada: el celular no baja la versión de escritorio, y un enlace directo a otra sección no baja ninguna (load() ignora preload=none, por eso ahí no se llama) -->
+        <script>(function(){var v=document.currentScript.previousElementSibling,fuera=location.hash&&location.hash!=='#inicio';if(fuera){v.autoplay=false;v.preload='none'}v.innerHTML=matchMedia('(max-width: 760px)').matches?'<source src="media/portada-movil.mp4" type="video/mp4">':'<source src="media/portada.webm" type="video/webm"><source src="media/portada.mp4" type="video/mp4">';if(!fuera)v.load();})();</script>
         <div class="slot-hint"><b>Video de portada</b>16:9, 10 a 20 s, sin audio<code>media/portada.mp4</code></div>
       </div>
     </div>
@@ -94,30 +94,30 @@
       </div>
       <div class="tunel" id="tunel" data-step="14" data-p=".5" data-r=".78" data-d=".9" data-a="1.45" data-max="100" data-m="24,.55,1.5,.86,2.05" role="region" aria-label="Túnel de imágenes de proyectos. Arrastra, desliza de lado o usa las flechas." tabindex="0">
       <ul class="tunel-ring" id="tunelRing">
-        <li data-v="media/tunel/v-raices-a.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-raices-a.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-pared-roja.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
-        <li data-v="media/tunel/v-maestros-a.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-maestros-a.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-mirate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Mírate en mis ojos</span></a></li>
-        <li><a href="#proyectos/voluntariadomx" draggable="false"><img data-tunel="media/tunel/voluntariadomx-1.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
-        <li data-v="media/tunel/v-champi.mp4"><a href="#proyectos/champiawards" draggable="false"><img data-tunel="media/tunel/v-champi.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>ChampiAwards</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-laguna.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-tatuaje-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-pescador.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li data-v="media/tunel/v-raices-a.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-raices-a.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-pared-roja.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-1.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
+        <li data-v="media/tunel/v-maestros-a.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-maestros-a.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-mirate.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Mírate en mis ojos</span></a></li>
+        <li><a href="#proyectos/voluntariadomx" draggable="false"><img data-tunel="media/tunel/voluntariadomx-1.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li data-v="media/tunel/v-champi.mp4"><a href="#proyectos/champiawards" draggable="false"><img data-tunel="media/tunel/v-champi.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>ChampiAwards</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-laguna.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-tatuaje-2.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-2.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-pescador.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
         <li data-v="media/tunel/v-maristas.mp4"><a href="#proyectos/provincia-marista-de-mexico-central" draggable="false"><img data-tunel="media/tunel/v-maristas.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Provincia Marista</span></a></li>
-        <li><a href="#proyectos/el-camino-del-caracol" draggable="false"><img data-tunel="media/tunel/caracol-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-biblioteca.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li data-v="media/tunel/v-raices-b.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-raices-b.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-retrato-humo.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-3.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-skate.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li data-v="media/tunel/v-maestros-b.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-maestros-b.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-noche.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#proyectos/voluntariadomx" draggable="false"><img data-tunel="media/tunel/voluntariadomx-2.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
+        <li><a href="#proyectos/el-camino-del-caracol" draggable="false"><img data-tunel="media/tunel/caracol-2.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>El camino del caracol</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-biblioteca.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li data-v="media/tunel/v-raices-b.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-raices-b.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Raíces</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-retrato-humo.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#intenza" draggable="false"><img data-tunel="media/tunel/intenza-3.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>INTENZA</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-skate.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li data-v="media/tunel/v-maestros-b.mp4"><a href="#cine" draggable="false"><img data-tunel="media/tunel/v-maestros-b.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Los maestros</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-noche.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#proyectos/voluntariadomx" draggable="false"><img data-tunel="media/tunel/voluntariadomx-2.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>VoluntariadoMx</span></a></li>
         <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-concierto.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-invernadero.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
-        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.jpg" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-invernadero.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
+        <li><a href="#galeria" draggable="false"><img data-tunel="media/tunel/foto-rio.webp" alt="" width="360" height="480" loading="lazy" decoding="async" draggable="false"><span>Fotografía</span></a></li>
       </ul>
       </div>
       <div class="tunel-foot"><p class="tunel-tip">Arrastra para recorrer · Toca una imagen para abrir su proyecto</p><button type="button" class="pill-sm" id="tunelPause" aria-pressed="false" aria-controls="tunel">Pausar giro</button><a class="btn btn-acid" href="#proyectos">Ver todos los proyectos</a></div>
@@ -151,25 +151,25 @@
         <h3 id="areaA">Audiovisual</h3>
         <ul>
           <li data-line="A" data-rol="Dirección, guion y montaje" data-txt="El Buen Vivir contado desde la red marista. Lo vieron más de 900 estudiantes." data-v="media/clips/caracol-canal.mp4" data-i="media/clips/caracol-canal.jpg"><a href="#proyectos/el-camino-del-caracol"><span class="pj-nom">El camino del caracol</span><small>Documental · 2026</small></a></li>
-          <li data-line="A" data-rol="Dirección, guion y fotografía" data-txt="La tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario." data-v="media/clips/raices-sol.mp4" data-i="media/clips/raices-sol.jpg"><a href="#proyectos/raices"><span class="pj-nom">Raíces</span><small>Documental · 10 min</small></a></li>
-          <li data-line="A" data-rol="Ópera prima · Dirección y edición" data-txt="El amor y la muerte en un asilo de ancianos, contados por quienes lo habitan." data-v="media/clips/maestros-sombrero.mp4" data-i="media/clips/maestros-sombrero.jpg"><a href="#proyectos/los-maestros"><span class="pj-nom">Los maestros</span><small>Documental · 2019</small></a></li>
+          <li data-line="A" data-rol="Dirección, guion y fotografía" data-txt="La tierra y quienes la trabajan. Mejor documental en el Festival Internacional de Cine Comunitario." data-v="media/clips/raices-sol.mp4" data-i="media/clips/raices-sol.webp"><a href="#proyectos/raices"><span class="pj-nom">Raíces</span><small>Documental · 10 min</small></a></li>
+          <li data-line="A" data-rol="Ópera prima · Dirección y edición" data-txt="El amor y la muerte en un asilo de ancianos, contados por quienes lo habitan." data-v="media/clips/maestros-sombrero.mp4" data-i="media/clips/maestros-sombrero.webp"><a href="#proyectos/los-maestros"><span class="pj-nom">Los maestros</span><small>Documental · 2019</small></a></li>
         </ul>
       </section>
       <section class="pj-area" data-line="B" aria-labelledby="areaB">
         <h3 id="areaB">Comunicación</h3>
         <ul>
-          <li data-line="B" data-rol="Productor de Contenidos y Análisis Digital" data-txt="Video, campañas nacionales y análisis de audiencias para una red educativa." data-v="media/clips/maristas-danza.mp4" data-i="media/clips/maristas-danza.jpg"><a href="#proyectos/provincia-marista-de-mexico-central"><span class="pj-nom">Provincia Marista</span><small>Comunicación · 2023 a hoy</small></a></li>
+          <li data-line="B" data-rol="Productor de Contenidos y Análisis Digital" data-txt="Video, campañas nacionales y análisis de audiencias para una red educativa." data-v="media/clips/maristas-danza.mp4" data-i="media/clips/maristas-danza.webp"><a href="#proyectos/provincia-marista-de-mexico-central"><span class="pj-nom">Provincia Marista</span><small>Comunicación · 2023 a hoy</small></a></li>
           <li data-line="B" data-rol="Equipo organizador · Capacitación" data-txt="El encuentro de comunicación de la red marista." data-v="media/clips/conecta-lectura.mp4" data-i="media/clips/conecta-lectura.jpg"><a href="#proyectos/conecta"><span class="pj-nom">Conecta +</span><small>Encuentro nacional · 2026</small></a></li>
-          <li data-line="B" data-rol="Coordinador de Comunicación" data-txt="Identidad y campañas para una red de casas de acogida para personas migrantes." data-i="media/voluntariadomx-3.jpg media/voluntariadomx-2.jpg media/voluntariadomx-4.jpg" data-piezas><a href="#proyectos/voluntariadomx"><span class="pj-nom">VoluntariadoMx</span><small>Impacto social · 2021 a 2024</small></a></li>
-          <li data-line="B" data-rol="Asesor de Comunicación, La Guajira, Colombia" data-txt="Estrategia de comunicación y monitoreo de medios en un contexto fronterizo." data-i="media/guajira-1.jpg"><a href="#proyectos/corazon-sin-fronteras"><span class="pj-nom">Corazón Sin Fronteras</span><small>Impacto social · 2024 a 2025</small></a></li>
+          <li data-line="B" data-rol="Coordinador de Comunicación" data-txt="Identidad y campañas para una red de casas de acogida para personas migrantes." data-i="media/voluntariadomx-3.webp media/voluntariadomx-2.webp media/voluntariadomx-4.webp" data-piezas><a href="#proyectos/voluntariadomx"><span class="pj-nom">VoluntariadoMx</span><small>Impacto social · 2021 a 2024</small></a></li>
+          <li data-line="B" data-rol="Asesor de Comunicación, La Guajira, Colombia" data-txt="Estrategia de comunicación y monitoreo de medios en un contexto fronterizo." data-i="media/guajira-1.webp"><a href="#proyectos/corazon-sin-fronteras"><span class="pj-nom">Corazón Sin Fronteras</span><small>Impacto social · 2024 a 2025</small></a></li>
         </ul>
       </section>
       <section class="pj-area" data-line="C" aria-labelledby="areaC">
         <h3 id="areaC">Datos y tecnología</h3>
         <ul>
-          <li data-line="C" data-rol="Proyecto propio" data-txt="89 cuentas de redes de 32 colegios convertidas en decisiones de comunicación." data-i="media/champileaks-dashboard.jpg" data-piezas><a href="#proyectos/champileaks"><span class="pj-nom">ChampiLeaks</span><small>Inteligencia digital</small></a></li>
-          <li data-line="C" data-rol="Diseño y programación" data-txt="Un estudio de color para cine y foto que trabaja en vivo con DaVinci Resolve y Premiere Pro." data-i="media/intenza-1.jpg" data-piezas><a href="#intenza"><span class="pj-nom">INTENZA Color</span><small>Software propio · v4.0.0</small></a></li>
-          <li data-line="C" data-rol="Concepto, selección y organización" data-txt="Los premios de comunicación de la red y la animación 3D de su estatuilla." data-v="media/tecnologia.mp4" data-i="media/tecnologia-poster.jpg"><a href="#proyectos/champiawards"><span class="pj-nom">ChampiAwards</span><small>Reconocimientos · 3D</small></a></li>
+          <li data-line="C" data-rol="Proyecto propio" data-txt="89 cuentas de redes de 32 colegios convertidas en decisiones de comunicación." data-i="media/champileaks-dashboard.webp" data-piezas><a href="#proyectos/champileaks"><span class="pj-nom">ChampiLeaks</span><small>Inteligencia digital</small></a></li>
+          <li data-line="C" data-rol="Diseño y programación" data-txt="Un estudio de color para cine y foto que trabaja en vivo con DaVinci Resolve y Premiere Pro." data-i="media/intenza-1.webp" data-piezas><a href="#intenza"><span class="pj-nom">INTENZA Color</span><small>Software propio · v4.0.0</small></a></li>
+          <li data-line="C" data-rol="Concepto, selección y organización" data-txt="Los premios de comunicación de la red y la animación 3D de su estatuilla." data-v="media/tecnologia.mp4" data-i="media/tecnologia-poster.webp"><a href="#proyectos/champiawards"><span class="pj-nom">ChampiAwards</span><small>Reconocimientos · 3D</small></a></li>
         </ul>
       </section>
     </div>
@@ -209,12 +209,12 @@
         <p class="note">Coguion: Rocío Espinosa y Javier Dimas Sánchez. Comontaje: Valentina Puerto Villamizar. Cifras del cineforo al 12 de octubre de 2026.</p>
       </div>
       <div class="pg pg-photos n7">
-        <figure class="print" style="--r:1.326"><div class="slot is-empty"><img data-src="media/caracol-1.jpg" alt="Proyección de El camino del caracol en un auditorio lleno de estudiantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Proyección</b><code>media/caracol-1.jpg</code></div></div></figure>
-        <figure class="print tall" style="--r:0.647"><div class="slot is-empty"><img data-src="media/caracol-2.jpg" alt="Cartel de El camino del caracol: un caracol sobre una figura de colores" loading="lazy" decoding="async"><div class="slot-hint"><b>Cartel</b><code>media/caracol-2.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.326"><div class="slot is-empty"><img data-src="media/caracol-1.webp" alt="Proyección de El camino del caracol en un auditorio lleno de estudiantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Proyección</b><code>media/caracol-1.webp</code></div></div></figure>
+        <figure class="print tall" style="--r:0.647"><div class="slot is-empty"><img data-src="media/caracol-2.webp" alt="Cartel de El camino del caracol: un caracol sobre una figura de colores" loading="lazy" decoding="async"><div class="slot-hint"><b>Cartel</b><code>media/caracol-2.webp</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-chinampas.mp4" data-poster="media/clips/caracol-chinampas.jpg" muted loop playsinline preload="none" aria-label="Vista aérea de canales y chinampas, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-chinampas.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-composta.mp4" data-poster="media/clips/caracol-composta.jpg" muted loop playsinline preload="none" aria-label="Personas trabajando la tierra, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-composta.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-estanque.mp4" data-poster="media/clips/caracol-estanque.jpg" muted loop playsinline preload="none" aria-label="Estanque entre árboles, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-estanque.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-columnas.mp4" data-poster="media/clips/caracol-columnas.jpg" muted loop playsinline preload="none" aria-label="Dos personas caminan por un patio de columnas azules, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-columnas.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/caracol-columnas.mp4" data-poster="media/clips/caracol-columnas.webp" muted loop playsinline preload="none" aria-label="Dos personas caminan por un patio de columnas azules, fragmento de El camino del caracol"></video><div class="slot-hint"><code>media/clips/caracol-columnas.mp4</code></div></div></figure>
         <figure class="print diagram"><div class="cf" id="cineforo" role="img" aria-label="Resultados del cineforo: 1,026 respuestas, calificación promedio de 4.45 de 5, 90.5% lo calificó con 4 o 5 estrellas. El Monstruo más mencionado fue la contaminación.">
           <div class="cf-big">
             <div><b data-to="1026">1,026</b><span>respuestas en 12 días</span></div>
@@ -246,11 +246,11 @@
         </dl>
       </div>
       <div class="pg pg-photos n6">
-        <figure class="print" style="--r:1.462"><div class="slot is-empty"><img data-src="media/raices.jpg" alt="Cartel de Raíces, un filme de David Morán" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.462"><div class="slot is-empty"><img data-src="media/raices.webp" alt="Cartel de Raíces, un filme de David Morán" loading="lazy" decoding="async"><div class="slot-hint"><code>media/raices.webp</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-camino.mp4" data-poster="media/clips/raices-camino.jpg" muted loop playsinline preload="none" aria-label="Un triciclo recorre un camino entre el campo visto desde el aire, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-camino.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-manos.mp4" data-poster="media/clips/raices-manos.jpg" muted loop playsinline preload="none" aria-label="Manos de un campesino, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-manos.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-manos.mp4" data-poster="media/clips/raices-manos.webp" muted loop playsinline preload="none" aria-label="Manos de un campesino, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-manos.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-arboles.mp4" data-poster="media/clips/raices-arboles.jpg" muted loop playsinline preload="none" aria-label="Alguien en triciclo avanza entre árboles altos, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-arboles.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-lago.mp4" data-poster="media/clips/raices-lago.jpg" muted loop playsinline preload="none" aria-label="El sol sobre el lago, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-lago.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-lago.mp4" data-poster="media/clips/raices-lago.webp" muted loop playsinline preload="none" aria-label="El sol sobre el lago, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-lago.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/raices-raiz.mp4" data-poster="media/clips/raices-raiz.jpg" muted loop playsinline preload="none" aria-label="Copa de un árbol vista desde abajo, fragmento de Raíces"></video><div class="slot-hint"><code>media/clips/raices-raiz.mp4</code></div></div></figure>
       </div>
     </article>
@@ -271,10 +271,10 @@
         </dl>
       </div>
       <div class="pg pg-photos n4">
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-sonrisa.mp4" data-poster="media/clips/maestros-sonrisa.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor sonríe a cámara, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-sonrisa.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-pano.mp4" data-poster="media/clips/maestros-pano.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor con pañoleta aplaude y ríe, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-pano.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-anillo.mp4" data-poster="media/clips/maestros-anillo.jpg" muted loop playsinline preload="none" aria-label="Manos con un anillo, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-anillo.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-risa.mp4" data-poster="media/clips/maestros-risa.jpg" muted loop playsinline preload="none" aria-label="Una persona mayor suelta una carcajada, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-risa.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-sonrisa.mp4" data-poster="media/clips/maestros-sonrisa.webp" muted loop playsinline preload="none" aria-label="Una persona mayor sonríe a cámara, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-sonrisa.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-pano.mp4" data-poster="media/clips/maestros-pano.webp" muted loop playsinline preload="none" aria-label="Una persona mayor con pañoleta aplaude y ríe, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-pano.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-anillo.mp4" data-poster="media/clips/maestros-anillo.webp" muted loop playsinline preload="none" aria-label="Manos con un anillo, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-anillo.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.850"><div class="slot is-empty" data-video><video src="media/clips/maestros-risa.mp4" data-poster="media/clips/maestros-risa.webp" muted loop playsinline preload="none" aria-label="Una persona mayor suelta una carcajada, fragmento de Los maestros"></video><div class="slot-hint"><code>media/clips/maestros-risa.mp4</code></div></div></figure>
       </div>
     </article>
     <!-- B1 -->
@@ -298,9 +298,9 @@
         <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-banda.mp4" data-poster="media/clips/maristas-banda.jpg" muted loop playsinline preload="none" aria-label="Banda de guerra en el patio de la escuela de Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-banda.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-ims.mp4" data-poster="media/clips/maristas-ims.jpg" muted loop playsinline preload="none" aria-label="Vista aérea del Instituto México Secundaria"></video><div class="slot-hint"><code>media/clips/maristas-ims.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-portero.mp4" data-poster="media/clips/maristas-portero.jpg" muted loop playsinline preload="none" aria-label="La portería, de espaldas, en un partido de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-portero.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-basquet.mp4" data-poster="media/clips/maristas-basquet.jpg" muted loop playsinline preload="none" aria-label="Partido de basquetbol de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-basquet.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-voley.mp4" data-poster="media/clips/maristas-voley.jpg" muted loop playsinline preload="none" aria-label="Partido de voleibol visto desde la espalda de quien juega de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-voley.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-guitarra.mp4" data-poster="media/clips/maristas-guitarra.jpg" muted loop playsinline preload="none" aria-label="Clase de guitarra al aire libre en Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-guitarra.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-basquet.mp4" data-poster="media/clips/maristas-basquet.webp" muted loop playsinline preload="none" aria-label="Partido de basquetbol de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-basquet.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-voley.mp4" data-poster="media/clips/maristas-voley.webp" muted loop playsinline preload="none" aria-label="Partido de voleibol visto desde la espalda de quien juega de CODEMARU"></video><div class="slot-hint"><code>media/clips/maristas-voley.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/maristas-guitarra.mp4" data-poster="media/clips/maristas-guitarra.webp" muted loop playsinline preload="none" aria-label="Clase de guitarra al aire libre en Poza Rica"></video><div class="slot-hint"><code>media/clips/maristas-guitarra.mp4</code></div></div></figure>
       </div>
     </article>
     <!-- B1b -->
@@ -319,16 +319,16 @@
         </dl>
       </div>
       <div class="pg pg-photos n10">
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-1.jpg" alt="Asistentes de Conecta + atentos a una presentación" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-1.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/conecta-platica.mp4" data-poster="media/clips/conecta-platica.jpg" muted loop playsinline preload="none" aria-label="Asistentes de Conecta + platican durante una dinámica"></video><div class="slot-hint"><code>media/clips/conecta-platica.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-1.webp" alt="Asistentes de Conecta + atentos a una presentación" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-1.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/conecta-platica.mp4" data-poster="media/clips/conecta-platica.webp" muted loop playsinline preload="none" aria-label="Asistentes de Conecta + platican durante una dinámica"></video><div class="slot-hint"><code>media/clips/conecta-platica.mp4</code></div></div></figure>
         <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/conecta-lectura.mp4" data-poster="media/clips/conecta-lectura.jpg" muted loop playsinline preload="none" aria-label="Participantes de Conecta + leen y toman notas"></video><div class="slot-hint"><code>media/clips/conecta-lectura.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-2.jpg" alt="Participantes de pie celebrando en Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-2.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-3.jpg" alt="Asistentes con las manos arriba durante una dinámica" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-3.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-8.jpg" alt="Mesa de trabajo durante Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-8.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-6.jpg" alt="Participantes alrededor de una mesa con tarjetas" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-6.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-7.jpg" alt="Asistente sonriendo con una tarjeta en la mano" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-7.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-2.webp" alt="Participantes de pie celebrando en Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-2.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-3.webp" alt="Asistentes con las manos arriba durante una dinámica" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-3.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-8.webp" alt="Mesa de trabajo durante Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-8.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-6.webp" alt="Participantes alrededor de una mesa con tarjetas" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-6.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-7.webp" alt="Asistente sonriendo con una tarjeta en la mano" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-7.webp</code></div></div></figure>
         <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-4.jpg" alt="Foto grupal de los asistentes a Conecta +" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-4.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-5.jpg" alt="Equipo de Conecta + en un patio" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-5.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.500"><div class="slot is-empty"><img data-src="media/conecta-5.webp" alt="Equipo de Conecta + en un patio" loading="lazy" decoding="async"><div class="slot-hint"><code>media/conecta-5.webp</code></div></div></figure>
       </div>
     </article>
     <!-- B2 -->
@@ -347,13 +347,13 @@
         </dl>
       </div>
       <div class="pg pg-photos n7">
-        <figure class="print" style="--r:1.544"><div class="slot is-empty"><img data-src="media/voluntariadomx-3.jpg" alt="Cartel de la segunda convocatoria de voluntariado con personas migrantes en Tapachula" loading="lazy" decoding="async"><div class="slot-hint"><b>Convocatoria</b><code>media/voluntariadomx-3.jpg</code></div></div></figure>
-        <figure class="print" style="--r:0.879"><div class="slot is-empty"><img data-src="media/voluntariadomx-1.jpg" alt="Logotipo de VoluntariadoMx: un faro sobre fondo amarillo" loading="lazy" decoding="async"><div class="slot-hint"><b>Identidad</b><code>media/voluntariadomx-1.jpg</code></div></div></figure>
-        <figure class="print tall" style="--r:1.408"><div class="slot is-empty"><img data-src="media/voluntariadomx-2.jpg" alt="Cartel Actúa hoy: haz voluntariado con personas migrantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Campaña</b><code>media/voluntariadomx-2.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/voluntariadomx-4.jpg" alt="Pieza para redes Ping pong con Beto, encargado de voluntariado" loading="lazy" decoding="async"><div class="slot-hint"><b>Redes</b><code>media/voluntariadomx-4.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-escribe.mp4" data-poster="media/clips/voluntariado-escribe.jpg" muted loop playsinline preload="none" aria-label="Una persona toma notas en el jardín durante el encuentro de voluntariado"></video><div class="slot-hint"><code>media/clips/voluntariado-escribe.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-sesion.mp4" data-poster="media/clips/voluntariado-sesion.jpg" muted loop playsinline preload="none" aria-label="Sesión de formación de voluntariado en círculo"></video><div class="slot-hint"><code>media/clips/voluntariado-sesion.mp4</code></div></div></figure>
-        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-jardin.mp4" data-poster="media/clips/voluntariado-jardin.jpg" muted loop playsinline preload="none" aria-label="Personas voluntarias escuchan durante una sesión al aire libre"></video><div class="slot-hint"><code>media/clips/voluntariado-jardin.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.544"><div class="slot is-empty"><img data-src="media/voluntariadomx-3.webp" alt="Cartel de la segunda convocatoria de voluntariado con personas migrantes en Tapachula" loading="lazy" decoding="async"><div class="slot-hint"><b>Convocatoria</b><code>media/voluntariadomx-3.webp</code></div></div></figure>
+        <figure class="print" style="--r:0.879"><div class="slot is-empty"><img data-src="media/voluntariadomx-1.webp" alt="Logotipo de VoluntariadoMx: un faro sobre fondo amarillo" loading="lazy" decoding="async"><div class="slot-hint"><b>Identidad</b><code>media/voluntariadomx-1.webp</code></div></div></figure>
+        <figure class="print tall" style="--r:1.408"><div class="slot is-empty"><img data-src="media/voluntariadomx-2.webp" alt="Cartel Actúa hoy: haz voluntariado con personas migrantes" loading="lazy" decoding="async"><div class="slot-hint"><b>Campaña</b><code>media/voluntariadomx-2.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/voluntariadomx-4.webp" alt="Pieza para redes Ping pong con Beto, encargado de voluntariado" loading="lazy" decoding="async"><div class="slot-hint"><b>Redes</b><code>media/voluntariadomx-4.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-escribe.mp4" data-poster="media/clips/voluntariado-escribe.webp" muted loop playsinline preload="none" aria-label="Una persona toma notas en el jardín durante el encuentro de voluntariado"></video><div class="slot-hint"><code>media/clips/voluntariado-escribe.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-sesion.mp4" data-poster="media/clips/voluntariado-sesion.webp" muted loop playsinline preload="none" aria-label="Sesión de formación de voluntariado en círculo"></video><div class="slot-hint"><code>media/clips/voluntariado-sesion.mp4</code></div></div></figure>
+        <figure class="print" style="--r:1.778"><div class="slot is-empty" data-video><video src="media/clips/voluntariado-jardin.mp4" data-poster="media/clips/voluntariado-jardin.webp" muted loop playsinline preload="none" aria-label="Personas voluntarias escuchan durante una sesión al aire libre"></video><div class="slot-hint"><code>media/clips/voluntariado-jardin.mp4</code></div></div></figure>
       </div>
     </article>
     <!-- B3 -->
@@ -372,8 +372,8 @@
         </dl>
       </div>
       <div class="pg pg-photos n2">
-        <figure class="print" style="--r:1.268"><div class="slot is-empty"><img data-src="media/guajira-1.jpg" alt="Niñas y niños jugando con un balón en una cancha" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-1.jpg</code></div></div></figure>
-        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/guajira-2.jpg" alt="Dos niñas posando frente a un mural, en blanco y negro" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-2.jpg</code></div></div></figure>
+        <figure class="print" style="--r:1.268"><div class="slot is-empty"><img data-src="media/guajira-1.webp" alt="Niñas y niños jugando con un balón en una cancha" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-1.webp</code></div></div></figure>
+        <figure class="print" style="--r:1.000"><div class="slot is-empty"><img data-src="media/guajira-2.webp" alt="Dos niñas posando frente a un mural, en blanco y negro" loading="lazy" decoding="async"><div class="slot-hint"><b>La Guajira</b><code>media/guajira-2.webp</code></div></div></figure>
       </div>
     </article>
     <!-- C1 -->
@@ -394,7 +394,7 @@
         <a class="pg-out" href="https://champileaks.streamlit.app/" target="_blank" rel="noopener">Abrir ChampiLeaks ↗<small>requiere cuenta institucional</small></a>
       </div>
       <div class="pg pg-photos n1">
-        <figure class="print diagram dash-fig"><img class="dash-shot" data-src="media/champileaks-dashboard.jpg" alt="Captura del Dashboard Global de ChampiLeaks" hidden>
+        <figure class="print diagram dash-fig"><img class="dash-shot" data-src="media/champileaks-dashboard.webp" alt="Captura del Dashboard Global de ChampiLeaks" hidden>
           <div class="dash" id="dash" role="img" aria-label="Animación del Dashboard Global de ChampiLeaks: 370,433 seguidores, engagement promedio de 1.42% y desglose por red social">
             <aside class="dash-side" aria-hidden="true"><span class="lg"></span><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></aside>
             <div class="dash-main">
@@ -430,7 +430,7 @@
         </dl>
       </div>
       <div class="pg pg-photos n1">
-        <figure class="print award-print"><div class="award3d" id="award3d"><p class="award-hint">Arrastra para girar la estatuilla</p></div><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.jpg" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
+        <figure class="print award-print"><div class="award3d" id="award3d"><p class="award-hint">Arrastra para girar la estatuilla</p></div><div class="slot is-empty" data-video><video src="media/tecnologia.mp4" data-poster="media/tecnologia-poster.webp" muted loop playsinline preload="none" aria-label="Animación 3D de la estatuilla de ChampiAwards"></video><div class="slot-hint"><code>media/tecnologia.mp4</code></div></div></figure>
       </div>
     </article>
   </div>
@@ -445,12 +445,12 @@
     <div class="ix-copy">
       <p class="ix-kicker rv"><span class="ix-dot"></span>Software propio · v4.0.0</p>
       <h2 class="sr" id="ixTitle">INTENZA Color</h2>
-      <span class="ix-mark rv"><img class="ix-logo" src="media/intenza-logo-claro.png" alt="INTENZA, Independent Creative Software" width="501" height="128"><video class="ix-logo-v" data-v="media/intenza-revela.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>
+      <span class="ix-mark rv"><img class="ix-logo" src="media/intenza-logo-claro.png" loading="lazy" alt="INTENZA, Independent Creative Software" width="501" height="128"><video class="ix-logo-v" data-v="media/intenza-revela.mp4" muted playsinline preload="none" aria-hidden="true"></video></span>
       <p class="ix-lead rv">Diseñé y programé <b>INTENZA Color</b>, un estudio de color para cine y foto. Le das una referencia, encuentra el look de tu toma y lo envía en vivo a DaVinci Resolve y Premiere Pro.</p>
     </div>
       <figure class="ix-ba rv" id="ixBA" style="--x:50%">
-        <img src="media/intenza-antes.jpg" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" decoding="async">
-        <img class="ix-after" src="media/intenza-despues.jpg" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" decoding="async">
+        <img src="media/intenza-antes.webp" loading="lazy" alt="Toma original en log de cámara: retrato de un señor con sombrero frente a una casa, con colores lavados" width="840" height="472" decoding="async">
+        <img class="ix-after" src="media/intenza-despues.webp" loading="lazy" alt="La misma toma corregida con INTENZA Color: piel cálida, cielo y pasto con color, contraste de película" width="840" height="472" decoding="async">
         <span class="ix-tag l">Antes · log</span><span class="ix-tag r">Después · INTENZA</span>
         <span class="ix-handle" aria-hidden="true"><i>‹ ›</i></span>
         <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
@@ -482,7 +482,7 @@
     </div>
     <figure class="ixt-win rv">
       <div class="ixt-bar-top" aria-hidden="true"><i></i><i></i><i></i><span>INTENZA Color · PowerGrade</span></div>
-      <div class="ixt-view"><img id="ixTourImg" data-src="media/intenza-1.jpg" alt="Interfaz de INTENZA Color en modo PowerGrade: referencia y sugerencias a la izquierda, comparación antes y después al centro, ruedas HDR a la derecha y conexión con DaVinci Resolve y Premiere arriba" width="1920" height="822" decoding="async"><span class="ixt-ring" aria-hidden="true"></span></div>
+      <div class="ixt-view"><img id="ixTourImg" data-src="media/intenza-1.webp" alt="Interfaz de INTENZA Color en modo PowerGrade: referencia y sugerencias a la izquierda, comparación antes y después al centro, ruedas HDR a la derecha y conexión con DaVinci Resolve y Premiere arriba" width="1920" height="822" decoding="async"><span class="ixt-ring" aria-hidden="true"></span></div>
     </figure>
   </section>
   <div class="ixv-next"><a class="next-view" href="#galeria"><div><span>Siguiente</span><b>Galería de fotografía</b></div><i aria-hidden="true">→</i></a></div>
@@ -501,55 +501,55 @@
           <button type="button" class="btn-3d" id="museoBtn" hidden><span aria-hidden="true">◳</span> Explorar en 3D</button>
         </div>
       <figure class="obra" style="--h:76;--y:0;--ar:1.4010" data-i="0">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Mírate en mis ojos, obra 1"><img data-src="media/foto-mirate.jpg" alt="Mírate en mis ojos: retrato en blanco y negro de un hombre con tatuajes en el rostro" loading="lazy" width="863" height="616"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Mírate en mis ojos, obra 1"><img data-src="media/foto-mirate.webp" alt="Mírate en mis ojos: retrato en blanco y negro de un hombre con tatuajes en el rostro" loading="lazy" width="863" height="616"></button>
         <figcaption class="cedula r"><span class="no">01</span><b>Mírate en mis ojos</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span><em>2019 · Primer lugar, Noveno Concurso Nacional de Fotografía de Derechos Humanos</em></figcaption>
       </figure>
       <figure class="obra" style="--h:60;--y:-9;--ar:0.7059" data-i="1">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 2"><img data-src="media/foto-invernadero.jpg" alt="Retrato de una joven frente a un invernadero" loading="lazy" width="552" height="782"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 2"><img data-src="media/foto-invernadero.webp" alt="Retrato de una joven frente a un invernadero" loading="lazy" width="552" height="782"></button>
         <figcaption class="cedula l"><span class="no">02</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:70;--y:-5;--ar:0.9712" data-i="2">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 3"><img data-src="media/foto-pared-roja.jpg" alt="Mujer con blusa roja frente a un muro rojo" loading="lazy" width="775" height="798"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 3"><img data-src="media/foto-pared-roja.webp" alt="Mujer con blusa roja frente a un muro rojo" loading="lazy" width="775" height="798"></button>
         <figcaption class="cedula r"><span class="no">03</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:82;--y:3;--ar:0.5627" data-i="3">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: ¡Mira! En la sombra está escrito mi nombre, obra 4"><img data-src="media/foto-sombra.jpg" alt="¡Mira! En la sombra está escrito mi nombre: siluetas a contraluz y sus sombras largas" loading="lazy" width="1400" height="2488"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: ¡Mira! En la sombra está escrito mi nombre, obra 4"><img data-src="media/foto-sombra.webp" alt="¡Mira! En la sombra está escrito mi nombre: siluetas a contraluz y sus sombras largas" loading="lazy" width="1400" height="2488"></button>
         <figcaption class="cedula l"><span class="no">04</span><b>¡Mira! En la sombra está escrito mi nombre</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:62;--y:9;--ar:0.9835" data-i="4">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 5"><img data-src="media/foto-machete.jpg" alt="Mujer sosteniendo un machete frente a una pared de madera" loading="lazy" width="775" height="788"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 5"><img data-src="media/foto-machete.webp" alt="Mujer sosteniendo un machete frente a una pared de madera" loading="lazy" width="775" height="788"></button>
         <figcaption class="cedula r"><span class="no">05</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:72;--y:-6;--ar:0.7926" data-i="5">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 6"><img data-src="media/foto-tatuaje-2.jpg" alt="Retrato en blanco y negro de un hombre con un reloj tatuado en el cuello" loading="lazy" width="642" height="810"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 6"><img data-src="media/foto-tatuaje-2.webp" alt="Retrato en blanco y negro de un hombre con un reloj tatuado en el cuello" loading="lazy" width="642" height="810"></button>
         <figcaption class="cedula l"><span class="no">06</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:64;--y:7;--ar:0.9833" data-i="6">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 7"><img data-src="media/foto-pescador.jpg" alt="Hombre sonriendo en una playa" loading="lazy" width="767" height="780"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 7"><img data-src="media/foto-pescador.webp" alt="Hombre sonriendo en una playa" loading="lazy" width="767" height="780"></button>
         <figcaption class="cedula r"><span class="no">07</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:74;--y:5;--ar:0.7782" data-i="7">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 8"><img data-src="media/foto-laguna.jpg" alt="Mujer sentada sobre una roca junto a una laguna verde" loading="lazy" width="607" height="780"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 8"><img data-src="media/foto-laguna.webp" alt="Mujer sentada sobre una roca junto a una laguna verde" loading="lazy" width="607" height="780"></button>
         <figcaption class="cedula l"><span class="no">08</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:66;--y:-4;--ar:1.8000" data-i="8">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 9"><img data-src="media/foto-callejon.jpg" alt="Cuatro jóvenes corriendo por un callejón con grafiti" loading="lazy" width="1800" height="1000"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 9"><img data-src="media/foto-callejon.webp" alt="Cuatro jóvenes corriendo por un callejón con grafiti" loading="lazy" width="1800" height="1000"></button>
         <figcaption class="cedula r"><span class="no">09</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:58;--y:11;--ar:1.2958" data-i="9">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 10"><img data-src="media/foto-skate.jpg" alt="Joven con un tatuaje en el hombro en un skatepark con grafiti" loading="lazy" width="806" height="622"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 10"><img data-src="media/foto-skate.webp" alt="Joven con un tatuaje en el hombro en un skatepark con grafiti" loading="lazy" width="806" height="622"></button>
         <figcaption class="cedula l"><span class="no">10</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:78;--y:-2;--ar:0.7214" data-i="10">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 11"><img data-src="media/foto-arbol.jpg" alt="Retrato en blanco y negro de una mujer junto a un árbol seco" loading="lazy" width="567" height="786"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 11"><img data-src="media/foto-arbol.webp" alt="Retrato en blanco y negro de una mujer junto a un árbol seco" loading="lazy" width="567" height="786"></button>
         <figcaption class="cedula r"><span class="no">11</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:60;--y:-10;--ar:1.3263" data-i="11">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 12"><img data-src="media/foto-tatuaje-1.jpg" alt="Retrato de un hombre con tatuajes en el rostro" loading="lazy" width="756" height="570"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 12"><img data-src="media/foto-tatuaje-1.webp" alt="Retrato de un hombre con tatuajes en el rostro" loading="lazy" width="756" height="570"></button>
         <figcaption class="cedula l"><span class="no">12</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:76;--y:-3;--ar:0.7854" data-i="12">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 13"><img data-src="media/foto-biblioteca.jpg" alt="Mujer con paliacate rojo en el pasillo de una biblioteca" loading="lazy" width="622" height="792"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 13"><img data-src="media/foto-biblioteca.webp" alt="Mujer con paliacate rojo en el pasillo de una biblioteca" loading="lazy" width="622" height="792"></button>
         <figcaption class="cedula r"><span class="no">13</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:64;--y:6;--ar:1.7787" data-i="13">
@@ -557,19 +557,19 @@
         <figcaption class="cedula l"><span class="no">14</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:62;--y:-7;--ar:1.0062" data-i="14">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 15"><img data-src="media/foto-rio.jpg" alt="Silueta de una persona frente a un río" loading="lazy" width="807" height="802"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 15"><img data-src="media/foto-rio.webp" alt="Silueta de una persona frente a un río" loading="lazy" width="807" height="802"></button>
         <figcaption class="cedula r"><span class="no">15</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Territorio</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:72;--y:2;--ar:1.0000" data-i="15">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 16"><img data-src="media/foto-retrato-humo.jpg" alt="Retrato en blanco y negro de un joven fumando" loading="lazy" width="812" height="812"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 16"><img data-src="media/foto-retrato-humo.webp" alt="Retrato en blanco y negro de un joven fumando" loading="lazy" width="812" height="812"></button>
         <figcaption class="cedula l"><span class="no">16</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Retrato</span><span>Fotografía digital en blanco y negro</span></figcaption>
       </figure>
       <figure class="obra" style="--h:72;--y:4;--ar:0.7655" data-i="16">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 17"><img data-src="media/foto-noche.jpg" alt="Persona fotografiando de noche con una cámara compacta frente a un edificio iluminado" loading="lazy" width="617" height="806"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 17"><img data-src="media/foto-noche.webp" alt="Persona fotografiando de noche con una cámara compacta frente a un edificio iluminado" loading="lazy" width="617" height="806"></button>
         <figcaption class="cedula r"><span class="no">17</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital a color</span></figcaption>
       </figure>
       <figure class="obra" style="--h:80;--y:0;--ar:0.6667" data-i="17">
-        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 18"><img data-src="media/foto-patio.jpg" alt="Joven saltando en un patio" loading="lazy" width="1400" height="2100"></button>
+        <button class="obra-img" type="button" aria-label="Ver en sala oscura: Sin título, obra 18"><img data-src="media/foto-patio.webp" alt="Joven saltando en un patio" loading="lazy" width="1400" height="2100"></button>
         <figcaption class="cedula l"><span class="no">18</span><b>Sin título</b><span>David Morán Pérez</span><span>Serie Escena</span><span>Fotografía digital a color</span></figcaption>
       </figure>
         <div class="hall-end">
@@ -612,17 +612,17 @@
   </div>
   <div class="cartelera" role="group" aria-label="Elige una función">
       <button class="ticket" type="button" data-i="0" aria-pressed="true">
-        <span class="t-img"><img data-src="media/caracol-2.jpg" alt="" loading="lazy"></span>
+        <span class="t-img"><img data-src="media/caracol-2.webp" alt="" loading="lazy"></span>
         <span class="t-body"><small>Sala 1 · Función documental</small><b>El camino del caracol</b><span>2026 · Dirección, guion y montaje</span></span>
         <span class="t-stub" aria-hidden="true"><i>Entrada</i><em>01</em></span>
       </button>
       <button class="ticket" type="button" data-i="1" aria-pressed="false">
-        <span class="t-img"><img data-src="media/raices.jpg" alt="" loading="lazy"></span>
+        <span class="t-img"><img data-src="media/raices.webp" alt="" loading="lazy"></span>
         <span class="t-body"><small>Sala 2 · Función documental</small><b>Raíces</b><span>2022 · 10:52 · Dirección, guion y fotografía</span></span>
         <span class="t-stub" aria-hidden="true"><i>Entrada</i><em>02</em></span>
       </button>
       <button class="ticket" type="button" data-i="2" aria-pressed="false">
-        <span class="t-img"><img data-src="media/maestros-2.jpg" alt="" loading="lazy"></span>
+        <span class="t-img"><img data-src="media/maestros-2.webp" alt="" loading="lazy"></span>
         <span class="t-body"><small>Sala 3 · Función documental</small><b>Los maestros</b><span>2019 · 9:01 · Ópera prima</span></span>
         <span class="t-stub" aria-hidden="true"><i>Entrada</i><em>03</em></span>
       </button>
@@ -634,7 +634,7 @@
 <section class="sheet profile view" data-view="perfil" id="perfil" aria-labelledby="perfilTitle">
   <div class="profile-top">
     <div class="portrait reveal">
-      <figure class="print"><span class="tape"></span><div class="slot is-empty"><img data-src="media/retrato.jpg" alt="Retrato de David Morán Pérez" loading="lazy" decoding="async"><div class="slot-hint"><b>Tu retrato</b>Vertical 4:5<code>media/retrato.jpg</code></div></div></figure>
+      <figure class="print"><span class="tape"></span><div class="slot is-empty"><img data-src="media/retrato.webp" alt="Retrato de David Morán Pérez" loading="lazy" decoding="async"><div class="slot-hint"><b>Tu retrato</b>Vertical 4:5<code>media/retrato.webp</code></div></div></figure>
     </div>
     <div>
       <h2 class="statement" id="perfilTitle">Uso la comunicación para entender contextos y los datos para tomar mejores decisiones.</h2>
