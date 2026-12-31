@@ -34,7 +34,7 @@
     requestAnimationFrame(() => { const y = scrollY; lastY = y; heroTone(); ticking = false; });
   }, { passive: true });
   let viewName = 'inicio';
-  document.addEventListener('view', () => requestAnimationFrame(heroTone));
+  document.addEventListener('view', heroTone);
   addEventListener('resize', heroTone); heroTone();
 
   /* contadores y tablero animado (se usa en el álbum, la sala y la vista previa) */
@@ -163,7 +163,35 @@
     const box = $('#pj'), fondo = $('#pjFondo'), lista = $('#pjLista'), txt = $('#pjTxt'), ver = $('#pjVer'), pausa = $('#pjPausa');
     const items = $$('li', lista), raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
     let on = -1, espera = 0;
-    const abierta = () => viewName === 'proyectos' && !enFicha();
+    const angosto = matchMedia('(max-width:760px)'), general = $('#pjGeneral'), btnTodos = $('#pjTodos');
+    /* en computadora la vista general es la única; en celular se abre con el botón «Todos» */
+    const enTodos = () => !angosto.matches || box.classList.contains('todos');
+    const abierta = () => viewName === 'proyectos' && !enFicha() && !enTodos();
+    /* se arma con los mismos datos de la lista la primera vez que se pide */
+    function armar() {
+      if (general.firstChild) return;
+      general.innerHTML = $$('.pj-area', lista).map(a => `<section data-line="${a.dataset.line}"><h4>${$('h3', a).textContent}</h4><div>` +
+        $$('li', a).map(li => `<a href="${$('a', li).getAttribute('href')}"><img src="${li.dataset.i.split(' ')[0]}" alt="" loading="lazy" decoding="async"><span>${$('.pj-nom', li).textContent}<small>${$('small', li).textContent}</small></span></a>`).join('') + '</div></section>').join('');
+      if (!raton || reduce) return;
+      /* al señalar una tarjeta corre su clip */
+      $$('a', general).forEach((a, i) => {
+        const src = items[i].dataset.v; if (!src) return;
+        const quitar = () => $$('video', a).forEach(v => v.remove());
+        a.addEventListener('mouseenter', () => {
+          quitar(); const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, src });
+          v.addEventListener('playing', () => { if (a.matches(':hover')) $('img', a).after(v); }, { once: true }); v.play().catch(() => {});
+          a.addEventListener('mouseleave', () => { v.pause(); v.remove(); }, { once: true });
+        });
+        a.addEventListener('click', quitar);
+      });
+    }
+    function verTodos(si) {
+      box.classList.toggle('todos', si); btnTodos.setAttribute('aria-pressed', si);
+      $$('.pj-area', lista).forEach(a => $('h3 button', a).setAttribute('aria-pressed', !si && a.classList.contains('on')));
+      scrollTo({ top: 0, behavior: 'instant' }); sync();
+    }
+    btnTodos.addEventListener('click', () => verTodos(true));
+    angosto.addEventListener('change', () => sync());
     function capa(li) {
       const d = li.dataset, fotos = d.i.split(' '), c = document.createElement('div');
       c.className = 'pj-capa' + ('piezas' in d ? ' es-piezas' : '');
@@ -182,21 +210,22 @@
       $$('.pj-area', lista).forEach(a => { const s = a.contains(li); a.classList.toggle('on', s); $('h3 button', a).setAttribute('aria-pressed', s); });
       const c = capa(li); c.classList.toggle('sube', sube); fondo.append(c);
       if (box.classList.contains('en-pausa')) $$('video', c).forEach(v => v.pause());
-      while (fondo.children.length > 2) fondo.firstChild.remove();
-      const vieja = c.previousElementSibling;
-      if (vieja) setTimeout(() => vieja.remove(), 1000);
+      /* los fondos de abajo se quitan cuando el nuevo ya los tapó; si se cambia muy rápido se guardan solo cuatro */
+      while (fondo.children.length > 4) fondo.firstChild.remove();
+      setTimeout(() => { while (c.parentNode && c.previousElementSibling) c.previousElementSibling.remove(); }, 1000);
       txt.innerHTML = '<b></b><span></span>'; txt.firstChild.textContent = li.dataset.rol; txt.lastChild.textContent = li.dataset.txt;
       ver.href = $('a', li).getAttribute('href');
     }
     function mover(d) { elegir((on + d + items.length) % items.length); }
     /* en celular solo se ve un área: el avance automático no debe cambiarla mientras se lee */
     function avanzar() {
-      if (!matchMedia('(max-width:760px)').matches) return mover(1);
+      if (!angosto.matches) return mover(1);
       const g = items.filter(x => x.dataset.line === items[on].dataset.line);
       elegir(items.indexOf(g[(g.indexOf(items[on]) + 1) % g.length]));
     }
-    $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); }));
+    $$('.pj-area', lista).forEach(a => $('h3 button', a).addEventListener('click', () => { if (enTodos()) verTodos(false); if (!a.classList.contains('on')) elegir(items.indexOf($('li', a))); }));
     function sync() {
+      if (viewName === 'proyectos' && enTodos()) armar();
       if (abierta() && on < 0) elegir(0);
       $$('video', fondo).forEach(v => abierta() && !box.classList.contains('en-pausa') ? v.play().catch(() => {}) : v.pause());
     }
@@ -214,22 +243,24 @@
     /* la rueda recorre la lista solo cuando la página no tiene nada que desplazar */
     let rueda = 0;
     box.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) < 8 || document.documentElement.scrollHeight > innerHeight + 2 || performance.now() - rueda < 420) return;
+      if (enTodos() || Math.abs(e.deltaY) < 8 || document.documentElement.scrollHeight > innerHeight + 2 || performance.now() - rueda < 420) return;
       rueda = performance.now(); clearTimeout(espera); mover(e.deltaY > 0 ? 1 : -1);
     }, { passive: true });
     let x0 = null, y0 = 0;
     box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1); }, { passive: true });
+    box.addEventListener('touchend', e => { if (x0 === null || enTodos()) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1); }, { passive: true });
     if (raton && !reduce) box.addEventListener('pointermove', e => { box.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); box.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
     addEventListener('keydown', e => {
       if (viewName !== 'proyectos' || $('.lb.open') || menuPanel.classList.contains('open')) return;
       if (enFicha()) { if (e.key === 'Escape') route('#proyectos', true); return; }
-      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || enTodos()) return;
       e.preventDefault(); mover(d);
       if (lista.contains(document.activeElement)) $('a', items[on]).focus();
     });
     document.addEventListener('view', () => { if (viewName !== 'proyectos') sync(); });
-    return { sync, fondo: slug => capa(items.find(li => $('a', li).hash === '#proyectos/' + slug)), enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]); elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
+    return { sync, fondo: slug => capa(items.find(li => $('a', li).hash === '#proyectos/' + slug)), enfocar() { const i = items.findIndex(li => $('a', li).hash === '#proyectos/' + slugs[cur]);
+      if (enTodos()) { armar(); const t = $(`a[href="#proyectos/${slugs[cur]}"]`, general); t.scrollIntoView({ block: 'nearest', behavior: 'instant' }); t.focus({ preventScroll: true }); return; }
+      elegir(i); $('a', items[i]).focus({ preventScroll: true }); } };
   })();
 
   /* fichas en celular: lo secundario se abre con un botón */
@@ -400,8 +431,9 @@
     });
     const yearEl = $('#vtYear'), posEl = $('#vtPos'), cv = $('#confetti'), ctx = cv.getContext('2d');
     let vis = data.map((d, i) => i), cur = 0, rx = 0, ry = 0;
-    function layout() {
+    function layout(solo) {
       cards.forEach((c, i) => {
+        if (solo !== undefined && i !== solo) return;
         const vi = vis.indexOf(i);
         if (vi < 0) { c.style.opacity = 0; c.style.pointerEvents = 'none'; c.style.transform = 'translate(-50%,-50%) translateZ(-600px) scale(.6)'; c.classList.remove('on'); return; }
         const n = vis.length, d = (vi - cur + n) % n, o = d > n / 2 ? d - n : d, a = Math.abs(o); // en círculo: siempre hay tarjetas a ambos lados
@@ -466,7 +498,7 @@
       $$('.recon-stats b').forEach(b => countUp(b, 1200));
       cards.forEach(c => { c.style.transition = 'none'; c.style.transform = 'translate(-50%,-50%) translateY(120%) rotateX(-40deg)'; c.style.opacity = 0; });
       void box.offsetWidth;
-      cards.forEach((c, i) => setTimeout(() => { c.style.transition = ''; if (i === cards.length - 1) go(cur, true); else layout(); }, 120 + i * 90));
+      cards.forEach((c, i) => setTimeout(() => { c.style.transition = ''; if (i === cards.length - 1) go(cur, true); else layout(i); }, 120 + i * 90));
     });
     go(0, false);
   })();
@@ -643,6 +675,9 @@
       cargar(v);
       views.forEach(x => x.classList.toggle('is-on', x === v));
       viewName = v.dataset.view;
+      /* la vista entra con transparencia: el fondo de la página toma su color para que no asome el blanco */
+      const bg = getComputedStyle(v).backgroundColor;
+      document.body.style.backgroundColor = viewName === 'inicio' || bg === 'rgba(0, 0, 0, 0)' ? '' : bg;
       scrollTo({ top: 0, behavior: 'instant' });
       dispatchEvent(new Event('resize'));
       if (viewName === 'inicio') { if (heroBtn.getAttribute('aria-pressed') === 'false' && !reduce) heroVideo.play().catch(() => {}); }
@@ -846,13 +881,14 @@
     new IntersectionObserver(function(en){if(en[0].isIntersecting&&!mk.classList.contains('is-v'))play()},{threshold:.6}).observe(mk);
     document.addEventListener('view',function(e){if(e.detail==='intenza'&&mk.closest('#intenza')){mk.classList.remove('is-v');setTimeout(play,done?60:1250)}});
   });
-  var st=document.getElementById('ixStinger'),sv=st&&st.querySelector('video'),done=false;
+  var st=document.getElementById('ixStinger'),sv=st&&st.querySelector('video'),done=false,fuera=false;
   if(!st)return;
   document.addEventListener('view',function(e){
-    if(e.detail!=='intenza'||done)return;done=true;
+    if(e.detail!=='intenza'){fuera=true;st.hidden=true;return}
+    fuera=false;if(done)return;done=true;
     /* la cortinilla solo aparece cuando el video ya corre: nunca un cuadro negro mientras carga; si tarda, se omite */
     var shown=false,end=function(){if(!shown)return;st.classList.add('out');setTimeout(function(){st.hidden=true;sv.removeAttribute('src');sv.load()},460)};
-    sv.src=sv.dataset.v;sv.addEventListener('playing',function(){if(shown)return;shown=true;st.classList.remove('out');st.hidden=false;setTimeout(end,1350)},{once:true});
+    sv.src=sv.dataset.v;sv.addEventListener('playing',function(){if(shown||fuera)return;shown=true;st.classList.remove('out');st.hidden=false;setTimeout(end,1350)},{once:true});
     sv.play().catch(function(){});setTimeout(function(){if(!shown){sv.pause();sv.removeAttribute('src');sv.load()}},700);
   });
 })();
